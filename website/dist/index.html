@@ -3627,7 +3627,7 @@ h1 em { font-weight: 400; color: var(--accent); }
             <div class="confidence-figures" id="confidence-figures"></div>
             <figure class="calibration-figure">
               <h3>Prediction versus observation</h3>
-              <div id="calibration-chart" class="svg-chart"></div>
+              <div id="calibration-chart" class="svg-chart" role="region" aria-label="Calibration plot" tabindex="0"></div>
               <figcaption
                 id="calibration-caption"
                 class="plot-caption"
@@ -3924,7 +3924,7 @@ h1 em { font-weight: 400; color: var(--accent); }
     </dialog>
     <div id="toast" role="status" aria-live="polite"></div>
     <div
-  id="ui-edit-bar"
+  id="ui-edit-bar" role="region" aria-label="Page editing tools"
   style="
     display: none;
     position: fixed;
@@ -3969,7 +3969,7 @@ h1 em { font-weight: 400; color: var(--accent); }
         "
         >Edit Mode</span
       >
-      <span style="color: #6b7b8d; font-size: calc(12px * var(--font-scale))"
+      <span style="color: #536273; font-size: calc(12px * var(--font-scale))"
         >Click any text to edit directly</span
       >
     </div>
@@ -5021,7 +5021,7 @@ h1 em { font-weight: 400; color: var(--accent); }
     ></div>
     <select
       onchange="applyHeading(this.value);this.selectedIndex=0;"
-      title="Heading level"
+      aria-label="Heading level" title="Heading level"
       style="
         height: 28px;
         border: none;
