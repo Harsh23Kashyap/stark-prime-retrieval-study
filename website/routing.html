@@ -1,0 +1,184 @@
+<section
+  id="routing-lab"
+  class="wrap section routing-lab"
+  aria-labelledby="routing-heading"
+>
+  <div class="routing-intro">
+    <div>
+      <p class="section-no">Application / typed search routing</p>
+      <h2 id="routing-heading">
+        Ask for a protein.<br />Keep a protein first.
+      </h2>
+    </div>
+    <p>
+      A transparent rule reads the requested entity type, then reorders the same
+      twenty saved candidates. Try it, including the questions where the rule
+      stays silent.
+    </p>
+  </div>
+  <div class="routing-workbench">
+    <div class="routing-toolbar">
+      <div>
+        <span class="lab-label">Choose a saved question</span
+        ><button
+          id="routing-picker"
+          popovertarget="routing-search"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+        >
+          Query 40
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+      <div
+        class="routing-shortcuts"
+        role="group"
+        aria-label="Selected routing examples"
+      >
+        <button data-route-query="40">Protein</button
+        ><button data-route-query="49">Drug</button
+        ><button data-route-query="58">Gene</button
+        ><button data-route-query="5">No rule</button>
+      </div>
+      <button class="route-replay" data-replay="routing-flow">
+        Replay the route
+      </button>
+    </div>
+    <h3 id="routing-question">
+      Hermansky-Pudlak syndrome is associated with what protein?
+    </h3>
+    <div id="routing-flow" data-scene class="routing-flow"></div>
+    <div class="type-controls">
+      <span>Route by</span>
+      <div class="type-segments" role="group" aria-label="Answer type routing">
+        <button data-route-type="auto" aria-pressed="true">Frozen rule</button
+        ><button data-route-type="gene/protein" aria-pressed="false">
+          Gene / protein</button
+        ><button data-route-type="drug" aria-pressed="false">Drug</button
+        ><button data-route-type="disease" aria-pressed="false">Disease</button
+        ><button data-route-type="pathway" aria-pressed="false">Pathway</button>
+      </div>
+    </div>
+    <p
+      id="routing-reason"
+      class="routing-reason"
+      role="status"
+      aria-live="polite"
+    ></p>
+    <div id="routing-rankings" class="routing-rankings"></div>
+    <p class="routing-footnote">
+      Only order changes. All twenty candidates and their original scores are
+      retained. A manual type choice is a demonstration, separate from the
+      frozen-rule results.
+    </p>
+  </div>
+  <div class="routing-results">
+    <div>
+      <p class="section-no">Actual exploratory result</p>
+      <h3>Three first answers fixed</h3>
+      <p>
+        On these previously inspected 98 questions, the frozen rule changes
+        first-answer correctness from 21 to 24. It infers a supported type for
+        52 questions. No regressions occurred in this replay.
+      </p>
+      <div class="routing-score">
+        <span><strong>21</strong>original correct</span
+        ><svg
+          viewBox="0 0 64 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M2 12h58m-8-8 8 8-8 8" /></svg
+        ><span><strong>24</strong>after routing</span>
+      </div>
+      <p class="routing-caution">
+        An exploratory extension, not unseen-test evidence. The same 98
+        questions and selected failure cases were already known. No confidence
+        or safety guarantee is added.
+      </p>
+      <a href="./downloads/type-routing-findings.md" class="text-link"
+        >Read the extension and controls</a
+      >
+    </div>
+    <figure class="routing-outcomes">
+      <figcaption>
+        <h3>Every question, before and after</h3>
+        <p>
+          Green stays correct. Saffron marks one of the three fixes. Select a
+          tile to inspect that question.
+        </p>
+      </figcaption>
+      <div id="routing-outcome-map"><!-- ROUTING_MAP --></div>
+      <div class="routing-map-legend">
+        <span><i class="route-key original"></i>21 already correct</span
+        ><span><i class="route-key fixed"></i>3 fixed</span
+        ><span><i class="route-key wrong"></i>74 still wrong</span>
+      </div>
+    </figure>
+  </div>
+  <details class="routing-methods">
+    <summary>Method, limits and downloadable results</summary>
+    <p>
+      Four supported categories: gene/protein, drug, disease and pathway. The
+      rule requires an explicit question phrase. Conflicting or unsupported
+      phrases leave the ranking unchanged. Matching candidate types move to the
+      front in a stable order; nothing is removed. Recall@20 membership stays
+      identical for every question.
+    </p>
+    <p>
+      These labels describe benchmark entities, not medical truth. No new model
+      inference or graph traversal is performed.
+      <a href="./downloads/type-routing-protocol.md"
+        >Frozen exploratory protocol</a
+      >
+      ·
+      <a href="./downloads/type-routing.json" download
+        >All 98 before/after rankings</a
+      >
+    </p>
+  </details>
+  <div
+    id="routing-search"
+    popover
+    role="dialog"
+    aria-label="Find a saved routing query"
+  >
+    <div class="picker-heading">
+      <h3>Find a question</h3>
+      <button
+        popovertarget="routing-search"
+        popovertargetaction="hide"
+        aria-label="Close query search"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+    <label for="routing-search-input">Search query text or number</label
+    ><input
+      id="routing-search-input"
+      type="search"
+      placeholder="Protein, drug, query number…"
+      autofocus
+    />
+    <p id="routing-search-count"></p>
+    <div id="routing-query-options" class="routing-query-options"></div>
+  </div>
+</section>

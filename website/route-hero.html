@@ -1,0 +1,125 @@
+<figure class="route-hero">
+  <div class="route-hero-top">
+    <span>A route through query 40</span
+    ><button
+      data-replay="hero-route-scene"
+      aria-label="Replay the retrieval explanation"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+      >
+        <path d="M4 10a8 8 0 1 1 1 8M4 4v6h6" />
+      </svg>
+    </button>
+  </div>
+  <div id="hero-route-scene" class="hero-route-scene" data-scene>
+    <svg
+      class="diagram-svg"
+      viewBox="0 0 640 362"
+      role="img"
+      aria-labelledby="route-title route-desc"
+    >
+      <title id="route-title">
+        Route a protein question to a gene/protein candidate
+      </title>
+      <desc id="route-desc">
+        The saved fusion ranking answers Hermansky-Pudlak syndrome, a disease.
+        The frozen rule reads what protein and moves HPS5 to first place. The
+        same twenty candidates remain.
+      </desc>
+      <defs>
+        <pattern
+          id="route-paper-lines"
+          width="14"
+          height="14"
+          patternUnits="userSpaceOnUse"
+        >
+          <path d="M0 14h14" stroke="#b9c9ba" opacity=".14" />
+        </pattern>
+      </defs>
+      <path d="M28 290 320 330 612 288 322 250Z" fill="#42584a" opacity=".7" />
+      <rect x="22" y="76" width="166" height="192" rx="12" fill="#f8f7f2" />
+      <rect
+        x="38"
+        y="132"
+        width="134"
+        height="114"
+        fill="url(#route-paper-lines)"
+      />
+      <path d="M42 104h70M42 118h124" stroke="#566a5d" stroke-width="3" />
+      <text x="42" y="158" fill="#203c32">What protein</text>
+      <text x="42" y="181" fill="#203c32">is associated</text>
+      <text x="42" y="204" fill="#203c32">with the syndrome?</text>
+      <text x="42" y="248" fill="#62685f">Saved query 40</text>
+      <path
+        d="M189 174h47M402 174h38M420 174v95h20"
+        stroke="#9eafa1"
+        stroke-width="1.5"
+        fill="none"
+      />
+      <rect
+        x="236"
+        y="100"
+        width="166"
+        height="150"
+        rx="18"
+        fill="#50634f"
+        stroke="#9bae99"
+      />
+      <path
+        d="m268 126 15 10-15 10m102-20-15 10 15 10"
+        fill="none"
+        stroke="#d8e2d4"
+        stroke-width="1.5"
+      />
+      <text x="260" y="174" fill="#f3f4ec">Requested type</text>
+      <text x="260" y="202" fill="#f3f4ec">gene / protein</text>
+      <rect x="440" y="90" width="178" height="106" rx="12" fill="#e1e8d9" />
+      <text x="458" y="119" fill="#425545">Routed first answer</text>
+      <text x="458" y="152" fill="#203c32" class="hero-answer">HPS5</text>
+      <path
+        d="m575 143 8 8 15-18"
+        fill="none"
+        stroke="#286348"
+        stroke-width="2"
+      />
+      <rect
+        x="440"
+        y="222"
+        width="178"
+        height="88"
+        rx="12"
+        fill="#3c5145"
+        stroke="#7e9684"
+      />
+      <text x="458" y="249" fill="#d9e1d5">Original first answer</text>
+      <text x="458" y="276" fill="#f0d3c3">A disease entity</text>
+      <circle cx="192" cy="174" r="5" fill="#d4aa70" data-travel="40,0" />
+      <circle cx="408" cy="174" r="5" fill="#d4aa70" data-travel="32,-34" />
+      <path
+        d="M50 42h136M242 42h160M452 42h136"
+        stroke="#829980"
+        stroke-width="1"
+      />
+      <text x="50" y="30" fill="#d2ddcf">Read the question</text>
+      <text x="242" y="30" fill="#d2ddcf">Infer a supported type</text>
+      <text x="452" y="30" fill="#d2ddcf">Reorder the same pool</text>
+    </svg>
+  </div>
+  <figcaption>
+    <div class="route-hero-result">
+      <span>Original fusion</span><strong>Disease</strong
+      ><span class="route-result-arrow" aria-hidden="true">→</span
+      ><span>Type-aware order</span><strong>HPS5</strong>
+    </div>
+    <p>
+      A replay of actual saved rankings. The animation explains the route; no
+      model runs on this page.
+    </p>
+    <a href="#routing-lab">Try the routing workbench</a>
+  </figcaption>
+</figure>

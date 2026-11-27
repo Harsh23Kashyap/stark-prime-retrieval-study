@@ -59,3 +59,7 @@ Codex wrote and ran the implementation and helped check the outputs. The reposit
 ## Lexical and hybrid retrieval controls
 
 [RETRIEVAL_CONTROLS.md](RETRIEVAL_CONTROLS.md) adds full-text and matched-context BM25 plus fixed rank fusion. The strongest recall point estimate is full-text fusion: human Recall@20 is 45.65%, versus 35.58% for the original dense baseline. BM25 has the highest observed top-1 accuracy, with wide uncertainty on the human comparisons. These controls and their later full-context addendum are exploratory. The confidence calibration shift remains. Reproduction commands and every paired comparison are in the report; raw outputs are under `results/retrieval-extension/`.
+
+## Type-routing application
+
+The interactive lab reorders twenty saved candidates using a frozen explicit-answer-type rule. On the already inspected 98 questions, first-answer correctness changes from 21 to 24, with three fixes and no regressions. All candidates remain. This is exploratory replay, not unseen-test evidence. See [extension findings](TYPE_ROUTING_FINDINGS.md) and [protocol](TYPE_ROUTING_PROTOCOL.md).
