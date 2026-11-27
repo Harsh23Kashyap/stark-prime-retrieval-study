@@ -150,7 +150,8 @@ import {
   function renderRanking(item, methodId) {
     const method = data.methods.find((method) => method.id === methodId);
     const result = item.methods[methodId];
-    return `<section class="rank-column" aria-label="${escape(method.label)} ranking"><div class="rank-heading"><h4>${escape(method.label)}</h4><div class="rank-summary"><span class="${result.correct ? "yes" : "no"}">Top 1 ${result.correct ? "correct" : "incorrect"}</span><span>Recall@20 ${percent(result.recall20)}</span><span>Predicted correctness ${percent(result.confidence)}</span></div></div><ol class="rankings" role="list">${result.rankings.map((node, index) => `<li class="${node.correct ? "is-gold" : ""}"><span class="rank-number">${index + 1}</span><div>${nodeButton(node)}<small>${escape(node.type.replaceAll("_", " "))} · ID ${node.id}<br>Score ${Number(node.score).toPrecision(5)}${node.correct ? ' · <span class="correct-label">Gold answer</span>' : ""}</small></div></li>`).join("")}</ol></section>`;
+    const rows = result.rankings.map((node, index) => `<li class="${node.correct ? "is-gold" : ""}"><span class="rank-number">${index + 1}</span><div>${nodeButton(node)}<small>${escape(node.type.replaceAll("_", " "))} · ID ${node.id}<br>Score ${Number(node.score).toPrecision(5)}${node.correct ? ' · <span class="correct-label">Gold answer</span>' : ""}</small></div></li>`);
+    return `<section class="rank-column" aria-label="${escape(method.label)} ranking"><div class="rank-heading"><h4>${escape(method.label)}</h4><div class="rank-summary"><span class="${result.correct ? "yes" : "no"}">Top 1 ${result.correct ? "correct" : "incorrect"}</span><span>Recall@20 ${percent(result.recall20)}</span><span>Predicted correctness ${percent(result.confidence)}</span></div></div><ol class="rankings ranking-preview" role="list">${rows.slice(0, 5).join("")}</ol><details class="ranking-more"><summary>Show ranks 6–20</summary><ol class="rankings" role="list" start="6">${rows.slice(5).join("")}</ol></details></section>`;
   }
 
   function renderDetail() {
@@ -168,7 +169,7 @@ import {
     const state = outcome(item.methods[left], item.methods[right]);
     $("query-status").textContent = `Query ${item.id}. ${outcomeNames[state]}. ${data.methods.find(method => method.id === left).label} compared with ${data.methods.find(method => method.id === right).label}.`;
     $("query-detail").innerHTML =
-      `<div class="query-meta"><span>Query ${item.id} · ${outcomeNames[state]}</span><div class="query-actions"><button data-action="copy">Copy link</button><button data-action="download">Download query</button></div></div><h3>${escape(item.query)}</h3><div class="gold">Gold answers: ${item.gold.map(nodeButton).join(" ")}</div><div class="rank-columns">${renderRanking(item, left)}${renderRanking(item, right)}</div><p class="footnote">Top 20 of 129,375 candidates per method. Confidence estimates top-1 correctness using a model fitted on synthetic training queries. Highlighted rows match released gold answers.</p>`;
+      `<div class="query-meta"><span>Query ${item.id} · ${outcomeNames[state]}</span><div class="query-actions"><button data-action="copy">Copy link</button><button data-action="download">Download query</button></div></div><h3>${escape(item.query)}</h3><div class="gold">Gold answers: ${item.gold.map(nodeButton).join(" ")}</div><div class="rank-columns">${renderRanking(item, left)}${renderRanking(item, right)}</div><p class="footnote">Showing the first 5 of 20 saved ranks per method · gold answers are highlighted</p><details class="reading-details"><summary>Candidate pool and confidence model</summary><p>Each method searches 129,375 candidates. Confidence estimates top-1 correctness using a model fitted on synthetic training queries.</p></details>`;
   }
 
   function renderMetrics() {
@@ -260,7 +261,7 @@ import {
     $("confidence-range").textContent =
       `Saved confidence scores: ${percent(low)} to ${percent(high)}. A cutoff above ${percent(high)} keeps no answers.`;
     $("confidence-intro").textContent =
-      `${label} predicts ${percent(summary.confidence.human.mean_confidence)} mean correctness on the human split. Its first answer is correct ${percent(summary.retrieval.human.hit1)} of the time. The model was fitted on synthetic queries.`;
+      `${label} predicts ${percent(summary.confidence.human.mean_confidence)} mean correctness; actual first-answer accuracy is ${percent(summary.retrieval.human.hit1)}.`;
     $("confidence-figures").innerHTML =
       `<div><span>Mean prediction</span><strong>${percent(summary.confidence.human.mean_confidence)}</strong></div><div><span>Observed accuracy</span><strong>${percent(summary.retrieval.human.hit1)}</strong></div><p>Calibration error (10 bins): <b>${summary.confidence.test.ece10.toFixed(4)}</b> synthetic test / <b>${summary.confidence.human.ece10.toFixed(4)}</b> human</p>`;
     renderCalibration();
@@ -302,7 +303,7 @@ import {
     $("calibration-table").innerHTML =
       `<table><caption>Occupied confidence bins on the human split</caption><thead><tr><th scope="col">Score range</th><th scope="col">Queries</th><th scope="col">Mean prediction</th><th scope="col">Observed accuracy</th></tr></thead><tbody>${bins.map((bin) => `<tr><th scope="row">${Math.round(bin.lower * 100)}–${Math.round(bin.upper * 100)}%</th><td>${bin.count}</td><td>${percent(bin.confidence)}</td><td>${percent(bin.accuracy)}</td></tr>`).join("")}</tbody></table>`;
     $("calibration-caption").innerHTML =
-      '<span class="chart-legend"><span><i class="swatch both_right"></i>Mean prediction</span><span><i class="swatch fixed"></i>Observed accuracy</span></span><span>Ten fixed bins of width 10 percentage points; empty bins omitted. Small groups can have unstable accuracy. Wider plots scroll horizontally.</span>';
+      '<span class="chart-legend"><span><i class="swatch both_right"></i>Mean prediction</span><span><i class="swatch fixed"></i>Observed accuracy</span></span><details class="reading-details"><summary>How calibration is grouped</summary><p>Ten fixed bins of width 10 percentage points; empty bins omitted. Small groups can have unstable accuracy. Wider plots scroll horizontally.</p></details>';
     const plot = $("calibration-chart").querySelector("svg");
     if (plotWidth > 480) plot.style.minWidth = `${plotWidth}px`;
   }

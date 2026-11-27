@@ -1670,7 +1670,7 @@
       localStorage.setItem("ui-toolbar-pos", JSON.stringify(pos));
     }
     el.addEventListener("pointerdown", function (e) {
-      if (e.target.tagName === "BUTTON") return;
+      if (e.target.closest("button")) return;
       dragging = true;
       el.style.cursor = "grabbing";
       el.style.transition = "none";

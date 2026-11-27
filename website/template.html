@@ -150,7 +150,7 @@
       </div>
       <section id="findings" class="wrap section">
         <div class="section-intro">
-          <p class="section-no">01 / Two examples</p>
+          <p class="section-no">Two examples</p>
           <h2>Related entities,<br />different answer types</h2>
           <p>
             Both queries ask for a protein or gene. One method returns a related
@@ -329,7 +329,7 @@
       <section id="explorer" class="explorer-section section">
         <div class="wrap">
           <div class="section-intro wide">
-            <p class="section-no">02 / Query explorer</p>
+            <p class="section-no">Query explorer</p>
             <h2>Compare the rankings</h2>
             <p>
               Compare any two methods across every human query. Open an entity
@@ -379,18 +379,21 @@
               <p class="loading">Loading the saved experiment…</p>
             </article>
           </div>
+          <details class="reading-details">
+            <summary>How to read these rankings</summary>
           <p class="footnote">
             “Correct” means the released benchmark includes that entity as an
             answer. Rankings are saved experiment outputs, not live search or
             medical guidance. Raw scores are method-specific and should not be
             compared across methods.
           </p>
+          </details>
         </div>
       </section>
       <section id="results" class="wrap section">
         <div class="section-intro">
-          <p class="section-no">03 / Retrieval results</p>
-          <h2>Recall and first-answer<br />accuracy differ</h2>
+          <p class="section-no">Retrieval results</p>
+          <h2>Better recall, mixed<br />first answers</h2>
           <p>
             Full-text fusion leads these five methods on human Recall@20.
             Full-text BM25 has the highest human Hit@1: 22 correct answers,
@@ -465,8 +468,8 @@
       </section>
       <section id="confidence" class="wrap section confidence-section">
         <div class="section-intro">
-          <p class="section-no">04 / Confidence and abstention</p>
-          <h2>Does confidence help<br />choose which answers to keep?</h2>
+          <p class="section-no">Confidence and abstention</p>
+          <h2>Which answers<br />should we keep?</h2>
           <p id="confidence-intro">
             Compare predicted correctness with observed answers, then see what
             happens when lower-confidence answers are excluded.
@@ -477,8 +480,7 @@
             >Confidence model<select id="confidence-method"></select
           ></label>
           <p>
-            Score-and-margin model fitted on synthetic training queries. Plots
-            below use the 98 human queries.
+            Trained on synthetic queries · evaluated on 98 human questions
           </p>
         </div>
         <div class="confidence-layout">
@@ -526,25 +528,27 @@
             <figure>
               <div id="coverage-chart" class="svg-chart"></div>
               <figcaption class="plot-caption">
-                Coverage is the share of the 98 answers kept. Accuracy is
-                measured at every distinct confidence cutoff. The horizontal
-                line is accuracy when all 98 answers are kept. The marked point
-                follows the slider.
+                Move the cutoff to compare accuracy with the share of answers kept.
+                The dashed line shows accuracy with all 98 answers.
+                <details class="reading-details"><summary>Read the coverage plot</summary>
+                <p>Coverage is the share of the 98 answers kept. Accuracy is measured
+                at every distinct confidence cutoff. The marked point follows the slider.</p></details>
               </figcaption>
             </figure>
             <p id="threshold-context" class="control-help"></p>
-            <p class="footnote">
-              This replay uses the same 98 queries for exploration. It does not
-              validate a safe cutoff. No registered score-and-margin threshold
-              met the validation criteria of 20% or 50% error with at least 30
-              accepted queries.
-            </p>
+            <p class="research-caution">Exploratory replay · no validated safe cutoff</p>
+            <details class="reading-details">
+              <summary>Validation criteria and limits</summary>
+              <p>This replay uses the same 98 queries for exploration. No registered
+              score-and-margin threshold met the validation criteria of 20% or 50%
+              error with at least 30 accepted queries.</p>
+            </details>
           </div>
         </div>
       </section>
       <section id="evidence" class="wrap section">
         <div class="section-intro wide">
-          <p class="section-no">05 / Code and evidence</p>
+          <p class="section-no">Code and evidence</p>
           <h2>Reproduce the experiment</h2>
           <p>
             The code, protocols, saved predictions, and numerical reports are

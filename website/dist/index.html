@@ -1864,6 +1864,65 @@ body {
 #ui-toolbar #size-label, #ui-toolbar button { color: var(--text) !important; }
 #outcome-map { aspect-ratio: 500 / 248; }
 
+/* Keep the reading path short, with methods available on demand. */
+.reading-details,
+.ranking-more {
+  font-size: calc(13px * var(--font-scale));
+}
+.reading-details summary,
+.ranking-more summary {
+  min-height: 44px;
+  display: list-item;
+  align-content: center;
+  color: var(--ink);
+}
+.reading-details p {
+  max-width: 75ch;
+  line-height: 1.7;
+}
+.rankings.ranking-preview {
+  max-height: none;
+}
+.ranking-more {
+  padding-block: 0;
+  border-top: 1px solid var(--line);
+}
+.ranking-more[open] summary {
+  margin-bottom: 8px;
+}
+.research-caution {
+  margin-top: 24px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: calc(13px * var(--font-scale));
+}
+.section-intro > p:last-child {
+  line-height: 1.7;
+}
+.note-index,
+.plot-heading label,
+.diagnostic-toolbar label,
+.chart-controls label {
+  font-size: calc(13px * var(--font-scale));
+}
+#ui-toolbar button {
+  min-height: 44px;
+  min-width: 44px;
+}
+@media print {
+  .ranking-more > *,
+  .reading-details > * {
+    display: block !important;
+  }
+  .ranking-more .rankings {
+    max-height: none;
+  }
+}
+
+@media print { details::details-content { content-visibility: visible !important; height: auto !important; } }
+
     </style>
   </head>
   <body>
@@ -2000,7 +2059,7 @@ body {
       </div>
       <section id="findings" class="wrap section">
         <div class="section-intro">
-          <p class="section-no">01 / Two examples</p>
+          <p class="section-no">Two examples</p>
           <h2>Related entities,<br />different answer types</h2>
           <p>
             Both queries ask for a protein or gene. One method returns a related
@@ -2179,7 +2238,7 @@ body {
       <section id="explorer" class="explorer-section section">
         <div class="wrap">
           <div class="section-intro wide">
-            <p class="section-no">02 / Query explorer</p>
+            <p class="section-no">Query explorer</p>
             <h2>Compare the rankings</h2>
             <p>
               Compare any two methods across every human query. Open an entity
@@ -2229,18 +2288,21 @@ body {
               <p class="loading">Loading the saved experiment…</p>
             </article>
           </div>
+          <details class="reading-details">
+            <summary>How to read these rankings</summary>
           <p class="footnote">
             “Correct” means the released benchmark includes that entity as an
             answer. Rankings are saved experiment outputs, not live search or
             medical guidance. Raw scores are method-specific and should not be
             compared across methods.
           </p>
+          </details>
         </div>
       </section>
       <section id="results" class="wrap section">
         <div class="section-intro">
-          <p class="section-no">03 / Retrieval results</p>
-          <h2>Recall and first-answer<br />accuracy differ</h2>
+          <p class="section-no">Retrieval results</p>
+          <h2>Better recall, mixed<br />first answers</h2>
           <p>
             Full-text fusion leads these five methods on human Recall@20.
             Full-text BM25 has the highest human Hit@1: 22 correct answers,
@@ -2315,8 +2377,8 @@ body {
       </section>
       <section id="confidence" class="wrap section confidence-section">
         <div class="section-intro">
-          <p class="section-no">04 / Confidence and abstention</p>
-          <h2>Does confidence help<br />choose which answers to keep?</h2>
+          <p class="section-no">Confidence and abstention</p>
+          <h2>Which answers<br />should we keep?</h2>
           <p id="confidence-intro">
             Compare predicted correctness with observed answers, then see what
             happens when lower-confidence answers are excluded.
@@ -2327,8 +2389,7 @@ body {
             >Confidence model<select id="confidence-method"></select
           ></label>
           <p>
-            Score-and-margin model fitted on synthetic training queries. Plots
-            below use the 98 human queries.
+            Trained on synthetic queries · evaluated on 98 human questions
           </p>
         </div>
         <div class="confidence-layout">
@@ -2376,25 +2437,27 @@ body {
             <figure>
               <div id="coverage-chart" class="svg-chart"></div>
               <figcaption class="plot-caption">
-                Coverage is the share of the 98 answers kept. Accuracy is
-                measured at every distinct confidence cutoff. The horizontal
-                line is accuracy when all 98 answers are kept. The marked point
-                follows the slider.
+                Move the cutoff to compare accuracy with the share of answers kept.
+                The dashed line shows accuracy with all 98 answers.
+                <details class="reading-details"><summary>Read the coverage plot</summary>
+                <p>Coverage is the share of the 98 answers kept. Accuracy is measured
+                at every distinct confidence cutoff. The marked point follows the slider.</p></details>
               </figcaption>
             </figure>
             <p id="threshold-context" class="control-help"></p>
-            <p class="footnote">
-              This replay uses the same 98 queries for exploration. It does not
-              validate a safe cutoff. No registered score-and-margin threshold
-              met the validation criteria of 20% or 50% error with at least 30
-              accepted queries.
-            </p>
+            <p class="research-caution">Exploratory replay · no validated safe cutoff</p>
+            <details class="reading-details">
+              <summary>Validation criteria and limits</summary>
+              <p>This replay uses the same 98 queries for exploration. No registered
+              score-and-margin threshold met the validation criteria of 20% or 50%
+              error with at least 30 accepted queries.</p>
+            </details>
           </div>
         </div>
       </section>
       <section id="evidence" class="wrap section">
         <div class="section-intro wide">
-          <p class="section-no">05 / Code and evidence</p>
+          <p class="section-no">Code and evidence</p>
           <h2>Reproduce the experiment</h2>
           <p>
             The code, protocols, saved predictions, and numerical reports are
@@ -4293,7 +4356,7 @@ body {
       localStorage.setItem("ui-toolbar-pos", JSON.stringify(pos));
     }
     el.addEventListener("pointerdown", function (e) {
-      if (e.target.tagName === "BUTTON") return;
+      if (e.target.closest("button")) return;
       dragging = true;
       el.style.cursor = "grabbing";
       el.style.transition = "none";
