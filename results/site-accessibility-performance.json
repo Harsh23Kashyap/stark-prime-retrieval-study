@@ -1,0 +1,191 @@
+{
+  "date": "2026-11-27",
+  "site": "https://harsh23kashyap.github.io/stark-prime-retrieval-study/",
+  "deployedCommit": "1eefbc222bf9bb21a9dfb5387a856bf97e2f5188",
+  "deploymentRun": 46044463656,
+  "lighthouseVersion": "13.6.0",
+  "baselineReport": "https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-stark-prime-retrieval-study/e2vceteza6n0bk8fv0clah",
+  "finalReport": "https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-stark-prime-retrieval-study/niqn3osao6grnwggqi2fz6",
+  "fieldDataAvailable": false,
+  "mobile": {
+    "settings": "Moto G Power emulation, slow 4G, initial page load",
+    "before": {
+      "performance": 99,
+      "accessibility": 97,
+      "fcpSeconds": 1.7,
+      "lcpSeconds": 1.7,
+      "tbtMs": 0,
+      "cls": 0.017,
+      "speedIndexSeconds": 1.7
+    },
+    "after": {
+      "performance": 100,
+      "accessibility": 100,
+      "fcpSeconds": 0.9,
+      "lcpSeconds": 0.9,
+      "tbtMs": 0,
+      "cls": 0.004,
+      "speedIndexSeconds": 2.4
+    }
+  },
+  "desktop": {
+    "settings": "Desktop emulation, custom throttling, initial page load",
+    "before": {
+      "performance": 98,
+      "accessibility": 97,
+      "fcpSeconds": 0.4,
+      "lcpSeconds": 0.4,
+      "tbtMs": 0,
+      "cls": 0.095,
+      "speedIndexSeconds": 0.5
+    },
+    "after": {
+      "performance": 100,
+      "accessibility": 100,
+      "fcpSeconds": 0.3,
+      "lcpSeconds": 0.3,
+      "tbtMs": 0,
+      "cls": 0.008,
+      "speedIndexSeconds": 0.4
+    }
+  },
+  "screenReader": {
+    "status": "partial",
+    "actualVoiceOverStarted": true,
+    "originalOffSettingRestored": true,
+    "spokenOutputVerified": false,
+    "limitation": "VoiceOver caption/spoken output unavailable through native audit controls; rotor and announcements not certified. No NVDA, JAWS, or mobile screen-reader testing."
+  },
+  "assets": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "analysis.mjs",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "node-data.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "research-data.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "favicon.svg",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "fonts/instrument-serif-OFL.txt",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "fonts/libre-franklin.woff2",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "fonts/instrument-serif.woff2",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "fonts/libre-franklin-OFL.txt",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/LICENSE",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/source.zip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/followup.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/report.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/retrieval-protocol.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/paper-notes.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/node-data.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/research-data.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/findings.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/cases.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/retrieval-controls.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/context-fusion-addendum.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/protocol.md",
+      "status": 200,
+      "matches": true
+    }
+  ],
+  "checks": [
+    "98 pre-rendered map links and 5/1/16/76 outcome counts verified",
+    "RBPMS search 1; unmatched search 0; reset 98",
+    "skip link focuses query-detail",
+    "dialog Escape closes and restores invoking button focus",
+    "390px viewport has 390px document width",
+    "project Ruff passes",
+    "Node diagnostic tests 3 pass",
+    "node syntax and git diff checks pass"
+  ],
+  "remainingObservations": [
+    "Mobile Speed Index increased from 1.7s to 2.4s despite faster paint, lower CLS, and higher overall score. Single runs vary.",
+    "GitHub Pages cache lifetime remains a Lighthouse opportunity; provider controls response headers.",
+    "Automated accessibility score is not a manual screen-reader pass or WCAG certification."
+  ]
+}

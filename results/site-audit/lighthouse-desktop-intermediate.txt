@@ -1,0 +1,255 @@
+- banner:
+  - link "PageSpeed Insights logo PageSpeed Insights":
+    - /url: ./
+    - img "PageSpeed Insights logo"
+    - generic: PageSpeed Insights
+  - button "Copy Link":
+    - generic: Copy Link
+  - generic: Docs
+  - link "Docs":
+    - /url: https://developers.google.com/speed/docs/insights/v5/about
+- generic: Report from Nov 27, 2026, 11:15:18 PM
+- textbox:
+  - /placeholder: Enter a web page URL
+  - text: https://harsh23kashyap.github.io/stark-prime-retrieval-study/
+- paragraph: Enter a valid URL
+- button "Analyze":
+  - generic: Analyze
+- tablist:
+  - tab "Mobile":
+    - generic: smartphone
+    - generic: Mobile
+  - tab "Desktop" [active] [selected]:
+    - generic: computer
+    - generic: Desktop
+- text: — — — — — —
+- tabpanel "Desktop":
+  - generic: Discover what your real users are experiencing
+  - button "button":
+  - generic: No Data
+  - separator
+  - generic: Diagnose performance issues
+  - article:
+    - link "100 Performance":
+      - /url: "#performance"
+      - generic: "100"
+      - generic: Performance
+    - link "97 Accessibility":
+      - /url: "#accessibility"
+      - generic: "97"
+      - generic: Accessibility
+    - link "100 Best Practices":
+      - /url: "#best-practices"
+      - generic: "100"
+      - generic: Best Practices
+    - link "100 SEO":
+      - /url: "#seo"
+      - generic: "100"
+      - generic: SEO
+    - link "2/2 Agentic Browsing":
+      - /url: "#agentic-browsing"
+      - generic: 2/2
+      - generic: Agentic Browsing
+    - text: Values are estimated and may vary. The
+    - link "performance score is calculated":
+      - /url: https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/?utm_source=lighthouse&utm_medium=lr
+    - text: directly from these metrics.
+    - link "See calculator.":
+      - /url: https://googlechrome.github.io/lighthouse/scorecalc/#FCP=272&LCP=272&TBT=0&CLS=0.01&SI=493&TTI=272&device=desktop&version=13.6.0
+    - generic: 0–49
+    - generic: 50–89
+    - generic: 90–100
+    - img "Final Screenshot"
+    - checkbox "Toggle the display of metric descriptions"
+    - generic: Metrics
+    - generic: Expand view
+    - generic: First Contentful Paint
+    - generic: 0.3 s
+    - generic: Largest Contentful Paint
+    - generic: 0.3 s
+    - generic: Total Blocking Time
+    - generic: 0 ms
+    - generic: Cumulative Layout Shift
+    - generic: "0.008"
+    - generic: Speed Index
+    - generic: 0.5 s
+    - list:
+      - listitem: Captured at Nov 27, 2026, 11:15 PM GMT+5:30
+      - listitem: Emulated Desktop with Lighthouse 13.6.0
+      - listitem: Single page session
+      - listitem: Initial page load
+      - listitem: Custom throttling
+      - listitem: Using HeadlessChromium 157.0.8103.38 with lr
+    - button "View Treemap"
+    - img "Screenshot"
+    - img "Screenshot"
+    - img "Screenshot"
+    - img "Screenshot"
+    - img "Screenshot"
+    - img "Screenshot"
+    - img "Screenshot"
+    - img "Screenshot"
+    - generic: "Show audits relevant to:"
+    - radio "All" [checked]
+    - generic: All
+    - radio "FCP"
+    - generic "First Contentful Paint": FCP
+    - radio "LCP"
+    - generic "Largest Contentful Paint": LCP
+    - radio "CLS"
+    - generic "Cumulative Layout Shift": CLS
+    - generic: Insights
+    - generic "Network dependency tree":
+      - generic: Network dependency tree
+    - generic "Use efficient cache lifetimes —Est savings of 51 KiB":
+      - generic: Use efficient cache lifetimes
+      - text: —Est savings of 51 KiB
+    - generic "Layout shift culprits":
+      - generic: Layout shift culprits
+    - generic "LCP breakdown":
+      - generic: LCP breakdown
+    - text: These insights are also available in the Chrome DevTools Performance Panel -
+    - link "record a trace":
+      - /url: https://developer.chrome.com/docs/devtools/performance/reference?utm_source=lighthouse&utm_medium=lr
+    - text: to view more detailed information.
+    - generic "Passed audits (23) Show":
+      - generic: Passed audits (23)
+      - generic: Show
+    - text: — — —
+    - heading "97 Accessibility" [level=2]:
+      - generic: "97"
+      - generic: Accessibility
+    - text: These checks highlight opportunities to
+    - link "improve the accessibility of your web app":
+      - /url: https://developer.chrome.com/docs/lighthouse/accessibility/?utm_source=lighthouse&utm_medium=lr
+    - text: . Automatic detection can only detect a subset of issues and does not guarantee the accessibility of your web app, so
+    - link "manual testing":
+      - /url: https://web.dev/articles/how-to-review?utm_source=lighthouse&utm_medium=lr
+    - text: is also encouraged.
+    - generic: Contrast
+    - generic "Background and foreground colors do not have a sufficient contrast ratio.":
+      - generic: Background and foreground colors do not have a sufficient contrast ratio.
+    - generic: These are opportunities to improve the legibility of your content.
+    - generic "Additional items to manually check (10) Show":
+      - generic: Additional items to manually check (10)
+      - generic: Show
+    - text: These items address areas which an automated testing tool cannot cover. Learn more in our guide on
+    - link "conducting an accessibility review":
+      - /url: https://web.dev/articles/how-to-review?utm_source=lighthouse&utm_medium=lr
+    - text: .
+    - generic "Passed audits (29) Show":
+      - generic: Passed audits (29)
+      - generic: Show
+    - generic "Not applicable (33) Show":
+      - generic: Not applicable (33)
+      - generic: Show
+    - heading "100 Best Practices" [level=2]:
+      - generic: "100"
+      - generic: Best Practices
+    - generic: Trust and Safety
+    - generic "Ensure CSP is effective against XSS attacks":
+      - generic: Ensure CSP is effective against XSS attacks
+    - generic "Use a strong HSTS policy":
+      - generic: Use a strong HSTS policy
+    - generic "Ensure proper origin isolation with COOP":
+      - generic: Ensure proper origin isolation with COOP
+    - generic "Mitigate clickjacking with XFO or CSP":
+      - generic: Mitigate clickjacking with XFO or CSP
+    - generic "Mitigate DOM-based XSS with Trusted Types":
+      - generic: Mitigate DOM-based XSS with Trusted Types
+    - generic: Browser Compatibility
+    - generic "Baseline Features":
+      - generic: Baseline Features
+    - generic "Passed audits (13) Show":
+      - generic: Passed audits (13)
+      - generic: Show
+    - generic "Not applicable (2) Show":
+      - generic: Not applicable (2)
+      - generic: Show
+    - heading "100 SEO" [level=2]:
+      - generic: "100"
+      - generic: SEO
+    - text: These checks ensure that your page is following basic search engine optimization advice. There are many additional factors Lighthouse does not score here that may affect your search ranking, including performance on
+    - link "Core Web Vitals":
+      - /url: https://web.dev/explore/vitals?utm_source=lighthouse&utm_medium=lr
+    - text: .
+    - link "Learn more about Google Search Essentials":
+      - /url: https://support.google.com/webmasters/answer/35769
+    - text: .
+    - generic "Additional items to manually check (1) Hide":
+      - generic: Additional items to manually check (1)
+      - generic: Hide
+    - generic "Structured data is valid":
+      - generic: Structured data is valid
+    - generic: Run these additional validators on your site to check additional SEO best practices.
+    - generic "Passed audits (7) Show":
+      - generic: Passed audits (7)
+      - generic: Show
+    - generic "Not applicable (3) Show":
+      - generic: Not applicable (3)
+      - generic: Show
+    - heading "2/2 Agentic Browsing" [level=2]:
+      - generic: 2/2
+      - generic: Agentic Browsing
+    - text: These checks ensure high-quality,
+    - link "browsable websites for AI agents":
+      - /url: https://goo.gle/lighthouse-agentic-web
+    - text: and validate the correctness of WebMCP integrations. This category is still under development and subject to change.
+    - generic "Passed audits (2) Show":
+      - generic: Passed audits (2)
+      - generic: Show
+    - text: — —
+    - generic "Not applicable (5) Show":
+      - generic: Not applicable (5)
+      - generic: Show
+- contentinfo:
+  - generic: More on PageSpeed Insights
+  - link "What's new":
+    - /url: https://developers.google.com/speed/docs/insights/release_notes
+  - link "Documentation":
+    - /url: https://developers.google.com/speed/docs/insights/v5/about
+  - link "Learn about Web Performance":
+    - /url: https://developers.google.com/speed
+  - link "Ask questions on Stack Overflow":
+    - /url: https://stackoverflow.com/questions/tagged/pagespeed-insights
+  - link "Mailing list":
+    - /url: https://groups.google.com/g/pagespeed-insights-discuss
+  - generic: Related Content
+  - link "Updates":
+    - /url: https://developer.chrome.com/blog
+  - link "Web Fundamentals":
+    - /url: https://developers.google.com/focus/web-development
+  - link "Case Studies":
+    - /url: https://web.dev/case-studies
+  - link "Podcasts":
+    - /url: https://web.dev/shows
+  - generic: Connect
+  - link "Twitter":
+    - /url: https://twitter.com/ChromiumDev
+  - link "Youtube":
+    - /url: https://www.youtube.com/user/ChromeDevelopers
+  - link "Google Developers Logo":
+    - /url: https://developers.google.com/
+    - img "Google Developers Logo"
+  - link "Chrome":
+    - /url: https://developer.chrome.com/
+  - link "Firebase":
+    - /url: https://firebase.google.com/
+  - link "All products":
+    - /url: https://developers.google.com/products/
+  - link "Terms and Privacy Policy":
+    - /url: https://policies.google.com/
+  - text: For details, see the
+  - link "Google Developers Site Policies":
+    - /url: https://developers.google.com/terms/site-policies
+  - text: .
+- document:
+  - button "Chat with page":
+    - text: Chat with page
+  - button "✕ Merlin ⌘M Open Merlin":
+    - generic: ✕
+    - img "Merlin"
+    - generic: ⌘M
+    - text: Open Merlin
+  - button "Settings":
+    - text: Settings
