@@ -1,3 +1,10 @@
+import {
+  calibrationBins,
+  selectionCurve,
+  thresholdStats,
+  recallChanges,
+} from "./analysis.mjs";
+
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -99,7 +106,7 @@
         const state = outcome(item.methods.dense, item.methods.rrf_full);
         const x = (index % 14) * 36 + 2,
           y = Math.floor(index / 14) * 36 + 2;
-        return `<a class="query-tile" href="#q=${item.id}&left=dense&right=rrf_full" aria-label="Query ${item.id}: ${outcomeNames[state]}"><title>Query ${item.id}: ${escape(item.query)} — ${outcomeNames[state]}</title><rect x="${x}" y="${y}" width="28" height="28" rx="3" fill="${colors[state]}"/><text x="${x + 14}" y="${y + 18}" text-anchor="middle" fill="${state === "both_wrong" ? "#354032" : "#fdfbf7"}" style="font-size:calc(10px * var(--font-scale))">${item.id}</text></a>`;
+        return `<a class="query-tile" href="#q=${item.id}&left=dense&right=rrf_full" aria-label="Query ${item.id}: ${outcomeNames[state]}"><title>Query ${item.id}: ${escape(item.query)}: ${outcomeNames[state]}</title><rect x="${x}" y="${y}" width="28" height="28" rx="3" fill="${colors[state]}"/><text x="${x + 14}" y="${y + 18}" text-anchor="middle" fill="${state === "both_wrong" ? "#354032" : "#fdfbf7"}" style="font-size:calc(10px * var(--font-scale))">${item.id}</text></a>`;
       })
       .join("");
     $("outcome-map").innerHTML =
@@ -151,7 +158,7 @@
   }
 
   function nodeButton(node) {
-    return `<button class="node-link" data-node="${node.id}">${escape(node.name)} <span aria-hidden="true">↗</span></button>`;
+    return `<button class="node-link" data-node="${node.id}">${escape(node.name)} <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button>`;
   }
 
   function renderRanking(item, methodId) {
@@ -199,17 +206,132 @@
       `${descriptions[metric]} ${split === "human" ? "98 human queries" : "2,801 synthetic test queries"}. Values shown as percentages; accent marks the largest observed value, not statistical significance.`;
   }
 
-  function renderThreshold() {
-    const threshold = Number($("threshold").value) / 100;
-    const accepted = data.cases.filter(
-      (item) => item.methods.rrf_full.confidence >= threshold,
+  function chartSvg(
+    title,
+    content,
+    width = 480,
+    height = 300,
+    interactive = false,
+  ) {
+    return `<svg viewBox="0 0 ${width} ${height}" role="${interactive ? "group" : "img"}" aria-label="${escape(title)}"><title>${escape(title)}</title>${content}</svg>`;
+  }
+
+  function renderDeltas() {
+    const method = $("change-method").value;
+    const label = data.methods.find((item) => item.id === method).label;
+    const changes = recallChanges(data.cases, method);
+    const gains = changes.filter((item) => item.change > 0).length;
+    const losses = changes.filter((item) => item.change < 0).length;
+    const x = (index) => 56 + index * 9.4;
+    const y = (value) => 128 - value * 96;
+    let drawing = [-1, -0.5, 0, 0.5, 1]
+      .map(
+        (value) =>
+          `<line class="plot-grid" x1="48" y1="${y(value)}" x2="984" y2="${y(value)}" stroke="#d6d6ca"/><text class="plot-label" x="36" y="${y(value) + 6}" text-anchor="end">${value > 0 ? "+" : ""}${value * 100}</text>`,
+      )
+      .join("");
+    drawing += changes
+      .map(
+        (item, index) =>
+          `<a href="#q=${item.id}&left=dense&right=${method}" aria-label="Query ${item.id}, recall change ${item.change > 0 ? "+" : ""}${(item.change * 100).toFixed(2)} percentage points"><title>Query ${item.id}: ${escape(item.query)}. Change ${(item.change * 100).toFixed(2)} pp</title><line class="${item.change > 0 ? "plot-accent" : item.change < 0 ? "plot-negative" : "plot-muted"}" x1="${x(index)}" y1="128" x2="${x(index)}" y2="${y(item.change)}" stroke="#63785f"/><circle class="${item.change > 0 ? "plot-accent" : item.change < 0 ? "plot-negative" : "plot-muted"}" cx="${x(index)}" cy="${y(item.change)}" r="4" fill="#63785f"/></a>`,
+      )
+      .join("");
+    drawing +=
+      '<text class="plot-label" x="48" y="260">Lower recall</text><text class="plot-label" x="984" y="260" text-anchor="end">Higher recall</text><text class="plot-label" x="516" y="288" text-anchor="middle">98 human queries, sorted by change (percentage points)</text>';
+    $("recall-deltas").innerHTML = chartSvg(
+      `${label} compared with dense: per-query Recall@20 changes`,
+      drawing,
+      1020,
+      308,
+      true,
     );
-    const correct = accepted.filter(
-      (item) => item.methods.rrf_full.correct,
-    ).length;
-    $("threshold-value").textContent = `${Math.round(threshold * 100)}%`;
+    $("delta-summary").textContent =
+      `${label} vs dense: ${gains} queries improve, ${losses} decline, ${changes.length - gains - losses} are unchanged. Mean change: ${((data.summary[method].retrieval.human.recall20 - data.summary.dense.retrieval.human.recall20) * 100).toFixed(2)} percentage points.`;
+  }
+
+  function confidenceRows() {
+    return data.cases.map((item) => item.methods[$("confidence-method").value]);
+  }
+
+  function renderConfidence() {
+    const method = $("confidence-method").value;
+    const label = data.methods.find((item) => item.id === method).label;
+    const summary = data.summary[method];
+    const rows = confidenceRows();
+    const values = rows.map((row) => row.confidence);
+    const low = Math.min(...values),
+      high = Math.max(...values);
+    const upper = (Math.floor(high * 1000) + 1) / 10;
+    $("threshold").max = upper;
+    $("threshold").value = 0;
+    $("threshold-range").textContent = `${upper.toFixed(1)}% cutoff`;
+    $("confidence-range").textContent =
+      `Saved confidence scores: ${percent(low)} to ${percent(high)}. A cutoff above ${percent(high)} keeps no answers.`;
+    $("confidence-intro").textContent =
+      `${label} predicts ${percent(summary.confidence.human.mean_confidence)} mean correctness on the human split. Its first answer is correct ${percent(summary.retrieval.human.hit1)} of the time. The model was fitted on synthetic queries.`;
+    $("confidence-figures").innerHTML =
+      `<div><span>Mean prediction</span><strong>${percent(summary.confidence.human.mean_confidence)}</strong></div><div><span>Observed accuracy</span><strong>${percent(summary.retrieval.human.hit1)}</strong></div><p>Calibration error (10 bins): <b>${summary.confidence.test.ece10.toFixed(4)}</b> synthetic test / <b>${summary.confidence.human.ece10.toFixed(4)}</b> human</p>`;
+    const bins = calibrationBins(rows).filter((bin) => bin.count);
+    const groupWidth = 360 / bins.length;
+    let bars = [0, 0.25, 0.5, 0.75, 1]
+      .map(
+        (value) =>
+          `<line class="plot-grid" x1="56" x2="436" y1="${232 - value * 184}" y2="${232 - value * 184}" stroke="#d6d6ca"/><text class="plot-label" x="44" y="${238 - value * 184}" text-anchor="end">${Math.round(value * 100)}%</text>`,
+      )
+      .join("");
+    bars += bins
+      .map((bin, index) => {
+        const center = 66 + groupWidth * (index + 0.5);
+        const width = Math.min(32, groupWidth * 0.26);
+        return `<g><title>Confidence ${bin.lower * 100} to ${bin.upper * 100}%: ${bin.count} queries, predicted ${percent(bin.confidence)}, observed ${percent(bin.accuracy)}</title><rect class="plot-neutral-fill" x="${center - width - 3}" y="${232 - bin.confidence * 184}" width="${width}" height="${bin.confidence * 184}" fill="#63785f"/><rect class="plot-accent" x="${center + 3}" y="${232 - bin.accuracy * 184}" width="${width}" height="${bin.accuracy * 184}" fill="#a35413"/><text class="plot-label" x="${center}" y="260" text-anchor="middle">${Math.round(bin.lower * 100)}–${Math.round(bin.upper * 100)}%</text><text class="plot-label" x="${center}" y="284" text-anchor="middle">n = ${bin.count}</text></g>`;
+      })
+      .join("");
+    $("calibration-chart").innerHTML = chartSvg(
+      "Mean predicted correctness and observed accuracy in occupied confidence bins",
+      bars,
+    );
+    $("calibration-caption").innerHTML =
+      '<span class="chart-legend"><span><i class="swatch both_right"></i>Mean prediction</span><span><i class="swatch fixed"></i>Observed accuracy</span></span><span>Ten fixed bins of width 10 percentage points; empty bins omitted. Small groups can have unstable accuracy.</span>';
+    renderThreshold();
+  }
+
+  function renderThreshold() {
+    const rows = confidenceRows();
+    const threshold = Number($("threshold").value) / 100;
+    const stats = thresholdStats(rows, threshold);
+    const baseline = thresholdStats(rows, 0).accuracy;
+    $("threshold-value").textContent = `${(threshold * 100).toFixed(1)}%`;
     $("threshold-result").innerHTML =
-      `<span><strong>${accepted.length}</strong> / 98 accepted</span><span>${accepted.length ? `<strong>${percent(correct / accepted.length)}</strong> accuracy · ${correct} correct` : "No accepted answers; accuracy undefined"}</span>`;
+      `<span><strong>${stats.accepted}</strong> / 98 kept<br><small>${percent(stats.coverage)} coverage</small></span><span>${stats.accuracy !== null ? `<strong>${percent(stats.accuracy)}</strong> accuracy<br><small>${stats.correct} correct / ${stats.accepted - stats.correct} incorrect</small>` : "No answers kept<br><small>Accuracy cannot be calculated</small>"}</span>`;
+    $("threshold-context").textContent = !stats.accepted
+      ? "Lower the cutoff to include answers. No saved confidence score reaches this value."
+      : stats.accepted < 30
+        ? `Only ${stats.accepted} answers remain. Accuracy from this small group is uncertain; the registered procedure required at least 30.`
+        : `At this cutoff, ${stats.correct} of ${stats.accepted} accepted answers match the gold labels. Compare with ${percent(baseline)} accuracy when all answers are kept.`;
+    const x = (value) => 56 + value * 380,
+      y = (value) => 232 - value * 184;
+    const points = selectionCurve(rows);
+    let drawing = [0, 0.25, 0.5, 0.75, 1]
+      .map(
+        (value) =>
+          `<line class="plot-grid" x1="56" x2="436" y1="${y(value)}" y2="${y(value)}" stroke="#d6d6ca"/><text class="plot-label" x="44" y="${y(value) + 6}" text-anchor="end">${value * 100}%</text><text class="plot-label" x="${x(value)}" y="260" text-anchor="middle">${value * 100}%</text>`,
+      )
+      .join("");
+    drawing += `<line class="plot-baseline" x1="56" x2="436" y1="${y(baseline)}" y2="${y(baseline)}" stroke="#63785f" stroke-dasharray="5 5"/><polyline class="plot-line" points="${points.map((point) => `${x(point.coverage)},${y(point.accuracy)}`).join(" ")}" fill="none" stroke="#a35413" stroke-width="2"/>`;
+    drawing += points
+      .map(
+        (point) =>
+          `<circle class="plot-muted" cx="${x(point.coverage)}" cy="${y(point.accuracy)}" r="2" fill="#63785f"><title>${point.accepted} kept, ${percent(point.accuracy)} accuracy, cutoff ${percent(point.threshold)}</title></circle>`,
+      )
+      .join("");
+    if (stats.accepted)
+      drawing += `<circle class="plot-selected" cx="${x(stats.coverage)}" cy="${y(stats.accuracy)}" r="6" fill="#a35413" stroke="#fdfbf7" stroke-width="2"/>`;
+    drawing +=
+      '<text class="plot-label" x="56" y="24">Accuracy among kept answers</text><text class="plot-label" x="246" y="292" text-anchor="middle">Coverage (fraction of 98 answers kept)</text>';
+    $("coverage-chart").innerHTML = chartSvg(
+      "Accuracy versus coverage on the 98 human queries",
+      drawing,
+    );
   }
 
   async function inspectNode(id) {
@@ -268,6 +390,8 @@
         renderDetail();
       }
       if (["split", "metric"].includes(id)) renderMetrics();
+      if (id === "change-method") renderDeltas();
+      if (id === "confidence-method") renderConfidence();
     });
     document.addEventListener("input", (event) => {
       if (event.target.id === "search") {
@@ -384,7 +508,12 @@
       renderList();
       renderDetail();
       renderMetrics();
-      renderThreshold();
+      $("change-method").innerHTML = options;
+      $("change-method").value = "rrf_full";
+      $("confidence-method").innerHTML = options;
+      $("confidence-method").value = "rrf_full";
+      renderDeltas();
+      renderConfidence();
       attachEvents();
       $("provenance").innerHTML =
         `<p>Dataset: <a href="${data.meta.datasetUrl}">${escape(data.meta.dataRevision)}</a></p><p>Upstream STaRK code: ${escape(data.meta.codeRevision)}</p><p>Encoder: ${escape(data.meta.model)}<br>Revision: ${escape(data.meta.modelRevision)}</p><p>Local research baseline: ${escape(data.meta.sourceCommit)}</p><p>Export hash: ${escape(data.meta.outputHash)}<br>${escape(data.meta.outputHashScope)}</p><p>Graph artifacts: ${Object.entries(

@@ -19,6 +19,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+      - name: Check diagnostic calculations
+        run: node --test website/analysis.test.mjs
       - name: Build static website
         run: python3 website/build.py
       - name: Configure Pages

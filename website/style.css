@@ -1,13 +1,13 @@
 :root {
   --font-scale: 1;
-  --paper: #f7f4ed;
-  --surface: #fdfbf7;
-  --raised: #eeeae1;
+  --paper: #f8f7f2;
+  --surface: #fffefa;
+  --raised: #efeee7;
   --ink: #203c32;
   --text: #272d28;
   --secondary: #535b53;
   --muted: #62685f;
-  --line: #d6d6ca;
+  --line: #d8d9ce;
   --accent: #a35413;
   --positive: #286348;
   --negative: #9d443b;
@@ -157,7 +157,7 @@ button:hover {
   grid-template-columns: 0.95fr 1.05fr;
   gap: 64px;
   align-items: center;
-  padding-block: 80px 72px;
+  padding-block: 64px;
 }
 .eyebrow,
 .section-no {
@@ -177,15 +177,15 @@ h2 {
   font-family: "Instrument Serif", Georgia, serif;
   color: var(--ink);
   font-weight: 400;
-  line-height: 1.04;
+  line-height: 1.1;
 }
 h1 {
-  font-size: calc(72px * var(--font-scale));
+  font-size: calc(64px * var(--font-scale));
   letter-spacing: -0.025em;
   margin-bottom: 24px;
 }
 h2 {
-  font-size: calc(56px * var(--font-scale));
+  font-size: calc(48px * var(--font-scale));
   letter-spacing: -0.02em;
 }
 h3 {
@@ -347,7 +347,7 @@ figcaption p {
   white-space: nowrap;
 }
 .section {
-  padding-block: 88px;
+  padding-block: 64px;
 }
 .section-intro {
   display: grid;
@@ -1449,7 +1449,7 @@ select {
   body {
     background: white !important;
     color: #222 !important;
-    font-size: 12pt;
+    font-size: calc(16px * var(--font-scale));
   }
   #ui-toolbar,
   #ui-edit-bar,
@@ -1515,5 +1515,176 @@ select {
   .answer-pair small,
   .footer p {
     font-size: calc(11px * var(--font-scale));
+  }
+}
+
+.diagnostic-block {
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+.plot-heading,
+.diagnostic-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+.plot-heading h3,
+.calibration-figure h3 {
+  font-size: calc(20px * var(--font-scale));
+}
+.plot-heading p,
+.diagnostic-toolbar p,
+.control-help {
+  font-size: calc(13px * var(--font-scale));
+  color: var(--secondary);
+  margin-top: 8px;
+}
+.plot-heading label,
+.diagnostic-toolbar label {
+  min-width: 240px;
+}
+.diagnostic-toolbar {
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.diagnostic-toolbar p {
+  max-width: 600px;
+  margin: 0;
+}
+.svg-chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.plot-label {
+  font-size: calc(17px * var(--font-scale));
+  fill: var(--muted);
+}
+.plot-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.plot-muted {
+  fill: var(--muted);
+  stroke: var(--muted);
+}
+.plot-accent {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.plot-negative {
+  fill: var(--negative);
+  stroke: var(--negative);
+}
+.plot-neutral-fill {
+  fill: var(--right);
+}
+.plot-baseline {
+  stroke: var(--right);
+}
+.plot-line {
+  stroke: var(--accent);
+}
+.plot-selected {
+  fill: var(--accent);
+  stroke: var(--surface);
+}
+.svg-chart a:hover circle,
+.svg-chart a:focus circle {
+  r: 7;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.plot-caption {
+  font-size: calc(12px * var(--font-scale));
+  line-height: 1.7;
+  color: var(--secondary);
+  margin-top: 16px;
+}
+.calibration-figure {
+  margin-top: 32px;
+}
+.chart-legend {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.chart-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: calc(11px * var(--font-scale));
+}
+.threshold-panel .control-help {
+  margin-bottom: 24px;
+}
+.threshold-panel label {
+  margin-top: 24px;
+}
+.threshold-panel output {
+  float: right;
+  font-size: calc(15px * var(--font-scale));
+}
+#threshold-result {
+  padding-block: 24px;
+  margin-block: 24px;
+  border-block: 1px solid var(--line);
+  justify-content: space-between;
+}
+#threshold-result small {
+  color: var(--muted);
+  font-size: calc(11px * var(--font-scale));
+}
+.ui-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  vertical-align: -3px;
+}
+.node-link .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 800px) {
+  .plot-heading,
+  .diagnostic-toolbar {
+    align-items: start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .plot-heading label,
+  .diagnostic-toolbar label {
+    min-width: 0;
+    width: 100%;
+  }
+  #recall-deltas {
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  #recall-deltas svg {
+    min-width: 680px;
+  }
+}
+@media (max-width: 480px) {
+  .threshold-panel {
+    padding: 16px;
+  }
+  .plot-caption,
+  .control-help {
+    font-size: calc(12px * var(--font-scale));
+  }
+  .chart-legend {
+    gap: 16px;
   }
 }

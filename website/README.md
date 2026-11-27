@@ -17,7 +17,9 @@ Open http://localhost:8766. The generated data exports are committed, so ordinar
 
 - `template.html`: page structure and research narrative
 - `style.css`: responsive paper-and-ink design, light/dark themes, print styles
-- `app.js`: query filtering, method comparison, deep links, entity inspection, charts, threshold replay
+- `app.js`: query filtering, method comparison, deep links, entity inspection, and chart rendering
+- `analysis.mjs`: calibration bins, recall changes, and accuracy/coverage calculations
+- `analysis.test.mjs`: boundary checks and agreement with the saved study summaries
 - `editor.html`: local preview/editor infrastructure required by the UI skill; edits never change the repository or published site
 - `dist/`: deployed files, including saved data and downloads
 - `DESIGN.md`: design direction and Unslop attribution
@@ -48,3 +50,9 @@ All asset paths are relative so the site works under the repository's Pages subd
 “Correct” means membership in the released gold labels. Confidence concerns top-1 correctness, not Recall@20. The threshold slider is a descriptive replay of the human split, with no safety guarantee. Full-context fusion and the related comparisons are exploratory. Graph orientation is stored dataset direction, not causality. See the original protocols and reports for uncertainty and limits.
 
 The public repository starts from a fresh snapshot. The original local research commits are retained on the local `local-study-history` branch because GitHub blocked their private commit email. Public commits use GitHub’s no-reply address. Provenance hashes naming the local research baseline refer to that retained history, not a public GitHub commit. The website’s contact address remains the project Gmail address.
+
+## Diagnostic plots
+
+The recall-change plot links each of the 98 points to its saved query. It compares the selected method with dense retrieval. The confidence section supports all five methods and includes observed accuracy by confidence bin, plus accuracy versus coverage at each distinct cutoff. Tied confidence scores are accepted together. The slider uses the observed range, with one empty-selection endpoint above the highest score.
+
+Run the plot calculation checks with `node --test website/analysis.test.mjs`. These checks recompute the reported calibration error and mean recall change for each method from the exported rows. The website build and these checks also run in the Pages workflow.

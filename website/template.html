@@ -8,7 +8,7 @@
       name="description"
       content="An independent STaRK-Prime retrieval study. Inspect 98 human queries, five retrieval methods, actual rankings, and the failures that aggregate scores hide."
     />
-    <title>STaRK-Prime — Failure Explorer</title>
+    <title>STaRK-Prime | Failure Explorer</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,7 +25,7 @@
     <main id="ui-content">
       <header class="masthead wrap">
         <a class="wordmark" href="#"
-          >STaRK-Prime <span>Field notes / 01</span></a
+          >STaRK-Prime <span>Retrieval notebook</span></a
         >
         <nav aria-label="Main">
           <a href="#explorer">Explore queries</a><a href="#results">Results</a
@@ -41,19 +41,42 @@
       </header>
       <section class="hero wrap" aria-labelledby="headline">
         <div class="hero-copy">
-          <p class="eyebrow">Independent retrieval study · November 2026</p>
-          <h1 id="headline">What does better<br />retrieval still miss?</h1>
+          <h1 id="headline">Higher recall.<br />Which answers improve?</h1>
           <p class="lead">
-            Combining lexical and dense search finds more relevant answers. But
-            on STaRK-Prime’s human questions, even the stronger method gets the
-            first answer wrong 77 times out of 98.
+            Full-text fusion raises human Recall@20 from 35.58% to 45.65%. Its
+            first answer is correct for 21 of 98 questions. Inspect the rankings
+            to see what improved and what went wrong.
           </p>
           <div class="actions">
             <a class="button primary" href="#explorer"
-              >Open the failure explorer <span aria-hidden="true">↗</span></a
+              >Explore the queries
+              <span aria-hidden="true"
+                ><svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
             ><a class="text-link" href="#findings"
-              >Start with two cases <span aria-hidden="true">↓</span></a
-            >
+              >See two examples
+              <span aria-hidden="true"
+                ><svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 4v16M5 13l7 7 7-7" /></svg></span
+            ></a>
           </div>
           <p class="byline">
             A study by
@@ -66,7 +89,23 @@
         </div>
         <figure class="outcome-figure">
           <div class="figure-top">
-            <span>98 human questions</span><span>Dense → full-text fusion</span>
+            <span>98 human questions</span
+            ><span
+              >Dense
+              <svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16M13 5l7 7-7 7" />
+              </svg>
+              full-text fusion</span
+            >
           </div>
           <div id="outcome-map" aria-label="Query outcomes">
             <p class="loading">Loading saved results…</p>
@@ -78,10 +117,7 @@
               ><span><i class="swatch both_right"></i>16 stay correct</span
               ><span><i class="swatch both_wrong"></i>76 stay wrong</span>
             </div>
-            <p>
-              One square, one real query. Select a square to inspect its
-              rankings.
-            </p>
+            <p>Select a query to compare its saved rankings</p>
           </figcaption>
           <div class="figure-foot">
             <span>Hit@1 outcomes · benchmark labels</span
@@ -97,20 +133,33 @@
           >
         </p>
         <p>
-          More relevant candidates make the top 20.<br /><span
-            >The first answer is still a different problem.</span
+          21 of 98 first answers correct<br /><span
+            >Full-text fusion on the human split</span
           >
         </p>
-        <a href="#results">See the comparison ↗</a>
+        <a href="#results"
+          >See the comparison
+          <svg
+            class="ui-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 19 19 5M5 5h14v14" /></svg
+        ></a>
       </div>
       <section id="findings" class="wrap section">
         <div class="section-intro">
-          <p class="section-no">01 / A closer look</p>
-          <h2>Right neighborhood.<br />Wrong kind of answer.</h2>
+          <p class="section-no">01 / Two examples</p>
+          <h2>Related entities,<br />different answer types</h2>
           <p>
-            These two cases suggest a useful question: can the requested answer
-            type help retrieval avoid returning a related entity of the wrong
-            type?
+            Both queries ask for a protein or gene. One method returns a related
+            function or disease instead. An answer-type check is a possible next
+            experiment.
           </p>
         </div>
         <div class="case-studies">
@@ -119,7 +168,7 @@
               <span class="status fixed">Fixed by fusion</span
               ><span>Query 35</span>
             </div>
-            <h3>A gene, not its function</h3>
+            <h3>Query 35: retrieving the gene</h3>
             <p class="question">
               “What's an example of a gene that is part of the RNA recognition
               motif family and is involved in transcription coactivator
@@ -129,13 +178,50 @@
               <div>
                 <span>Dense · incorrect</span
                 ><button class="node-link" data-node="55462">
-                  transcription coactivator activity ↗</button
+                  transcription coactivator activity
+                  <svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 19 19 5M5 5h14v14" />
+                  </svg></button
                 ><small>Molecular function</small>
               </div>
-              <span class="pair-arrow" aria-hidden="true">→</span>
+              <span class="pair-arrow" aria-hidden="true"
+                ><svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16M13 5l7 7-7 7" /></svg
+              ></span>
               <div>
                 <span>Fusion · correct</span
-                ><button class="node-link" data-node="2257">RBPMS ↗</button
+                ><button class="node-link" data-node="2257">
+                  RBPMS
+                  <svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 19 19 5M5 5h14v14" />
+                  </svg></button
                 ><small>Gene / protein</small>
               </div>
             </div>
@@ -144,29 +230,77 @@
               with” edge. Fusion retrieves the gene asked for.
             </p>
             <a class="text-link" href="#q=35&left=dense&right=rrf_full"
-              >Inspect query 35 →</a
-            >
+              >Inspect query 35
+              <svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16M13 5l7 7-7 7" /></svg
+            ></a>
           </article>
           <article>
             <div class="case-caption">
               <span class="status regressed">Regressed under fusion</span
               ><span>Query 40</span>
             </div>
-            <h3>A protein, not the syndrome</h3>
+            <h3>Query 40: losing the protein</h3>
             <p class="question">
               “Hermansky-Pudlak syndrome is associated with what protein?”
             </p>
             <div class="answer-pair">
               <div>
                 <span>Dense · correct</span
-                ><button class="node-link" data-node="7437">HPS5 ↗</button
+                ><button class="node-link" data-node="7437">
+                  HPS5
+                  <svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 19 19 5M5 5h14v14" />
+                  </svg></button
                 ><small>Gene / protein</small>
               </div>
-              <span class="pair-arrow" aria-hidden="true">→</span>
+              <span class="pair-arrow" aria-hidden="true"
+                ><svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16M13 5l7 7-7 7" /></svg
+              ></span>
               <div>
                 <span>Fusion · incorrect</span
                 ><button class="node-link" data-node="27618">
-                  Hermansky-Pudlak syndrome ↗</button
+                  Hermansky-Pudlak syndrome
+                  <svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 19 19 5M5 5h14v14" />
+                  </svg></button
                 ><small>Disease</small>
               </div>
             </div>
@@ -175,8 +309,19 @@
               Relatedness alone does not identify the requested answer.
             </p>
             <a class="text-link" href="#q=40&left=dense&right=rrf_full"
-              >Inspect query 40 →</a
-            >
+              >Inspect query 40
+              <svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16M13 5l7 7-7 7" /></svg
+            ></a>
           </article>
         </div>
         <p class="footnote">
@@ -188,8 +333,8 @@
       <section id="explorer" class="explorer-section section">
         <div class="wrap">
           <div class="section-intro wide">
-            <p class="section-no">02 / The working notebook</p>
-            <h2>Read the misses yourself</h2>
+            <p class="section-no">02 / Query explorer</p>
+            <h2>Compare the rankings</h2>
             <p>
               Compare any two methods across every human query. Open an entity
               to read its source description and, where available, inspect a
@@ -246,8 +391,8 @@
       </section>
       <section id="results" class="wrap section">
         <div class="section-intro">
-          <p class="section-no">03 / The aggregate view</p>
-          <h2>More recall.<br />No single winner.</h2>
+          <p class="section-no">03 / Retrieval results</p>
+          <h2>Recall and first-answer<br />accuracy differ</h2>
           <p>
             Full-text fusion leads these five methods on human Recall@20.
             Full-text BM25 has the highest human Hit@1: 22 correct answers,
@@ -274,7 +419,7 @@
             <p class="footnote" id="metric-description"></p>
           </div>
           <aside class="result-note">
-            <span class="note-index">Read with the uncertainty</span>
+            <span class="note-index">95% interval for the recall gain</span>
             <p class="interval">+2.80 to +17.74 pp</p>
             <p>
               Exploratory paired 95% bootstrap interval for the human Recall@20
@@ -285,51 +430,110 @@
               paired interval crosses zero. The human set has only 98 questions.
             </p>
             <a class="text-link" href="./downloads/retrieval-controls.md"
-              >Read controls & intervals ↗</a
-            >
+              >Read controls & intervals
+              <svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M5 5h14v14" /></svg
+            ></a>
           </aside>
+        </div>
+        <div class="diagnostic-block">
+          <div class="plot-heading">
+            <div>
+              <h3>Where does recall change?</h3>
+              <p>
+                Each point is one human query, sorted by its change in Recall@20
+              </p>
+            </div>
+            <label
+              >Compare with dense<select id="change-method"></select
+            ></label>
+          </div>
+          <div id="recall-deltas" class="svg-chart"></div>
+          <p id="delta-summary" class="plot-caption" aria-live="polite"></p>
+          <p class="footnote">
+            Select a point to inspect the query. These per-query changes concern
+            Recall@20; the hero map concerns top-1 correctness.
+          </p>
         </div>
       </section>
       <section id="confidence" class="wrap section confidence-section">
         <div class="section-intro">
-          <p class="section-no">04 / Knowing when to abstain</p>
-          <h2>Better ranking doesn’t<br />settle confidence.</h2>
+          <p class="section-no">04 / Confidence and abstention</p>
+          <h2>Does confidence help<br />choose which answers to keep?</h2>
+          <p id="confidence-intro">
+            Compare predicted correctness with observed answers, then see what
+            happens when lower-confidence answers are excluded.
+          </p>
+        </div>
+        <div class="diagnostic-toolbar">
+          <label
+            >Confidence model<select id="confidence-method"></select
+          ></label>
           <p>
-            For full-text fusion, a score-and-margin model fitted on synthetic
-            training data predicts only 11.96% mean correctness on human
-            queries. The observed accuracy is 21.43%.
+            Score-and-margin model fitted on synthetic training queries. Plots
+            below use the 98 human queries.
           </p>
         </div>
         <div class="confidence-layout">
-          <div class="confidence-figures">
-            <div><span>Mean prediction</span><strong>11.96%</strong></div>
-            <div><span>Observed Hit@1</span><strong>21.43%</strong></div>
-            <p>
-              Calibration error (10 bins):<br /><b>0.0033</b> synthetic test →
-              <b>0.0947</b> human
-            </p>
+          <div>
+            <div class="confidence-figures" id="confidence-figures"></div>
+            <figure class="calibration-figure">
+              <h3>Prediction versus observation</h3>
+              <div id="calibration-chart" class="svg-chart"></div>
+              <figcaption
+                id="calibration-caption"
+                class="plot-caption"
+              ></figcaption>
+            </figure>
           </div>
           <div class="threshold-panel">
             <div class="panel-heading">
-              <h3>Replay a confidence threshold</h3>
-              <span>Full-text fusion only</span>
+              <h3>Keep higher-confidence answers</h3>
+              <span>Human split · 98 queries</span>
             </div>
+            <p class="control-help">
+              Raise the cutoff to keep fewer answers. The graph shows whether
+              accuracy improves as coverage falls.
+            </p>
             <label for="threshold"
-              >Accept answers with predicted correctness ≥
+              >Minimum predicted correctness
               <output id="threshold-value" for="threshold">0%</output></label
-            ><input
+            >
+            <input
               id="threshold"
               type="range"
               min="0"
-              max="100"
+              max="20"
               value="0"
-              step="1"
+              step="0.1"
             />
+            <div class="range-labels">
+              <span>Keep all</span><span id="threshold-range"></span>
+            </div>
+            <p id="confidence-range" class="plot-caption"></p>
             <div id="threshold-result" aria-live="polite"></div>
+            <figure>
+              <div id="coverage-chart" class="svg-chart"></div>
+              <figcaption class="plot-caption">
+                Accuracy among accepted answers, at every distinct confidence
+                cutoff. The horizontal line is accuracy when all 98 answers are
+                kept. The marked point follows the slider.
+              </figcaption>
+            </figure>
+            <p id="threshold-context" class="control-help"></p>
             <p class="footnote">
-              A descriptive replay of these same 98 queries. It does not certify
-              a safe threshold. No registered score-and-margin threshold met the
-              study’s validation criteria of 20% or 50% error with at least 30
+              This replay uses the same 98 queries for exploration. It does not
+              validate a safe cutoff. No registered score-and-margin threshold
+              met the validation criteria of 20% or 50% error with at least 30
               accepted queries.
             </p>
           </div>
@@ -337,8 +541,8 @@
       </section>
       <section id="evidence" class="wrap section">
         <div class="section-intro wide">
-          <p class="section-no">05 / Open the evidence</p>
-          <h2>A small study you can check</h2>
+          <p class="section-no">05 / Code and evidence</p>
+          <h2>Reproduce the experiment</h2>
           <p>
             The code, protocols, saved predictions, and numerical reports are
             public. This explorer replays them in your browser; it makes no
@@ -395,57 +599,135 @@
                 ><small
                   >All code, protocols, saved results, and website source</small
                 ></span
-              ><span aria-hidden="true">↗</span></a
+              ><span aria-hidden="true"
+                ><svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
             ><a href="./downloads/source.zip" download
               ><span
                 ><b>Research source bundle</b
                 ><small>Code and reports · ZIP</small></span
-              ><span aria-hidden="true">↓</span></a
+              ><span aria-hidden="true"
+                ><svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 4v16M5 13l7 7 7-7" /></svg></span></a
             ><a href="./downloads/research-data.json" download
               ><span
                 ><b>Explorer data</b
                 ><small
                   >98 queries · five methods · top-20 rankings · JSON</small
                 ></span
-              ><span aria-hidden="true">↓</span></a
+              ><span aria-hidden="true"
+                ><svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 4v16M5 13l7 7 7-7" /></svg></span></a
             ><a href="./downloads/retrieval-controls.md"
               ><span
                 ><b>Retrieval controls</b
                 ><small
                   >Methods, paired intervals, and failure cases</small
                 ></span
-              ><span aria-hidden="true">↗</span></a
+              ><span aria-hidden="true"
+                ><svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
             ><a href="./downloads/protocol.md"
               ><span
                 ><b>Original study protocol</b
                 ><small
                   >Evaluation, calibration, and abstention rules</small
                 ></span
-              ><span aria-hidden="true">↗</span></a
+              ><span aria-hidden="true"
+                ><svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
             ><a href="./downloads/findings.md"
               ><span
                 ><b>Findings & limitations</b
                 ><small>Numerical results with interpretation</small></span
-              ><span aria-hidden="true">↗</span></a
-            >
+              ><span aria-hidden="true"
+                ><svg
+                  class="ui-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 19 19 5M5 5h14v14" /></svg></span
+            ></a>
           </div>
         </div>
       </section>
       <section class="wrap contact section">
         <p class="section-no">An experiment to try next</p>
-        <h2>Can answer-type consistency<br />catch these misses?</h2>
+        <h2>Test answer-type consistency</h2>
         <div class="contact-bottom">
           <p>
-            I’d like to test an answer-type check against these retrieval
-            controls, then measure which fixes survive on a new held-out set. If
-            there’s a small evaluation or tooling problem in this direction, I’d
-            be glad to work on it.
+            I want to test whether the requested answer type helps distinguish
+            correct answers from related entities. The next step is to compare
+            that check with these baselines on a new held-out set. I’m looking
+            for a small evaluation or tooling task in this area.
           </p>
           <a
             class="button primary"
             href="mailto:harsh.kashyap2001@gmail.com?subject=STaRK-Prime%20retrieval%20study"
-            >Write to Harsh <span aria-hidden="true">↗</span></a
-          >
+            >Write to Harsh
+            <span aria-hidden="true"
+              ><svg
+                class="ui-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M5 5h14v14" /></svg></span
+          ></a>
         </div>
       </section>
       <footer class="wrap footer">
@@ -460,7 +742,20 @@
             runs</span
           >
         </p>
-        <a href="https://arxiv.org/abs/2404.13207">Read the STaRK paper ↗</a>
+        <a href="https://arxiv.org/abs/2404.13207"
+          >Read the STaRK paper
+          <svg
+            class="ui-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 19 19 5M5 5h14v14" /></svg
+        ></a>
       </footer>
     </main>
     <dialog id="node-dialog" aria-labelledby="node-title">
@@ -474,6 +769,6 @@
     </dialog>
     <div id="toast" role="status" aria-live="polite"></div>
     <!-- EDITOR -->
-    <script src="./app.js"></script>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>

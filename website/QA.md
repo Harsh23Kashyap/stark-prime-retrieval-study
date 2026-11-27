@@ -19,7 +19,7 @@ Checked locally on 27 November 2026. The public deployment is verified separatel
 - Searching RBPMS returns the single matching query for the default comparison. Reset restores all 98.
 - Query 40 deep link displays the actual HPS5 → syndrome regression, its five gold answers, two top-20 lists, and method-specific confidence.
 - Entity inspector loads HPS5's NCBI/RefSeq description and 8 of its 167 unique graph neighbors. Escape closes the native dialog.
-- Threshold slider at 0% accepts all 98 queries at 21.43% accuracy; 100% accepts none and reports accuracy as undefined. This is explicitly a descriptive replay.
+- The original 0–100% slider was replaced in the refinement pass below. The current full-text fusion range is 0–18%, with saved scores from 1.10% to 17.95%.
 - Light/dark toggle and text scaling checked. Local WYSIWYG and source editor open. Cancel restores the page and preserves query controls.
 - No browser console errors observed during these checks. All relative asset/download links resolve locally. Native focus outlines, semantic controls, dialog focus handling, reduced-motion CSS, and print styles are included; a dedicated screen-reader audit has not been performed.
 
@@ -39,3 +39,20 @@ The Unslop pass follows the direction in DESIGN.md: research notebook, exact/can
 Unslop process credit: Damir Sokolovsky (@heydamir), CC BY 4.0, https://heydamir.design/unslop.
 
 Publication history: the first push was blocked by GitHub email privacy protection. The original commits remain intact on the local `local-study-history` branch. The public `main` branch starts with a fresh snapshot using the account’s verified GitHub no-reply address. No account privacy settings were changed.
+
+## Refinement verification
+
+The dated eyebrow is removed. The narrative headings describe the experiment directly. Arrow icons use inline SVG. The lighter paper surfaces, tighter section spacing, and smaller desktop headings preserve the existing design direction.
+
+Three diagnostic plots were added: per-query Recall@20 changes, observed versus predicted correctness by occupied confidence bin, and accuracy versus coverage at every distinct confidence cutoff. All values are computed from the committed export. The confidence method selector supports all five methods.
+
+- `node --test website/analysis.test.mjs`: 3 passed, including tied scores, boundary values, empty selections, and agreement with saved metrics for all five methods.
+- Existing Python suite: 23 passed. Project-code lint passed.
+- Full-text fusion replay: 0% keeps all 98 at 21.43% accuracy; the 18% endpoint keeps none. The observed score range is displayed.
+- All five confidence selectors exercised in the browser. Their all-answer accuracies match the saved counts: 17, 20, 22, 19, and 21 correct out of 98. Dense replay displays 2.97% to 19.19% confidence; mean prediction 9.02%, observed accuracy 17.35%.
+- Recall changes: full-text fusion has 18 gains, 9 losses, and 71 ties; dense compared with itself has 98 ties.
+- Keyboard activation of the query 40 recall point opens the saved dense/fusion comparison.
+- At 390 px, document width is 390 px. The dense recall plot scrolls within its own container; calibration and coverage plots fit their containers.
+- No browser console errors observed during these checks.
+
+A dedicated screen-reader audit remains unperformed. The recall SVG uses a group role so its query links remain accessible; other plots expose a title and adjacent numerical readouts.

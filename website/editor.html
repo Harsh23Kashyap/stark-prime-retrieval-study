@@ -1,4 +1,3 @@
-<!-- WYSIWYG Edit Bar (hidden by default) -->
 <div
   id="ui-edit-bar"
   style="
@@ -21,7 +20,6 @@
     border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   "
 >
-  <!-- Row 1: Status + Actions -->
   <div
     style="display: flex; align-items: center; justify-content: space-between"
   >
@@ -113,9 +111,7 @@
       </button>
     </div>
   </div>
-  <!-- Row 2: Formatting Tools -->
   <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap">
-    <!-- Undo/Redo -->
     <button
       onclick="document.execCommand('undo')"
       title="Undo"
@@ -182,7 +178,6 @@
         margin: 0 4px;
       "
     ></div>
-    <!-- Bold / Italic -->
     <button
       onclick="document.execCommand('bold')"
       title="Bold"
@@ -226,7 +221,6 @@
         margin: 0 4px;
       "
     ></div>
-    <!-- Font Size (use CSS approach for wider range) -->
     <button
       onclick="changeFontSize(-2)"
       title="Decrease font size (selected text)"
@@ -269,7 +263,6 @@
         margin: 0 4px;
       "
     ></div>
-    <!-- Text Align -->
     <button
       onclick="document.execCommand('justifyLeft')"
       title="Align left"
@@ -362,7 +355,6 @@
         margin: 0 4px;
       "
     ></div>
-    <!-- Text Color -->
     <div style="position: relative; display: inline-block">
       <button
         onclick="togglePanel('text-color-panel')"
@@ -506,7 +498,6 @@
         ></button>
       </div>
     </div>
-    <!-- Background Color -->
     <div style="position: relative; display: inline-block">
       <button
         onclick="togglePanel('bg-color-panel')"
@@ -656,7 +647,6 @@
         margin: 0 4px;
       "
     ></div>
-    <!-- Font Family -->
     <select
       onchange="applyFont(this.value);this.selectedIndex=0;"
       style="
@@ -686,7 +676,6 @@
         margin: 0 4px;
       "
     ></div>
-    <!-- Insert Badge -->
     <div style="position: relative; display: inline-block">
       <button
         onclick="togglePanel('badge-panel')"
@@ -819,7 +808,6 @@
         margin: 0 4px;
       "
     ></div>
-    <!-- Duplicate / Delete -->
     <button
       onclick="duplicateBlock()"
       title="Duplicate block"
@@ -887,7 +875,6 @@
         margin: 0 4px;
       "
     ></div>
-    <!-- Border/Radius -->
     <div style="position: relative; display: inline-block">
       <button
         onclick="togglePanel('border-panel')"
@@ -1042,7 +1029,6 @@
         margin: 0 4px;
       "
     ></div>
-    <!-- Underline / Strikethrough -->
     <button
       onclick="document.execCommand('underline')"
       title="Underline (Ctrl+U)"
@@ -1087,7 +1073,6 @@
         margin: 0 4px;
       "
     ></div>
-    <!-- Heading Level -->
     <select
       onchange="applyHeading(this.value);this.selectedIndex=0;"
       title="Heading level"
@@ -1118,7 +1103,6 @@
         margin: 0 4px;
       "
     ></div>
-    <!-- Insert Link -->
     <button
       onclick="insertLink()"
       title="Insert link (Ctrl+K)"
@@ -1150,7 +1134,6 @@
         />
       </svg>
     </button>
-    <!-- Lists -->
     <button
       onclick="document.execCommand('insertUnorderedList')"
       title="Bullet list"
@@ -1244,7 +1227,6 @@
         </text>
       </svg>
     </button>
-    <!-- Divider -->
     <button
       onclick="document.execCommand('insertHTML',false,'<hr style=&quot;border:none;border-top:2px solid #E5E7EB;margin:16px 0;&quot;>')"
       title="Insert divider"
@@ -1273,7 +1255,6 @@
         <path d="M3 12h18" />
       </svg>
     </button>
-    <!-- Text Transform -->
     <button
       onclick="cycleTextTransform()"
       title="Text transform (UPPER / lower / Capitalize)"
@@ -1443,8 +1424,6 @@
     </div>
   </div>
 </div>
-
-<!-- Floating Toolbar -->
 <div
   id="ui-toolbar"
   style="
@@ -1610,7 +1589,6 @@
 </div>
 
 <script>
-  // --- Font scale ---
   let fs = parseFloat(localStorage.getItem("ui-font-scale") || "1");
   document.documentElement.style.setProperty("--font-scale", fs);
   document.getElementById("size-label").textContent =
@@ -1624,7 +1602,6 @@
     localStorage.setItem("ui-font-scale", fs);
   }
 
-  // --- Draggable + corner snap ---
   (function () {
     const el = document.getElementById("ui-toolbar");
     let dragging = false,
@@ -1695,7 +1672,6 @@
     });
   })();
 
-  // --- WYSIWYG Editor (primary) ---
   let isEditing = false,
     editSnapshot = "",
     lastFocusedBlock = null;
@@ -1769,7 +1745,6 @@
     URL.revokeObjectURL(url);
   }
 
-  // --- Formatting helpers ---
   function togglePanel(id) {
     const panel = document.getElementById(id);
     const visible = panel.style.display !== "none";
@@ -1896,7 +1871,6 @@
     if (prop === "color") el.style.borderColor = value;
   }
 
-  // --- Source Editor (secondary) ---
   let editorTab = "content",
     editorContentCache = "",
     editorStylesCache = "";
