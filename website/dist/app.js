@@ -109,25 +109,6 @@ import {
       $("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function renderMap() {
-    const colors = {
-      fixed: "#a35413",
-      regressed: "#9d443b",
-      both_right: "#63785f",
-      both_wrong: "#c7cbbd",
-    };
-    const tiles = data.cases
-      .map((item, index) => {
-        const state = outcome(item.methods.dense, item.methods.rrf_full);
-        const x = (index % 14) * 36 + 2,
-          y = Math.floor(index / 14) * 36 + 2;
-        return `<a class="query-tile" href="#q=${item.id}&left=dense&right=rrf_full" aria-label="Query ${item.id}: ${outcomeNames[state]}"><title>Query ${item.id}: ${escape(item.query)}: ${outcomeNames[state]}</title><rect x="${x}" y="${y}" width="28" height="28" rx="3" fill="${colors[state]}"/><text x="${x + 14}" y="${y + 18}" text-anchor="middle" fill="${state === "both_wrong" ? "#354032" : "#fdfbf7"}" style="font-size:calc(10px * var(--font-scale))">${item.id}</text></a>`;
-      })
-      .join("");
-    $("outcome-map").innerHTML =
-      `<svg viewBox="0 0 500 248" role="group" aria-label="All 98 query outcomes, dense compared with full-text fusion">${tiles}</svg>`;
-  }
-
   function filteredCases() {
     const search = $("search").value.trim().toLowerCase();
     const filter = $("outcome-filter").value;
@@ -591,7 +572,6 @@ import {
       const deepLink = readHash();
       $("left-method").value = left;
       $("right-method").value = right;
-      renderMap();
       renderList();
       renderDetail();
       renderMetrics();
