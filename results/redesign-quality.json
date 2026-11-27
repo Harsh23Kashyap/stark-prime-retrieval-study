@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-28",
+  "tested_commit": "13927fa",
+  "deployment_run": 46061913442,
+  "pagespeed_report": "https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-stark-prime-retrieval-study/vof2cardkgdik1lejqcud4",
+  "lighthouse": "13.6.0",
+  "performance": {
+    "mobile": 98,
+    "desktop": 100
+  },
+  "accessibility": {
+    "mobile": 100,
+    "desktop": 100
+  },
+  "best_practices": 100,
+  "seo": 100,
+  "cls": {
+    "mobile": 0,
+    "desktop": 0.007
+  },
+  "axe": {
+    "light": {
+      "version": "4.10.3",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 210,
+          "examples": [
+            {
+              "target": [
+                "text[y=\"158\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "related": [
+                "Element's background color could not be determined because it is overlapped by another element"
+              ]
+            },
+            {
+              "target": [
+                "text[y=\"181\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "related": [
+                "Element's background color could not be determined because it is overlapped by another element"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "dark": {
+      "version": "4.10.3",
+      "violations": 0,
+      "passes": 45,
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 210,
+          "examples": [
+            {
+              "target": [
+                "text[y=\"158\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "related": [
+                "Element's background color could not be determined because it is overlapped by another element"
+              ]
+            },
+            {
+              "target": [
+                "text[y=\"181\"]"
+              ],
+              "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+              "related": [
+                "Element's background color could not be determined because it is overlapped by another element"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "manual_limits": [
+    "No actual VoiceOver speech pass",
+    "SVG contrast automated incomplete cases require human judgment",
+    "Browser clipboard contents were not independently confirmed"
+  ],
+  "screenshots": "Local private analysis/redesign-proof-2026-11-28; full pages and representative states; screenshots excluded from public Git"
+}

@@ -64,3 +64,9 @@ See REVIEW.md for reproduced bugs, fixes, and the UI Skills guidance used. Brows
 Reduced-motion rules were checked in source. A forced reduced-motion browser emulation was not available through the current browser controls. No screen-reader compliance or frame-rate benchmark is claimed.
 
 At 390 px and 200% text size, the final layout reports a 390 px document width. Numeric chart columns scale with the text; controls and confidence summaries wrap. Calibration bin spacing responds to the text-size control and the dense plot scrolls within its own container. The normal 100% layout was restored after testing.
+
+## Application redesign, 28 November 2026
+
+Hosted commit 13927fa, deployment run 46061913442. PageSpeed: mobile 98, desktop 100; automated accessibility, best practices and SEO 100 on both. Mobile CLS 0; desktop CLS 0.007. Report: https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-stark-prime-retrieval-study/vof2cardkgdik1lejqcud4. These are lab snapshots, with no field-user data.
+
+Fresh light/dark axe checks report zero violations; remaining incomplete SVG contrast cases and manual limits are recorded in results/redesign-quality.json. Browser checks cover the new application controls, the original filters and data views, phone navigation, enlarged text, and editor restoration. Full-page screenshots include every section; representative state screenshots include application, explorer, findings/results and evidence. Browser clipboard contents were not independently confirmed, and actual VoiceOver speech remains unverified.

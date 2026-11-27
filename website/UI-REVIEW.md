@@ -80,3 +80,5 @@ Fresh browser checks covered phone navigation, desktop and phone application sce
 Axe-core 4.10.3 reports zero violations in light and dark modes (development harness suppresses CSS transitions to audit settled colors). Automated contrast still flags SVG/overlapping-chart cases for manual review; zero violations is not a claim of complete WCAG conformance or an actual spoken screen-reader audit. Geometry checks and browser accessibility trees supplement it. Full-page and key-state screenshots are kept locally outside Git in /tmp/professor-redesign-proof.
 
 Copy pass: shortened the opening, connected each visual to an actual saved case, made exploratory and authored-policy limits explicit, and retained Codex assistance disclosure. Code pass: native browser animation, event delegation through editor restoration, shared motion controls, no animation dependency or unnecessary framework migration.
+
+Final hosted lab scores: 98 mobile / 100 desktop performance; 100 automated accessibility on both. See QA.md and results/redesign-quality.json for coverage and limits.
