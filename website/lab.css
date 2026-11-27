@@ -723,7 +723,7 @@
   }
 }
 
-@media screen and (max-width: 760px) {
+@media screen and (max-width: 900px) {
  .masthead { flex-wrap: wrap; gap: 16px; padding-block: 20px; }
  .masthead nav { width: 100%; flex-wrap: wrap; gap: 12px 18px; }
  .masthead nav > a, .masthead nav a:nth-child(2), .masthead nav a:nth-child(3) { display: inline-flex; min-height: 44px; align-items:center; font-size:calc(13px * var(--font-scale)); }

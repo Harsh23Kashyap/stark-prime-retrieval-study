@@ -1,0 +1,12 @@
+{
+  "read_date": "2026-11-28",
+  "ui_path": "/Users/harshkashyap/.codex/skills/ui/SKILL.md",
+  "sha256": "6b812f80a5178afa62be629838978dcf538bab772527def95e384ec25cb39d80",
+  "unslop": {
+    "source": "https://github.com/heydamir/unslop",
+    "commit": "620163eedb3529d9cd23a3994ed8d287d06f760d",
+    "credit": "Damir Sokolovsky (@heydamir), CC BY 4.0",
+    "recovered_path": "/tmp/professor-unslop/skills/unslop/SKILL.md",
+    "applied": "Nine-pass review; owner authorized redesign and application extensions"
+  }
+}
