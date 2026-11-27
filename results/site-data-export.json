@@ -1,0 +1,75 @@
+{
+  "humanQueries": 98,
+  "methodCount": 5,
+  "rankings": 9800,
+  "outcomes": {
+    "both_wrong": 76,
+    "both_right": 16,
+    "fixed": 5,
+    "regressed": 1
+  },
+  "uniqueNodes": 4888,
+  "contextNodes": 235,
+  "graphEdgesVerified": true,
+  "aggregateMetricsVerified": true,
+  "researchDataBytes": 1714422,
+  "researchDataSha256": "ca85b2bc3ff924aafd5f3dc67f6e445b8f753d5ca2085d08a2ebf5c1a38c09fe",
+  "researchDataGzipBytes": 288460,
+  "nodeDataBytes": 1901424,
+  "nodeDataSha256": "aeedf90a5802bce3e4d2a743f3e6bd239e31198f08fcbe92a48e3752e87acae1",
+  "downloads": {
+    "LICENSE": {
+      "bytes": 1068,
+      "sha256": "749943c53fde2b13e5ad1a96000f179a3c8d8446e70e7905b0b2f7cd2cb26e3e"
+    },
+    "cases.md": {
+      "bytes": 2311,
+      "sha256": "e22edbbd5d833165c2d453ca43a53016b1aa636b3e2eb0b48387e5e2ea291563"
+    },
+    "context-fusion-addendum.md": {
+      "bytes": 740,
+      "sha256": "e536e2d4fc8dd62e77cfbaa059ed56a44d72965de621a6685624eb53b6ec20fe"
+    },
+    "findings.md": {
+      "bytes": 2431,
+      "sha256": "b49178f6e1e2b39393eee174f4c09d4e9371d9e0f78fd9ada4e906334b2af32e"
+    },
+    "followup.md": {
+      "bytes": 3332,
+      "sha256": "ed5e623c78d461f0fffdf2829eac10d4041019228082ec536ef8894caec549da"
+    },
+    "node-data.json": {
+      "bytes": 1901424,
+      "sha256": "aeedf90a5802bce3e4d2a743f3e6bd239e31198f08fcbe92a48e3752e87acae1"
+    },
+    "paper-notes.md": {
+      "bytes": 5076,
+      "sha256": "0cba98d33d6e2b764264eb6afcea7798689bff825a771b531b8237305492036c"
+    },
+    "protocol.md": {
+      "bytes": 3382,
+      "sha256": "2d7dd76027b8d8fee7c614dc50516d2ee5a39a6b27ec508567ed5ec43983a56b"
+    },
+    "report.md": {
+      "bytes": 3790,
+      "sha256": "03e402fe1325e02544a2323c56c28bfe9df5db6e577be2ed3eeeb9da796cea9c"
+    },
+    "research-data.json": {
+      "bytes": 1714422,
+      "sha256": "ca85b2bc3ff924aafd5f3dc67f6e445b8f753d5ca2085d08a2ebf5c1a38c09fe"
+    },
+    "retrieval-controls.md": {
+      "bytes": 4816,
+      "sha256": "4cca0ea5ecb52fdd45158f2440ab46daa4c7ae199ae62ca9fe6c57dc15b93ba0"
+    },
+    "retrieval-protocol.md": {
+      "bytes": 3488,
+      "sha256": "c6d728fddb8236d94cfeb9264ab0df46c6bb590def0c14fed691ec59620b88e6"
+    },
+    "source.zip": {
+      "bytes": 314457,
+      "sha256": "6db4be1387e39bbdf638242e8cb3958f4fcb7a945a5631551f94ea2eccde7cfa"
+    }
+  },
+  "sourceZipFiles": 41
+}
