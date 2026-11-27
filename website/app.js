@@ -35,6 +35,8 @@ import {
     both_right: "Both correct",
     both_wrong: "Both incorrect",
   };
+  const searchIndex = new Map();
+  let detailKey;
   let data,
     detailsPromise,
     selectedId = 35,
@@ -133,19 +135,9 @@ import {
       const matchesOutcome =
         filter === "all" ||
         outcome(item.methods[left], item.methods[right]) === filter;
-      const text = [
-        item.id,
-        item.query,
-        ...item.gold.map((node) => `${node.id} ${node.name}`),
-        ...[left, right].flatMap((method) =>
-          item.methods[method].rankings.map(
-            (node) => `${node.id} ${node.name}`,
-          ),
-        ),
-      ]
-        .join(" ")
-        .toLowerCase();
-      return matchesOutcome && (!search || text.includes(search));
+      if (!matchesOutcome || !search) return matchesOutcome;
+      const text = `${searchIndex.get(`${item.id}:${left}`)} ${searchIndex.get(`${item.id}:${right}`)}`;
+      return text.includes(search);
     });
   }
 
@@ -177,17 +169,23 @@ import {
   function renderRanking(item, methodId) {
     const method = data.methods.find((method) => method.id === methodId);
     const result = item.methods[methodId];
-    return `<section class="rank-column" aria-label="${escape(method.label)} ranking"><div class="rank-heading"><h4>${escape(method.label)}</h4><div class="rank-summary"><span class="${result.correct ? "yes" : "no"}">Top 1 ${result.correct ? "correct" : "incorrect"}</span><span>Recall@20 ${percent(result.recall20)}</span><span>Predicted correctness ${percent(result.confidence)}</span></div></div><ol class="rankings">${result.rankings.map((node, index) => `<li class="${node.correct ? "is-gold" : ""}"><span class="rank-number">${index + 1}</span><div>${nodeButton(node)}<small>${escape(node.type.replaceAll("_", " "))} · ID ${node.id}<br>Score ${Number(node.score).toPrecision(5)}${node.correct ? ' · <span class="correct-label">Gold answer</span>' : ""}</small></div></li>`).join("")}</ol></section>`;
+    return `<section class="rank-column" aria-label="${escape(method.label)} ranking"><div class="rank-heading"><h4>${escape(method.label)}</h4><div class="rank-summary"><span class="${result.correct ? "yes" : "no"}">Top 1 ${result.correct ? "correct" : "incorrect"}</span><span>Recall@20 ${percent(result.recall20)}</span><span>Predicted correctness ${percent(result.confidence)}</span></div></div><ol class="rankings" role="list">${result.rankings.map((node, index) => `<li class="${node.correct ? "is-gold" : ""}"><span class="rank-number">${index + 1}</span><div>${nodeButton(node)}<small>${escape(node.type.replaceAll("_", " "))} · ID ${node.id}<br>Score ${Number(node.score).toPrecision(5)}${node.correct ? ' · <span class="correct-label">Gold answer</span>' : ""}</small></div></li>`).join("")}</ol></section>`;
   }
 
   function renderDetail() {
     if (!filteredCases().length) {
+      $("query-status").textContent = "No queries match these filters.";
       $("query-detail").innerHTML =
         '<p class="empty-state">No queries match these filters. Reset the filters to continue.</p>';
       return;
     }
+    const nextKey = `${selectedId}:${left}:${right}`;
+    if (detailKey === nextKey && $("query-detail").querySelector(".rank-columns"))
+      return;
+    detailKey = nextKey;
     const item = data.cases.find((item) => item.id === selectedId);
     const state = outcome(item.methods[left], item.methods[right]);
+    $("query-status").textContent = `Query ${item.id}. ${outcomeNames[state]}. ${data.methods.find(method => method.id === left).label} compared with ${data.methods.find(method => method.id === right).label}.`;
     $("query-detail").innerHTML =
       `<div class="query-meta"><span>Query ${item.id} · ${outcomeNames[state]}</span><div class="query-actions"><button data-action="copy">Copy link</button><button data-action="download">Download query</button></div></div><h3>${escape(item.query)}</h3><div class="gold">Gold answers: ${item.gold.map(nodeButton).join(" ")}</div><div class="rank-columns">${renderRanking(item, left)}${renderRanking(item, right)}</div><p class="footnote">Top 20 of 129,375 candidates per method. Confidence estimates top-1 correctness using a model fitted on synthetic training queries. Highlighted rows match released gold answers.</p>`;
   }
@@ -574,6 +572,14 @@ import {
       if (!response.ok)
         throw new Error(`Data request failed: ${response.status}`);
       data = await response.json();
+      for (const item of data.cases) {
+        for (const method of data.methods) {
+          searchIndex.set(`${item.id}:${method.id}`, [item.id, item.query,
+            ...item.gold.map(node => `${node.id} ${node.name}`),
+            ...item.methods[method.id].rankings.map(node => `${node.id} ${node.name}`)
+          ].join(" ").toLowerCase());
+        }
+      }
       const options = data.methods
         .map(
           (method) =>

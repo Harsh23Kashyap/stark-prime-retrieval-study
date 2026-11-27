@@ -10,12 +10,8 @@
     />
     <title>STaRK-Prime | Failure Explorer</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Libre+Franklin:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="./fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       /* STYLES */
     </style>
@@ -23,7 +19,7 @@
   <body>
     <a class="skip" href="#explorer">Skip to query explorer</a>
     <main id="ui-content">
-      <header class="masthead wrap">
+      <header class="masthead wrap" role="banner">
         <a class="wordmark" href="#"
           >STaRK-Prime <span>Retrieval notebook</span></a
         >
@@ -375,9 +371,11 @@
                 <span id="query-count" aria-live="polite">Loading queries</span
                 ><button id="reset-filters" class="plain">Reset</button>
               </div>
+              <a class="text-link" href="#query-detail">Skip to selected rankings</a>
               <div id="query-list" class="query-list"></div>
             </aside>
-            <article id="query-detail" class="query-detail" aria-live="polite">
+            <p id="query-status" class="sr-only" role="status" aria-atomic="true"></p>
+            <article id="query-detail" class="query-detail" aria-label="Selected query rankings" tabindex="-1">
               <p class="loading">Loading the saved experiment…</p>
             </article>
           </div>
@@ -735,7 +733,7 @@
           ></a>
         </div>
       </section>
-      <footer class="wrap footer">
+      <footer class="wrap footer" role="contentinfo">
         <p>
           Harsh Kashyap · Independent study<br /><span
             >No Stanford affiliation or endorsement implied</span

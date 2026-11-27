@@ -10,14 +10,26 @@
     />
     <title>STaRK-Prime | Failure Explorer</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Libre+Franklin:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="./fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-      :root {
+      @font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./fonts/instrument-serif.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Libre Franklin';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(./fonts/libre-franklin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
   --font-scale: 1;
   --paper: #f8f7f2;
   --surface: #fffefa;
@@ -1847,12 +1859,17 @@ body {
   flex-basis: calc(160px * var(--font-scale));
 }
 
+/* Keep dynamic announcements short; the rankings remain available to browse. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+#ui-toolbar #size-label, #ui-toolbar button { color: var(--text) !important; }
+#outcome-map { aspect-ratio: 500 / 248; }
+
     </style>
   </head>
   <body>
     <a class="skip" href="#explorer">Skip to query explorer</a>
     <main id="ui-content">
-      <header class="masthead wrap">
+      <header class="masthead wrap" role="banner">
         <a class="wordmark" href="#"
           >STaRK-Prime <span>Retrieval notebook</span></a
         >
@@ -2204,9 +2221,11 @@ body {
                 <span id="query-count" aria-live="polite">Loading queries</span
                 ><button id="reset-filters" class="plain">Reset</button>
               </div>
+              <a class="text-link" href="#query-detail">Skip to selected rankings</a>
               <div id="query-list" class="query-list"></div>
             </aside>
-            <article id="query-detail" class="query-detail" aria-live="polite">
+            <p id="query-status" class="sr-only" role="status" aria-atomic="true"></p>
+            <article id="query-detail" class="query-detail" aria-label="Selected query rankings" tabindex="-1">
               <p class="loading">Loading the saved experiment…</p>
             </article>
           </div>
@@ -2564,7 +2583,7 @@ body {
           ></a>
         </div>
       </section>
-      <footer class="wrap footer">
+      <footer class="wrap footer" role="contentinfo">
         <p>
           Harsh Kashyap · Independent study<br /><span
             >No Stanford affiliation or endorsement implied</span
