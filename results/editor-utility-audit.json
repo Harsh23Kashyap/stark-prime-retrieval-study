@@ -12,8 +12,8 @@
   },
   "fixes": [
     "Own main stylesheet has explicit ui-page-styles ID; five editor and download lookups use it.",
-    "Toolbar and edit controls retain visible SVGs, zero inherited padding and minimum44px targets.",
-    "Source dialog fills viewport and header groups wrap; Back is visible at200% text."
+    "Toolbar and edit controls retain visible SVGs, zero inherited padding and minimum 44px targets.",
+    "Source dialog fills viewport and header groups wrap; Back is visible at 200% text."
   ],
   "observed": {
     "styles_panel_matches_main_stylesheet": true,
