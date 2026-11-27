@@ -64,3 +64,7 @@ Node diagnostic tests: 3 passed. JavaScript syntax, project Ruff and git diff wh
 ## Publication follow-up
 
 Live verification found new HTML paired with a previously cached app.js in a returning browser. The static build now includes a content-derived app.js query version so changed code receives a new resource URL. This was reproduced on the hosted site, not inferred from CI.
+
+## Further visual polish
+
+The opening now uses a framed query atlas, an accent italic phrase, and a contrasting results strip. Example answers sit in inset comparison surfaces; correct/incorrect labels remain visible, so color is supplementary. The main results chart has its own surface and breathing room. Verified desktop, tablet and phone widths, light/dark themes, and query-35 navigation. No new performance score or screen-reader speech result is claimed.

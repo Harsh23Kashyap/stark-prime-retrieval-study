@@ -41,3 +41,9 @@ The confidence cutoff spans zero through the first tenth of a percentage point a
 ## Motion refinement
 
 Keep the paper-and-ink design. Use first-entry plot motion for orientation and pointer-driven marker movement to connect a cutoff change with its plotted result. Keyboard navigation and threshold changes remain immediate. The controls, values, and text stay readable while any motion runs. Reduced motion keeps the final static state. UI Skills CLI guidance supplemented the existing UI and Unslop direction; see REVIEW.md.
+
+## Query atlas polish
+
+Keep the approved paper, green ink, serif display, and actual-data signature. Give the opening map an inset surface and a clear atlas heading; emphasize the question in the headline with the existing accent. Use a dark ink results strip to separate the headline from the examples. Frame the two case studies and their answer pairs, with correct/incorrect text retained alongside semantic colors. Give the results chart a paper surface. No additional dependencies, images, or looping animation.
+
+Checked at 1440, 768, and 390 pixels. Narrow screens stack the cases, keep the atlas interactive, and have no document overflow. Both themes were visually inspected. Query 35 atlas navigation and saved ranking values were verified. Three diagnostic tests and the static build pass. This visual pass does not constitute a new Lighthouse or screen-reader speech audit.
