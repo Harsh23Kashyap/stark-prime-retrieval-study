@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-11-28",
+  "scope": "Shared page tools and source editor; existing dated Lighthouse scores are not a new measurement of this patch.",
+  "browser": "ChatGPT in-app browser",
+  "viewport": {
+    "width": 390,
+    "text_scales": [
+      100,
+      200
+    ],
+    "document_scroll_width": 390
+  },
+  "fixes": [
+    "Own main stylesheet has explicit ui-page-styles ID; five editor and download lookups use it.",
+    "Toolbar and edit controls retain visible SVGs, zero inherited padding and minimum44px targets.",
+    "Source dialog fills viewport and header groups wrap; Back is visible at200% text."
+  ],
+  "observed": {
+    "styles_panel_matches_main_stylesheet": true,
+    "temporary_3px_outline_applied": true,
+    "cancel_restored_styles": true,
+    "back_right_px_at_200_percent": 230.875,
+    "toolbar_svg_widths_px": [
+      14,
+      14,
+      14,
+      12
+    ],
+    "application_controls_after_cancel": "passed"
+  },
+  "limits": [
+    "No new spoken screen-reader session or Lighthouse measurement.",
+    "Full formatting command matrix, downloaded HTML runtime, native print and cross-browser coverage were not repeated."
+  ]
+}

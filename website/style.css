@@ -1953,3 +1953,37 @@ h1 em { font-weight: 400; color: var(--accent); }
   .finding-strip .big-number, .finding-strip a, .finding-strip small,
   .finding-strip p:nth-child(2) > span { color: #222; }
 }
+
+#ui-toolbar button {
+  padding: 0 !important;
+  min-width: 44px;
+  min-height: 44px;
+}
+#ui-edit-bar button {
+  padding: 0 !important;
+  min-width: 44px;
+  min-height: 44px;
+  width: auto !important;
+}
+#ui-toolbar button svg,
+#ui-edit-bar button svg {
+  flex-shrink: 0;
+}
+#ui-editor-modal {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+#ui-editor-modal > div > div:first-child,
+#ui-editor-modal > div > div:first-child > div {
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+#ui-editor-modal button {
+  flex-shrink: 0;
+}
