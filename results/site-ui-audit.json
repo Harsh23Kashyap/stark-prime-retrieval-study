@@ -1,0 +1,126 @@
+{
+  "date": "2026-11-27",
+  "commit": "5ef5c38e8dd037dc9b4d3c20c9a05bdba326dfcb",
+  "deploymentRun": 46048135059,
+  "assets": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "analysis.mjs",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "node-data.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "research-data.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "app.js",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "favicon.svg",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "fonts/instrument-serif-OFL.txt",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "fonts/libre-franklin.woff2",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "fonts/instrument-serif.woff2",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "fonts/libre-franklin-OFL.txt",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/LICENSE",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/source.zip",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/followup.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/report.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/retrieval-protocol.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/paper-notes.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/node-data.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/research-data.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/findings.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/cases.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/retrieval-controls.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/context-fusion-addendum.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "downloads/protocol.md",
+      "status": 200,
+      "matches": true
+    }
+  ],
+  "allMatch": true,
+  "review": "website/UI-REVIEW.md",
+  "newLighthouseRun": false,
+  "screenReaderSpeech": "unverified"
+}
