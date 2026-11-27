@@ -60,3 +60,7 @@ website/template.html, website/style.css, website/app.js, website/editor.html, w
 ## Verification
 
 Node diagnostic tests: 3 passed. JavaScript syntax, project Ruff and git diff whitespace checks passed. Rendered desktop/tablet/phone checks and pointer/keyboard interactions performed. Native disclosure content is exposed for print through print CSS; no new print/PDF rendering was performed in this pass.
+
+## Publication follow-up
+
+Live verification found new HTML paired with a previously cached app.js in a returning browser. The static build now includes a content-derived app.js query version so changed code receives a new resource URL. This was reproduced on the hosted site, not inferred from CI.

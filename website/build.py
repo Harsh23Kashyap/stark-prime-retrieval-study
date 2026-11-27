@@ -1,4 +1,5 @@
 """Build the static explorer from the website sources."""
+import hashlib
 import json
 from html import escape
 from pathlib import Path
@@ -6,6 +7,8 @@ from shutil import copytree
 
 ROOT = Path(__file__).resolve().parent
 html = (ROOT / "template.html").read_text()
+app_version = hashlib.sha256((ROOT / "app.js").read_bytes()).hexdigest()[:12]
+html = html.replace("./app.js", f"./app.js?v={app_version}")
 html = html.replace("/* STYLES */", (ROOT / "style.css").read_text())
 data = json.loads((ROOT / "dist/research-data.json").read_text())
 colors = {"fixed": "#a35413", "regressed": "#9d443b", "both_right": "#63785f", "both_wrong": "#c7cbbd"}
