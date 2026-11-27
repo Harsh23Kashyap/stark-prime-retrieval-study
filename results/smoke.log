@@ -1,0 +1,22 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 578.71it/s]
+W1127 17:20:07.239000 70444 .venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4986.98it/s]
+pilot.npy: 512/512 on mps
+Encoding pilot: {
+  "completed": 512,
+  "total": 512,
+  "truncated": 1,
+  "fingerprint": "03a1ab6c42402497b94d2023a6e2c6d6253fa2d67c20da703b43a9552c458a85",
+  "seconds": 10.924651334000373,
+  "device": "mps",
+  "batch_size": 32,
+  "projected_corpus_seconds": 10.924651334000373,
+  "candidate_count": 512,
+  "model": "BAAI/bge-small-en-v1.5",
+  "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+}
+
+documents.npy: 512/512 on mps
+queries.npy: 48/48 on mps
+Retrieval: 32/48
+Retrieval: 48/48

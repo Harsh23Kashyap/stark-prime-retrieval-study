@@ -1,0 +1,2 @@
+Full candidate/identity/vector checks and all per-query metrics passed.
+Five float64 full-corpus rankings agree with the saved top twenty.

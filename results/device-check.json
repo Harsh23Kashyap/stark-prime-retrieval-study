@@ -1,0 +1,6 @@
+{
+  "requested_device": "mps",
+  "selected_device": "mps",
+  "max_abs_difference": 1.9371509552001953e-07,
+  "tolerance_atol": 0.0002
+}

@@ -1,0 +1,12 @@
+{
+  "candidates": 129375,
+  "queries": 11302,
+  "splits": {
+    "train": 6162,
+    "val": 2241,
+    "test": 2801,
+    "human": 98
+  },
+  "dataset_revision": "88269e23e90587f99476c5dd74e235a0877e69be",
+  "upstream_revision": "b246b9490b1dc216892ce78303140014506932c1"
+}

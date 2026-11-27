@@ -1,0 +1,229 @@
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> stark_confidence/data.py:98:29
+    |
+ 96 |                       s for s, indices in split_ids.items() if qid in indices
+ 97 |                   )
+ 98 |                   rows.append(dict(query_set=query_set, query_id=qid, split=split,
+    |  _____________________________^
+ 99 | |                                  query=row['query'], answer_ids=gold))
+    | |_____________________________________________________________________^
+100 |       keys = [(r['query_set'], r['query_id']) for r in rows]
+101 |       assert len(set(keys)) == len(keys)
+    |
+help: Rewrite as a literal
+    |
+97  |                 )
+    -                 rows.append(dict(query_set=query_set, query_id=qid, split=split,
+    -                                  query=row['query'], answer_ids=gold))
+98  +                 rows.append({'query_set': query_set, 'query_id': qid, 'split': split,
+99  +                                  'query': row['query'], 'answer_ids': gold})
+100 |     keys = [(r['query_set'], r['query_id']) for r in rows]
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> stark_confidence/encode.py:1:1
+   |
+ 1 | / import json
+ 2 | | import hashlib
+ 3 | | import time
+ 4 | | from pathlib import Path
+ 5 | |
+ 6 | | import numpy as np
+ 7 | | import torch
+ 8 | | from huggingface_hub import snapshot_download
+ 9 | | from transformers import AutoModel, AutoTokenizer
+10 | |
+11 | | from .data import MODEL, MODEL_REVISION, document, sha256, write_json
+   | |_____________________________________________________________________^
+12 |
+13 |   INSTRUCTION = 'Represent this sentence for searching relevant passages: '
+   |
+help: Organize imports
+  |
+1 + import hashlib
+2 | import json
+  - import hashlib
+3 | import time
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> stark_confidence/study.py:1:1
+   |
+ 1 | / import json
+ 2 | | import hashlib
+ 3 | | import time
+ 4 | | from pathlib import Path
+ 5 | |
+ 6 | | import numpy as np
+ 7 | | from sklearn.linear_model import LogisticRegression
+ 8 | | from sklearn.pipeline import make_pipeline
+ 9 | | from sklearn.preprocessing import StandardScaler
+10 | |
+11 | | from .data import write_json
+12 | | from .metrics import (calibration_bins, choose_threshold, confidence_metrics,
+13 | |                       operating_point, retrieval_metrics, risk_curve, topk)
+   | |___________________________________________________________________________^
+14 |
+15 |   METHODS = ['constant', 'raw_cosine', 'score_logistic', 'score_margin_logistic']
+   |
+help: Organize imports
+   |
+1  + import hashlib
+2  | import json
+   - import hashlib
+3  | import time
+--------------------------------------------------------------------------------
+11 | from .data import write_json
+   - from .metrics import (calibration_bins, choose_threshold, confidence_metrics,
+   -                       operating_point, retrieval_metrics, risk_curve, topk)
+12 + from .metrics import (
+13 +     calibration_bins,
+14 +     choose_threshold,
+15 +     confidence_metrics,
+16 +     operating_point,
+17 +     retrieval_metrics,
+18 +     risk_curve,
+19 +     topk,
+20 + )
+21 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> tests/test_data.py:1:1
+  |
+1 | / import ast
+2 | | from pathlib import Path
+3 | | from types import SimpleNamespace
+4 | |
+5 | | import pytest
+6 | |
+7 | | from stark_confidence.data import document, clean_dict
+  | |______________________________________________________^
+help: Organize imports
+  |
+6 |
+  - from stark_confidence.data import document, clean_dict
+7 + from stark_confidence.data import clean_dict, document
+8 |
+  |
+
+S102 Use of `exec` detected
+  --> tests/test_data.py:23:5
+   |
+21 |     method = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == 'get_doc_info')
+22 |     namespace = {}
+23 |     exec(compile(ast.Module(body=[method], type_ignores=[]), str(path), 'exec'), namespace)
+   |     ^^^^
+24 |     class Adapter:
+25 |         node_info = nodes
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> tests/test_metrics.py:1:1
+  |
+1 | / import numpy as np
+2 | | import pytest
+3 | |
+4 | | from stark_confidence.metrics import (calibration_bins, choose_threshold, confidence_metrics,
+5 | |                                       ece, operating_point, retrieval_metrics, risk_curve, topk)
+6 | | from stark_confidence.study import fit_confidence, select_queries
+  | |_________________________________________________________________^
+help: Organize imports
+   |
+3  |
+   - from stark_confidence.metrics import (calibration_bins, choose_threshold, confidence_metrics,
+   -                                       ece, operating_point, retrieval_metrics, risk_curve, topk)
+4  + from stark_confidence.metrics import (
+5  +     calibration_bins,
+6  +     choose_threshold,
+7  +     confidence_metrics,
+8  +     ece,
+9  +     operating_point,
+10 +     retrieval_metrics,
+11 +     risk_curve,
+12 +     topk,
+13 + )
+14 | from stark_confidence.study import fit_confidence, select_queries
+   |
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> tests/test_metrics.py:76:13
+   |
+75 |   def rows_for_fit():
+76 |       return [dict(split='train', query_set='synthetic', query_id=i,
+   |  _____________^
+77 | |                  score=i/30, margin=i/300, hit1=float(i % 3 == 0)) for i in range(30)] + [
+   | |__________________________________________________________________^
+78 |           dict(split=split, query_set='human' if split == 'human' else 'synthetic',
+79 |                query_id=0, score=.7, margin=.05, hit1=0.) for split in ['val', 'test', 'human']]
+   |
+help: Rewrite as a literal
+   |
+75 | def rows_for_fit():
+   -     return [dict(split='train', query_set='synthetic', query_id=i,
+   -                  score=i/30, margin=i/300, hit1=float(i % 3 == 0)) for i in range(30)] + [
+76 +     return [{'split': 'train', 'query_set': 'synthetic', 'query_id': i,
+77 +                  'score': i/30, 'margin': i/300, 'hit1': float(i % 3 == 0)} for i in range(30)] + [
+78 |         dict(split=split, query_set='human' if split == 'human' else 'synthetic',
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+  --> tests/test_metrics.py:78:9
+   |
+76 |       return [dict(split='train', query_set='synthetic', query_id=i,
+77 |                    score=i/30, margin=i/300, hit1=float(i % 3 == 0)) for i in range(30)] + [
+78 | /         dict(split=split, query_set='human' if split == 'human' else 'synthetic',
+79 | |              query_id=0, score=.7, margin=.05, hit1=0.) for split in ['val', 'test', 'human']]
+   | |_______________________________________________________^
+help: Rewrite as a literal
+   |
+77 |                  score=i/30, margin=i/300, hit1=float(i % 3 == 0)) for i in range(30)] + [
+   -         dict(split=split, query_set='human' if split == 'human' else 'synthetic',
+   -              query_id=0, score=.7, margin=.05, hit1=0.) for split in ['val', 'test', 'human']]
+78 +         {'split': split, 'query_set': 'human' if split == 'human' else 'synthetic',
+79 +              'query_id': 0, 'score': .7, 'margin': .05, 'hit1': 0.} for split in ['val', 'test', 'human']]
+80 |
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> tests/test_metrics.py:103:13
+    |
+102 | def test_query_selection_preserves_namespace_and_test_sets():
+103 |     rows = [dict(split='train', query_set='synthetic', query_id=i) for i in range(2100)]
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+104 |     rows += [dict(split='human', query_set='human', query_id=0)]
+105 |     a, b = select_queries(rows), select_queries(rows)
+    |
+help: Rewrite as a literal
+    |
+102 | def test_query_selection_preserves_namespace_and_test_sets():
+    -     rows = [dict(split='train', query_set='synthetic', query_id=i) for i in range(2100)]
+103 +     rows = [{'split': 'train', 'query_set': 'synthetic', 'query_id': i} for i in range(2100)]
+104 |     rows += [dict(split='human', query_set='human', query_id=0)]
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+C408 Unnecessary `dict()` call (rewrite as a literal)
+   --> tests/test_metrics.py:104:14
+    |
+102 | def test_query_selection_preserves_namespace_and_test_sets():
+103 |     rows = [dict(split='train', query_set='synthetic', query_id=i) for i in range(2100)]
+104 |     rows += [dict(split='human', query_set='human', query_id=0)]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+105 |     a, b = select_queries(rows), select_queries(rows)
+106 |     assert a == b and len(a) == 2001
+    |
+help: Rewrite as a literal
+    |
+103 |     rows = [dict(split='train', query_set='synthetic', query_id=i) for i in range(2100)]
+    -     rows += [dict(split='human', query_set='human', query_id=0)]
+104 +     rows += [{'split': 'human', 'query_set': 'human', 'query_id': 0}]
+105 |     a, b = select_queries(rows), select_queries(rows)
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 10 errors.
+[*] 4 fixable with `--fix` (5 unsafe fixes available with `--fix --unsafe-fixes`).

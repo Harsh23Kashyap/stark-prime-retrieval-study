@@ -1,0 +1,152 @@
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 619.51it/s]
+W1127 17:18:26.593000 69853 .venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6553.86it/s]
+pilot.npy: 512/512 on mps
+Encoding pilot: {
+  "completed": 512,
+  "total": 512,
+  "truncated": 1,
+  "fingerprint": "03a1ab6c42402497b94d2023a6e2c6d6253fa2d67c20da703b43a9552c458a85",
+  "seconds": 6.4643993329991645,
+  "device": "mps",
+  "batch_size": 32,
+  "projected_corpus_seconds": 1633.4602806772791,
+  "candidate_count": 129375,
+  "model": "BAAI/bge-small-en-v1.5",
+  "model_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+}
+
+documents.npy: 1024/129375 on mps
+documents.npy: 2048/129375 on mps
+documents.npy: 3072/129375 on mps
+documents.npy: 4096/129375 on mps
+documents.npy: 5120/129375 on mps
+documents.npy: 6144/129375 on mps
+documents.npy: 7168/129375 on mps
+documents.npy: 8192/129375 on mps
+documents.npy: 9216/129375 on mps
+documents.npy: 10240/129375 on mps
+documents.npy: 11264/129375 on mps
+documents.npy: 12288/129375 on mps
+documents.npy: 13312/129375 on mps
+documents.npy: 14336/129375 on mps
+documents.npy: 15360/129375 on mps
+documents.npy: 16384/129375 on mps
+documents.npy: 17408/129375 on mps
+documents.npy: 18432/129375 on mps
+documents.npy: 19456/129375 on mps
+documents.npy: 20480/129375 on mps
+documents.npy: 21504/129375 on mps
+documents.npy: 22528/129375 on mps
+documents.npy: 23552/129375 on mps
+documents.npy: 24576/129375 on mps
+documents.npy: 25600/129375 on mps
+documents.npy: 26624/129375 on mps
+documents.npy: 27648/129375 on mps
+documents.npy: 28672/129375 on mps
+documents.npy: 29696/129375 on mps
+documents.npy: 30720/129375 on mps
+documents.npy: 31744/129375 on mps
+documents.npy: 32768/129375 on mps
+documents.npy: 33792/129375 on mps
+documents.npy: 34816/129375 on mps
+documents.npy: 35840/129375 on mps
+documents.npy: 36864/129375 on mps
+documents.npy: 37888/129375 on mps
+documents.npy: 38912/129375 on mps
+documents.npy: 39936/129375 on mps
+documents.npy: 40960/129375 on mps
+documents.npy: 41984/129375 on mps
+documents.npy: 43008/129375 on mps
+documents.npy: 44032/129375 on mps
+documents.npy: 45056/129375 on mps
+documents.npy: 46080/129375 on mps
+documents.npy: 47104/129375 on mps
+documents.npy: 48128/129375 on mps
+documents.npy: 49152/129375 on mps
+documents.npy: 50176/129375 on mps
+documents.npy: 51200/129375 on mps
+documents.npy: 52224/129375 on mps
+documents.npy: 53248/129375 on mps
+documents.npy: 54272/129375 on mps
+documents.npy: 55296/129375 on mps
+documents.npy: 56320/129375 on mps
+documents.npy: 57344/129375 on mps
+documents.npy: 58368/129375 on mps
+documents.npy: 59392/129375 on mps
+documents.npy: 60416/129375 on mps
+documents.npy: 61440/129375 on mps
+documents.npy: 62464/129375 on mps
+documents.npy: 63488/129375 on mps
+documents.npy: 64512/129375 on mps
+documents.npy: 65536/129375 on mps
+documents.npy: 66560/129375 on mps
+documents.npy: 67584/129375 on mps
+documents.npy: 68608/129375 on mps
+documents.npy: 69632/129375 on mps
+documents.npy: 70656/129375 on mps
+documents.npy: 71680/129375 on mps
+documents.npy: 72704/129375 on mps
+documents.npy: 73728/129375 on mps
+documents.npy: 74752/129375 on mps
+documents.npy: 75776/129375 on mps
+documents.npy: 76800/129375 on mps
+documents.npy: 77824/129375 on mps
+documents.npy: 78848/129375 on mps
+documents.npy: 79872/129375 on mps
+documents.npy: 80896/129375 on mps
+documents.npy: 81920/129375 on mps
+documents.npy: 82944/129375 on mps
+documents.npy: 83968/129375 on mps
+documents.npy: 84992/129375 on mps
+documents.npy: 86016/129375 on mps
+documents.npy: 87040/129375 on mps
+documents.npy: 88064/129375 on mps
+documents.npy: 89088/129375 on mps
+documents.npy: 90112/129375 on mps
+documents.npy: 91136/129375 on mps
+documents.npy: 92160/129375 on mps
+documents.npy: 93184/129375 on mps
+documents.npy: 94208/129375 on mps
+documents.npy: 95232/129375 on mps
+documents.npy: 96256/129375 on mps
+documents.npy: 97280/129375 on mps
+documents.npy: 98304/129375 on mps
+documents.npy: 99328/129375 on mps
+documents.npy: 100352/129375 on mps
+documents.npy: 101376/129375 on mps
+documents.npy: 102400/129375 on mps
+documents.npy: 103424/129375 on mps
+documents.npy: 104448/129375 on mps
+documents.npy: 105472/129375 on mps
+documents.npy: 106496/129375 on mps
+documents.npy: 107520/129375 on mps
+documents.npy: 108544/129375 on mps
+documents.npy: 109568/129375 on mps
+documents.npy: 110592/129375 on mps
+documents.npy: 111616/129375 on mps
+documents.npy: 112640/129375 on mps
+documents.npy: 113664/129375 on mps
+documents.npy: 114688/129375 on mps
+documents.npy: 115712/129375 on mps
+documents.npy: 116736/129375 on mps
+documents.npy: 117760/129375 on mps
+documents.npy: 118784/129375 on mps
+documents.npy: 119808/129375 on mps
+documents.npy: 120832/129375 on mps
+documents.npy: 121856/129375 on mps
+documents.npy: 122880/129375 on mps
+documents.npy: 123904/129375 on mps
+documents.npy: 124928/129375 on mps
+documents.npy: 125952/129375 on mps
+documents.npy: 126976/129375 on mps
+documents.npy: 128000/129375 on mps
+documents.npy: 129024/129375 on mps
+documents.npy: 129375/129375 on mps
+queries.npy: 1024/7140 on mps
+queries.npy: 2048/7140 on mps
+queries.npy: 3072/7140 on mps
+queries.npy: 4096/7140 on mps
+queries.npy: 5120/7140 on mps
+queries.npy: 6144/7140 on mps
+queries.npy: 7140/7140 on mps

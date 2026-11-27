@@ -1,0 +1,11 @@
+{
+  "state": "exploratory follow-up complete",
+  "original_results_unchanged": true,
+  "repeat_identical": true,
+  "artifact_hashes": {
+    "followup-summary.json": "b5e233b285b57c0db700f486381f60f111ba3f655fe79945bd67a88bfb5a32b1",
+    "followup-bootstrap.jsonl": "b6f2e4df73068e2f50f686944aa1c76275c984339f3cda8940881901713b783d"
+  },
+  "tests": 15,
+  "scope": "No retriever/calibrator refitting or threshold changes; diagnostics of saved predictions only."
+}

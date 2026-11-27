@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+data/
+cache/
+*.pyc
+.DS_Store
+smoke/
+results/retrieval-extension-decoded-pilot/

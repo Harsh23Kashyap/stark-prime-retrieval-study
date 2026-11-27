@@ -1,0 +1,68 @@
+{
+  "status": "Exploratory; added after seeing the original evaluation results.",
+  "definition": "(error rate - observed AURC)/(error rate - label-oracle AURC)",
+  "interpretation": "0=random-order expectation, 1=perfect label order; negative=worse than random.",
+  "oracle": "Per-query acceptance in perfect correctness order; diagnostic only.",
+  "resamples": 2000,
+  "seed": 73,
+  "sets": {
+    "test": {
+      "n": 2801,
+      "accuracy": 0.09960728311317386,
+      "mean_predicted_correctness": 0.09823797865506116,
+      "raw_ranking_gain": 0.19556952177823925,
+      "margin_ranking_gain": 0.1984234235227141,
+      "ece_sensitivity": {
+        "5": 0.0013693044581127058,
+        "10": 0.007669924333857112,
+        "15": 0.0071035350706734205,
+        "20": 0.007669924333857118
+      },
+      "margin_minus_raw_ci95": [
+        -0.011549499223699371,
+        0.01542028668274736
+      ]
+    },
+    "human": {
+      "n": 98,
+      "accuracy": 0.17346938775510204,
+      "mean_predicted_correctness": 0.09021157854291384,
+      "raw_ranking_gain": 0.3751582550226591,
+      "margin_ranking_gain": 0.4034500202856511,
+      "ece_sensitivity": {
+        "5": 0.0832578092121882,
+        "10": 0.112303243610893,
+        "15": 0.09627694626347907,
+        "20": 0.11230324361089301
+      },
+      "margin_minus_raw_ci95": [
+        -0.068113488148973,
+        0.1455083810638366
+      ]
+    }
+  },
+  "human_minus_synthetic": {
+    "margin_gain_ci95": [
+      -0.024777996908096185,
+      0.4719140460853377
+    ],
+    "ece_ci95_by_bins": {
+      "5": [
+        0.010200556429329252,
+        0.15571970945977098
+      ],
+      "10": [
+        0.043436887975344604,
+        0.1755197364182425
+      ],
+      "15": [
+        0.02806433790544934,
+        0.164070799199261
+      ],
+      "20": [
+        0.04840171997737419,
+        0.17596288969244414
+      ]
+    }
+  }
+}

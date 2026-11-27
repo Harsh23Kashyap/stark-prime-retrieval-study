@@ -1,0 +1,36 @@
+{
+  "path": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/stark-retrieval-clean-hjn3dotj/study",
+  "implementation_commit": "57eed88bde21c32837381fc508cac4e3ca528a33",
+  "fresh_environment": true,
+  "reused_assets": "Original pinned data and dense vectors only; both BM25 indices and all new rankings rebuilt.",
+  "original_results_unchanged": true,
+  "byte_identical_outputs": {
+    "dense100.jsonl": "811bcacc89d57443e4f72f964a54b50e878e04ecbc413a257d0f2c58c5f659c8",
+    "bm25_full.jsonl": "68ed0ccf57fc95a5215dce703f80c1bbea507747b05e3fed3cc85a194b171a38",
+    "bm25_span.jsonl": "8079ef147949d56dfb801462b34ddc1d877037573e2ac3a8d421c4b6a07a43b7",
+    "rrf.jsonl": "24d5989afa3d61a9412d4c3a818b248c9dbf887ce7c46d95693108d5cebfe42a",
+    "rrf_full.jsonl": "1e8697641514ff01a618cc3891d2ff36f0d1550c8b3fcf3e8e8f6db8722f03ad",
+    "summary.json": "59e6abd3e74348b771c052d99798e9f918d52d8a3b54c1f6e754588776bbfb5a",
+    "bootstrap.jsonl": "43fe13332d11b4b56031a525f6030a50092c5b3f36c2e36497e1f23375919abd",
+    "rrf_full-summary.json": "f06fe3c95b7963c757e3c2f2ef92378be24cb9243402f00ffccdd912e8ed007d",
+    "rrf_full-bootstrap.jsonl": "a78995ac9eefc018939e06506c1296423521eeea689394729c9ca62f9f9470d4",
+    "dense-confidence.jsonl": "4609e416aeb92444fcb44e527ed708c377932930feaf09a6ece3b944bfa3929e",
+    "bm25_full-confidence.jsonl": "0e4a3b17a69c113b17c7db56f743499f1da1724612453a1d9261b6caf2a16fc0",
+    "bm25_span-confidence.jsonl": "babf31be8e3a6acd208eebeda27772b1e693bcc46e145e9f084fac94505ce381",
+    "rrf-confidence.jsonl": "800ca50d224e80aa9be30cfd2477c110df215ed643b2c2343f74a608b8b060a9",
+    "rrf_full-confidence.jsonl": "b0651f287f9e3ef87a6faff634840d1f1b5729908cf5c2b2d45b289c32c3852c"
+  },
+  "tests": 20,
+  "independent_verification": {
+    "queries_per_method": 7140,
+    "methods_checked": 5,
+    "all_per_query_metrics_verified": true,
+    "both_fusion_rankings_independently_recomputed": true,
+    "original_results_unchanged": true
+  },
+  "bm25s_version": "0.3.16",
+  "uv_lock_sha256": "f7a12952da14d1328bcd410f6a3d0baddad76ae13eb0416b839d22ee5a98b168",
+  "protocol_sha256": "c6d728fddb8236d94cfeb9264ab0df46c6bb590def0c14fed691ec59620b88e6",
+  "full_context_addendum_sha256": "e536e2d4fc8dd62e77cfbaa059ed56a44d72965de621a6685624eb53b6ec20fe",
+  "status": "Exploratory extension complete; no publication or outreach sent."
+}

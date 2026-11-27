@@ -1,0 +1,93 @@
+{
+  "state": "local implementation and experiment complete",
+  "counts": {
+    "train": 2000,
+    "val": 2241,
+    "test": 2801,
+    "human": 98
+  },
+  "candidates": 129375,
+  "unit_tests": 13,
+  "source_checksums_verified": true,
+  "original_archive_files_unchanged": 17,
+  "independent_checks": "All7140 per-query metrics; five exhaustive float64 full-corpus rankings; all vectors finite and normalized.",
+  "clean_reproduction": {
+    "implementation_commit": "3c946c829a40146951e4819c90cb26e1f8d39b8d",
+    "clean_checkout": "/var/folders/1g/hgfl1v516xl72v53rsxtg26r0000gn/T/stark-clean-checkout-2bgts6x3/study",
+    "source_code_status": "clean",
+    "fresh_environment": true,
+    "shared_large_assets": "Pinned official source data and encoded-vector cache",
+    "fresh_retrieval": true,
+    "fresh_calibration_and_bootstrap": true,
+    "comparison": {
+      "rankings.jsonl": {
+        "identical": true,
+        "sha256": "fef0d013441e5fd265ca5c7c68b8f46e85c024a0c0d31c502f15dc0fa0252831",
+        "bytes": 6787059
+      },
+      "confidence.jsonl": {
+        "identical": true,
+        "sha256": "1b2d6747a8521119f595eaa905623f3d8f9e7931a247fa22e47ff233d2c1c2d7",
+        "bytes": 2094233
+      },
+      "summary.json": {
+        "identical": true,
+        "sha256": "607eb8679ea2d902a1e07f70c8b9b18ea386f9add3ca91723c4e4b9cc4c718f9",
+        "bytes": 1008547
+      },
+      "bootstrap.jsonl": {
+        "identical": true,
+        "sha256": "818bd9a976f01ed0e4565b20d669a00d677ea46d815a8891227019b76d601b44",
+        "bytes": 973198
+      },
+      "human-error-cases.json": {
+        "identical": true,
+        "sha256": "817027a71f31d9fc833009785f3017d1c5e66cbfcf89c218f3d5c44a9ee63a99",
+        "bytes": 125653
+      },
+      "reliability.png": {
+        "identical": true,
+        "sha256": "15f358c2b1932dd44cfb6da887464e0bdb8d27ba816cdacad2164390c0401fc5",
+        "bytes": 103671
+      },
+      "coverage.png": {
+        "identical": true,
+        "sha256": "35d01070d93f031cb1b8e450cdfdc191416480f8ebaf70fcca2de6b8a7363364",
+        "bytes": 93643
+      },
+      "query-shift.png": {
+        "identical": true,
+        "sha256": "8e2258391e299b72bedd9f0f4d8837c925853bba55c5287cc9cdb9fbfa12c71b",
+        "bytes": 66114
+      }
+    },
+    "unit_tests": 13,
+    "independent_full_query_metric_checks": 7140,
+    "independent_float64_full_corpus_rankings": 5
+  },
+  "deliverables": [
+    "README.md",
+    "PROTOCOL.md",
+    "NOTES.md",
+    "FINDINGS.md",
+    "REPORT.md",
+    "CASES.md",
+    "EMAIL.md",
+    "QUALITY_REVIEW.md",
+    "uv.lock"
+  ],
+  "results_sha256": {
+    "rankings.jsonl": "fef0d013441e5fd265ca5c7c68b8f46e85c024a0c0d31c502f15dc0fa0252831",
+    "confidence.jsonl": "1b2d6747a8521119f595eaa905623f3d8f9e7931a247fa22e47ff233d2c1c2d7",
+    "summary.json": "607eb8679ea2d902a1e07f70c8b9b18ea386f9add3ca91723c4e4b9cc4c718f9",
+    "bootstrap.jsonl": "818bd9a976f01ed0e4565b20d669a00d677ea46d815a8891227019b76d601b44",
+    "human-error-cases.json": "817027a71f31d9fc833009785f3017d1c5e66cbfcf89c218f3d5c44a9ee63a99"
+  },
+  "publication": "No public repository, PR or outreach message created for this study.",
+  "limits": [
+    "Text-only baseline; explicit graph edges omitted.",
+    "9448 document inputs truncated at512 tokens.",
+    "98 curated human queries; bootstrap intervals conditional on fitted model.",
+    "No qualifying abstention threshold under the registered rule."
+  ]
+}

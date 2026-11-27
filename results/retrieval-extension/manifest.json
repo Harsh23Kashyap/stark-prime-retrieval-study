@@ -1,0 +1,14 @@
+{
+  "protocol_sha256": "c6d728fddb8236d94cfeb9264ab0df46c6bb590def0c14fed691ec59620b88e6",
+  "files": {
+    "bm25_span.jsonl": "8079ef147949d56dfb801462b34ddc1d877037573e2ac3a8d421c4b6a07a43b7",
+    "bm25_full.jsonl": "68ed0ccf57fc95a5215dce703f80c1bbea507747b05e3fed3cc85a194b171a38",
+    "dense100.jsonl": "811bcacc89d57443e4f72f964a54b50e878e04ecbc413a257d0f2c58c5f659c8",
+    "bm25_full-confidence.jsonl": "0e4a3b17a69c113b17c7db56f743499f1da1724612453a1d9261b6caf2a16fc0",
+    "bootstrap.jsonl": "43fe13332d11b4b56031a525f6030a50092c5b3f36c2e36497e1f23375919abd",
+    "rrf-confidence.jsonl": "800ca50d224e80aa9be30cfd2477c110df215ed643b2c2343f74a608b8b060a9",
+    "bm25_span-confidence.jsonl": "babf31be8e3a6acd208eebeda27772b1e693bcc46e145e9f084fac94505ce381",
+    "dense-confidence.jsonl": "4609e416aeb92444fcb44e527ed708c377932930feaf09a6ece3b944bfa3929e",
+    "rrf.jsonl": "24d5989afa3d61a9412d4c3a818b248c9dbf887ce7c46d95693108d5cebfe42a"
+  }
+}

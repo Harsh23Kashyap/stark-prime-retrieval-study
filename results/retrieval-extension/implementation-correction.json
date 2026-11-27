@@ -1,0 +1,11 @@
+{
+  "reason": "Preserve raw text boundaries with tokenizer offsets rather than decoded WordPieces.",
+  "archived_path": "/Users/harshkashyap/Projects/Research/Professor-Outreach/projects/jure-leskovec/results/retrieval-extension-decoded-pilot",
+  "reused_methods": [
+    "dense100",
+    "bm25_full"
+  ],
+  "original_protocol_sha256": "c67cda0c0937b720a46166e6f39ce33d547b5cfd005f68699e26f2f8167f6a3b",
+  "pilot_summary_sha256": "06716fda073012dd87c710ea4874688dd8493e16ff20db0c791f5ce604de1f73",
+  "outcome_selection": "No pilot comparison outputs inspected before this correction."
+}
