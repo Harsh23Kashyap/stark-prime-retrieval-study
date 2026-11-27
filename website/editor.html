@@ -410,6 +410,7 @@
       >
         <button
           onclick="applyColor('#1A2B3D')"
+          aria-label="Text color #1A2B3D"
           style="
             width: 24px;
             height: 24px;
@@ -421,6 +422,7 @@
         ></button>
         <button
           onclick="applyColor('#286348')"
+          aria-label="Text color #286348"
           style="
             width: 24px;
             height: 24px;
@@ -432,6 +434,7 @@
         ></button>
         <button
           onclick="applyColor('#286348')"
+          aria-label="Text color #286348"
           style="
             width: 24px;
             height: 24px;
@@ -443,6 +446,7 @@
         ></button>
         <button
           onclick="applyColor('#FF9500')"
+          aria-label="Text color #FF9500"
           style="
             width: 24px;
             height: 24px;
@@ -454,6 +458,7 @@
         ></button>
         <button
           onclick="applyColor('#FF3B30')"
+          aria-label="Text color #FF3B30"
           style="
             width: 24px;
             height: 24px;
@@ -465,6 +470,7 @@
         ></button>
         <button
           onclick="applyColor('#AF52DE')"
+          aria-label="Text color #AF52DE"
           style="
             width: 24px;
             height: 24px;
@@ -476,6 +482,7 @@
         ></button>
         <button
           onclick="applyColor('#6B7B8D')"
+          aria-label="Text color #6B7B8D"
           style="
             width: 24px;
             height: 24px;
@@ -487,6 +494,7 @@
         ></button>
         <button
           onclick="applyColor('#FFFFFF')"
+          aria-label="Text color #FFFFFF"
           style="
             width: 24px;
             height: 24px;
@@ -546,6 +554,7 @@
       >
         <button
           onclick="applyBgColor('#E8F4FD')"
+          aria-label="Background color #E8F4FD"
           style="
             width: 24px;
             height: 24px;
@@ -557,6 +566,7 @@
         ></button>
         <button
           onclick="applyBgColor('#E8FFF5')"
+          aria-label="Background color #E8FFF5"
           style="
             width: 24px;
             height: 24px;
@@ -568,6 +578,7 @@
         ></button>
         <button
           onclick="applyBgColor('#FFF8E1')"
+          aria-label="Background color #FFF8E1"
           style="
             width: 24px;
             height: 24px;
@@ -579,6 +590,7 @@
         ></button>
         <button
           onclick="applyBgColor('#FFF0F1')"
+          aria-label="Background color #FFF0F1"
           style="
             width: 24px;
             height: 24px;
@@ -590,6 +602,7 @@
         ></button>
         <button
           onclick="applyBgColor('#F3EEFF')"
+          aria-label="Background color #F3EEFF"
           style="
             width: 24px;
             height: 24px;
@@ -601,6 +614,7 @@
         ></button>
         <button
           onclick="applyBgColor('#F5F6F8')"
+          aria-label="Background color #F5F6F8"
           style="
             width: 24px;
             height: 24px;
@@ -612,6 +626,7 @@
         ></button>
         <button
           onclick="applyBgColor('#FFFFFF')"
+          aria-label="Background color #FFFFFF"
           style="
             width: 24px;
             height: 24px;
@@ -623,6 +638,7 @@
         ></button>
         <button
           onclick="applyBgColor('transparent')"
+          aria-label="Background color transparent"
           style="
             width: 24px;
             height: 24px;
@@ -649,6 +665,7 @@
     ></div>
     <select
       onchange="applyFont(this.value);this.selectedIndex=0;"
+      aria-label="Font family"
       style="
         height: 28px;
         border: none;
@@ -976,6 +993,7 @@
         <div style="display: flex; gap: 4px; margin-top: 4px">
           <button
             onclick="adjustBorder('color','#1A2B3D')"
+            aria-label="Border color #1A2B3D"
             style="
               width: 20px;
               height: 20px;
@@ -987,6 +1005,7 @@
           ></button>
           <button
             onclick="adjustBorder('color','#286348')"
+            aria-label="Border color #286348"
             style="
               width: 20px;
               height: 20px;
@@ -998,6 +1017,7 @@
           ></button>
           <button
             onclick="adjustBorder('color','#D1D5DB')"
+            aria-label="Border color #D1D5DB"
             style="
               width: 20px;
               height: 20px;
@@ -1009,6 +1029,7 @@
           ></button>
           <button
             onclick="adjustBorder('color','#FF3B30')"
+            aria-label="Border color #FF3B30"
             style="
               width: 20px;
               height: 20px;
@@ -1274,8 +1295,9 @@
     </button>
   </div>
 </div>
-<div
+<dialog
   id="ui-editor-modal"
+  aria-label="Edit page source"
   style="
     display: none;
     position: fixed;
@@ -1379,6 +1401,7 @@
     <div style="flex: 1; position: relative; overflow: hidden">
       <textarea
         id="editor-area"
+        aria-label="Page source"
         spellcheck="false"
         style="
           width: 100%;
@@ -1423,7 +1446,7 @@
       ></div>
     </div>
   </div>
-</div>
+</dialog>
 <div
   id="ui-toolbar"
   style="
@@ -1600,6 +1623,7 @@
     document.getElementById("size-label").textContent =
       Math.round(fs * 100) + "%";
     localStorage.setItem("ui-font-scale", fs);
+    document.dispatchEvent(new Event("ui-font-scale"));
   }
 
   (function () {
@@ -1674,7 +1698,19 @@
 
   let isEditing = false,
     editSnapshot = "",
+    editStylesSnapshot = "",
+    editControls = [],
     lastFocusedBlock = null;
+
+  function restoreEditControls(disable = false) {
+    for (const state of editControls) {
+      const control = document.getElementById(state.id);
+      if (!control) continue;
+      control.value = state.value;
+      if (state.checked !== undefined) control.checked = state.checked;
+      control.disabled = disable || state.disabled;
+    }
+  }
 
   function openEditor() {
     if (isEditing) {
@@ -1684,6 +1720,16 @@
     isEditing = true;
     const content = document.getElementById("ui-content");
     editSnapshot = content.innerHTML;
+    editStylesSnapshot = document.querySelector("head style").textContent;
+    editControls = [...content.querySelectorAll("input, select, textarea")].map(
+      (control) => ({
+        id: control.id,
+        value: control.value,
+        checked: control.checked,
+        disabled: control.disabled,
+      }),
+    );
+    restoreEditControls(true);
     content.contentEditable = "true";
     content.style.outline = "2px dashed rgba(166,227,161,0.3)";
     content.style.outlineOffset = "-2px";
@@ -1700,6 +1746,7 @@
   }
 
   function saveEdits() {
+    restoreEditControls();
     const content = document.getElementById("ui-content");
     content.contentEditable = "false";
     content.style.outline = "";
@@ -1709,11 +1756,15 @@
     document.getElementById("edit-btn").style.background = "transparent";
     editSnapshot = "";
     isEditing = false;
+    document.dispatchEvent(new Event("ui-content-restored"));
+    document.getElementById("edit-btn").focus({ preventScroll: true });
   }
 
   function cancelEdits() {
     const content = document.getElementById("ui-content");
     content.innerHTML = editSnapshot;
+    document.querySelector("head style").textContent = editStylesSnapshot;
+    restoreEditControls();
     content.contentEditable = "false";
     content.style.outline = "";
     content.style.outlineOffset = "";
@@ -1721,6 +1772,8 @@
     document.getElementById("ui-edit-bar").style.display = "none";
     document.getElementById("edit-btn").style.background = "transparent";
     isEditing = false;
+    document.dispatchEvent(new Event("ui-content-restored"));
+    document.getElementById("edit-btn").focus({ preventScroll: true });
   }
 
   function downloadEdits() {
@@ -1884,10 +1937,15 @@
     document.getElementById("editor-area").value = editorContentCache;
     updateEditorTabs();
     updateLineNumbers();
-    document.getElementById("ui-editor-modal").style.display = "block";
+    const modal = document.getElementById("ui-editor-modal");
+    modal.style.display = "block";
+    modal.showModal();
+    document.getElementById("editor-area").focus();
   }
   function closeSourceEditor() {
-    document.getElementById("ui-editor-modal").style.display = "none";
+    const modal = document.getElementById("ui-editor-modal");
+    modal.close();
+    modal.style.display = "none";
   }
   function switchEditorTab(tab) {
     const area = document.getElementById("editor-area");
@@ -1922,6 +1980,7 @@
     document.getElementById("ui-content").innerHTML = editorContentCache;
     const styleEl = document.querySelector("head style");
     if (styleEl) styleEl.textContent = editorStylesCache;
+    restoreEditControls(isEditing);
     closeSourceEditor();
   }
   document

@@ -37,3 +37,7 @@ Audit: the dated eyebrow adds no research information; several headings use arti
 Passes: reduce section spacing and align chart controls; lighten the paper surfaces while keeping text contrast; use consistent inline SVG arrows; rewrite headings and explanations around measured findings; reduce headline size and raise small labels; preserve section order and stack diagnostic plots on phones; mark empty selections and small samples explicitly; add plots computed from saved predictions; keep motion limited to control feedback and reduced-motion support.
 
 The confidence cutoff spans zero through the first tenth of a percentage point above the maximum observed score. That preserves an empty-selection endpoint without spending most of the control on impossible cutoffs. The coverage curve includes whole groups of tied confidence scores. Calibration uses ten fixed bins and omits empty bins from the plot, with their omission stated in its caption.
+
+## Motion refinement
+
+Keep the paper-and-ink design. Use first-entry plot motion for orientation and pointer-driven marker movement to connect a cutoff change with its plotted result. Keyboard navigation and threshold changes remain immediate. The controls, values, and text stay readable while any motion runs. Reduced motion keeps the final static state. UI Skills CLI guidance supplemented the existing UI and Unslop direction; see REVIEW.md.

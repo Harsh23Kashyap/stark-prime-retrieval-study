@@ -125,15 +125,17 @@ button:hover {
 }
 .skip {
   position: fixed;
-  top: -80px;
+  top: 16px;
   left: 16px;
+  max-width: calc(100% - 32px);
+  transform: translateY(calc(-100% - 32px));
   z-index: 11000;
   background: var(--ink);
   color: var(--paper);
   padding: 12px 24px;
 }
 .skip:focus {
-  top: 16px;
+  transform: none;
 }
 .masthead {
   display: flex;
@@ -693,7 +695,7 @@ input::placeholder {
 }
 .bar-row {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) 64px;
+  grid-template-columns: 160px minmax(0, 1fr) calc(64px * var(--font-scale));
   gap: 16px;
   align-items: center;
   padding: 16px 0;
@@ -721,7 +723,7 @@ input::placeholder {
   justify-content: space-between;
   color: var(--muted);
   font-size: calc(10px * var(--font-scale));
-  margin: 12px 80px 0 176px;
+  margin: 12px calc(64px * var(--font-scale) + 16px) 0 176px;
 }
 .result-note {
   border-top: 1px solid var(--line);
@@ -758,7 +760,10 @@ input::placeholder {
 }
 .confidence-figures {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(144px * var(--font-scale))), 1fr)
+  );
   gap: 24px;
 }
 .confidence-figures > div span {
@@ -1089,12 +1094,12 @@ select {
     gap: 16px;
   }
   .bar-row {
-    grid-template-columns: 136px minmax(0, 1fr) 56px;
+    grid-template-columns: 136px minmax(0, 1fr) calc(56px * var(--font-scale));
     gap: 12px;
   }
   .axis {
     margin-left: 148px;
-    margin-right: 68px;
+    margin-right: calc(56px * var(--font-scale) + 12px);
   }
   .finding-strip {
     gap: 24px;
@@ -1237,11 +1242,11 @@ select {
     max-width: 400px;
   }
   .bar-row {
-    grid-template-columns: 160px minmax(0, 1fr) 64px;
+    grid-template-columns: 160px minmax(0, 1fr) calc(64px * var(--font-scale));
   }
   .axis {
     margin-left: 172px;
-    margin-right: 76px;
+    margin-right: calc(64px * var(--font-scale) + 12px);
   }
 }
 @media (max-width: 480px) {
@@ -1405,13 +1410,13 @@ select {
     font-size: calc(14px * var(--font-scale));
   }
   .bar-row {
-    grid-template-columns: 112px minmax(0, 1fr) 48px;
+    grid-template-columns: 112px minmax(0, 1fr) calc(48px * var(--font-scale));
     gap: 8px;
     font-size: calc(11px * var(--font-scale));
   }
   .axis {
     margin-left: 120px;
-    margin-right: 56px;
+    margin-right: calc(48px * var(--font-scale) + 8px);
   }
   .chart-controls {
     gap: 12px;
@@ -1577,7 +1582,7 @@ select {
 .svg-chart svg {
   display: block;
   width: 100%;
-  overflow: visible;
+  overflow: hidden;
 }
 .plot-label {
   font-size: calc(17px * var(--font-scale));
@@ -1692,7 +1697,7 @@ select {
     padding-bottom: 8px;
   }
   #recall-deltas svg {
-    min-width: 680px;
+    min-width: 720px;
   }
 }
 @media (max-width: 480px) {
@@ -1706,6 +1711,140 @@ select {
   .chart-legend {
     gap: 16px;
   }
+}
+
+.wide-calibration {
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.wide-calibration svg {
+  min-width: 640px;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.chart-data table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(12px * var(--font-scale));
+  font-variant-numeric: tabular-nums;
+}
+.chart-data caption {
+  text-align: left;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.chart-data th,
+.chart-data td {
+  text-align: right;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+.chart-data th:first-child {
+  text-align: left;
+}
+.chart-data thead th {
+  font-weight: 500;
+}
+.query-row:focus-visible {
+  outline-offset: -4px;
+}
+.query-row {
+  transition:
+    background 160ms var(--ease),
+    color 160ms var(--ease);
+}
+.button .ui-icon,
+.text-link .ui-icon {
+  transition: transform 180ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .button:hover .ui-icon,
+  .text-link:hover .ui-icon {
+    transform: translate(2px, -2px);
+  }
+}
+#coverage-chart .plot-selected.marker-motion {
+  transition: transform 180ms var(--ease);
+}
+@keyframes plot-ink {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes plot-arrival {
+  from {
+    opacity: 0.55;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.plot-entered {
+  animation: plot-arrival 250ms var(--ease) both;
+}
+.plot-line.draw-once {
+  animation: plot-ink 250ms var(--ease) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .plot-entered,
+  .plot-line.draw-once {
+    animation: none;
+  }
+  .button .ui-icon,
+  .text-link .ui-icon {
+    transition: none;
+    transform: none;
+  }
+  #coverage-chart .plot-selected {
+    transition: none !important;
+  }
+}
+
+#ui-editor-modal {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.confidence-layout > *,
+.threshold-panel {
+  min-width: 0;
+}
+#threshold-result,
+.panel-heading {
+  flex-wrap: wrap;
+}
+h1,
+h2 {
+  overflow-wrap: break-word;
+}
+.finding-strip p:first-child {
+  flex-wrap: wrap;
+}
+.svg-chart {
+  overflow-x: auto;
+}
+body {
+  overflow-x: clip;
+}
+
+.chart-controls {
+  flex-wrap: wrap;
+}
+.chart-controls label {
+  min-width: 0;
+  flex-basis: calc(160px * var(--font-scale));
 }
 
     </style>
@@ -2184,6 +2323,10 @@ select {
                 class="plot-caption"
               ></figcaption>
             </figure>
+            <details class="chart-data">
+              <summary>Read calibration values as a table</summary>
+              <div id="calibration-table" class="table-scroll"></div>
+            </details>
           </div>
           <div class="threshold-panel">
             <div class="panel-heading">
@@ -2214,9 +2357,10 @@ select {
             <figure>
               <div id="coverage-chart" class="svg-chart"></div>
               <figcaption class="plot-caption">
-                Accuracy among accepted answers, at every distinct confidence
-                cutoff. The horizontal line is accuracy when all 98 answers are
-                kept. The marked point follows the slider.
+                Coverage is the share of the 98 answers kept. Accuracy is
+                measured at every distinct confidence cutoff. The horizontal
+                line is accuracy when all 98 answers are kept. The marked point
+                follows the slider.
               </figcaption>
             </figure>
             <p id="threshold-context" class="control-help"></p>
@@ -2870,6 +3014,7 @@ select {
       >
         <button
           onclick="applyColor('#1A2B3D')"
+          aria-label="Text color #1A2B3D"
           style="
             width: 24px;
             height: 24px;
@@ -2881,6 +3026,7 @@ select {
         ></button>
         <button
           onclick="applyColor('#286348')"
+          aria-label="Text color #286348"
           style="
             width: 24px;
             height: 24px;
@@ -2892,6 +3038,7 @@ select {
         ></button>
         <button
           onclick="applyColor('#286348')"
+          aria-label="Text color #286348"
           style="
             width: 24px;
             height: 24px;
@@ -2903,6 +3050,7 @@ select {
         ></button>
         <button
           onclick="applyColor('#FF9500')"
+          aria-label="Text color #FF9500"
           style="
             width: 24px;
             height: 24px;
@@ -2914,6 +3062,7 @@ select {
         ></button>
         <button
           onclick="applyColor('#FF3B30')"
+          aria-label="Text color #FF3B30"
           style="
             width: 24px;
             height: 24px;
@@ -2925,6 +3074,7 @@ select {
         ></button>
         <button
           onclick="applyColor('#AF52DE')"
+          aria-label="Text color #AF52DE"
           style="
             width: 24px;
             height: 24px;
@@ -2936,6 +3086,7 @@ select {
         ></button>
         <button
           onclick="applyColor('#6B7B8D')"
+          aria-label="Text color #6B7B8D"
           style="
             width: 24px;
             height: 24px;
@@ -2947,6 +3098,7 @@ select {
         ></button>
         <button
           onclick="applyColor('#FFFFFF')"
+          aria-label="Text color #FFFFFF"
           style="
             width: 24px;
             height: 24px;
@@ -3006,6 +3158,7 @@ select {
       >
         <button
           onclick="applyBgColor('#E8F4FD')"
+          aria-label="Background color #E8F4FD"
           style="
             width: 24px;
             height: 24px;
@@ -3017,6 +3170,7 @@ select {
         ></button>
         <button
           onclick="applyBgColor('#E8FFF5')"
+          aria-label="Background color #E8FFF5"
           style="
             width: 24px;
             height: 24px;
@@ -3028,6 +3182,7 @@ select {
         ></button>
         <button
           onclick="applyBgColor('#FFF8E1')"
+          aria-label="Background color #FFF8E1"
           style="
             width: 24px;
             height: 24px;
@@ -3039,6 +3194,7 @@ select {
         ></button>
         <button
           onclick="applyBgColor('#FFF0F1')"
+          aria-label="Background color #FFF0F1"
           style="
             width: 24px;
             height: 24px;
@@ -3050,6 +3206,7 @@ select {
         ></button>
         <button
           onclick="applyBgColor('#F3EEFF')"
+          aria-label="Background color #F3EEFF"
           style="
             width: 24px;
             height: 24px;
@@ -3061,6 +3218,7 @@ select {
         ></button>
         <button
           onclick="applyBgColor('#F5F6F8')"
+          aria-label="Background color #F5F6F8"
           style="
             width: 24px;
             height: 24px;
@@ -3072,6 +3230,7 @@ select {
         ></button>
         <button
           onclick="applyBgColor('#FFFFFF')"
+          aria-label="Background color #FFFFFF"
           style="
             width: 24px;
             height: 24px;
@@ -3083,6 +3242,7 @@ select {
         ></button>
         <button
           onclick="applyBgColor('transparent')"
+          aria-label="Background color transparent"
           style="
             width: 24px;
             height: 24px;
@@ -3109,6 +3269,7 @@ select {
     ></div>
     <select
       onchange="applyFont(this.value);this.selectedIndex=0;"
+      aria-label="Font family"
       style="
         height: 28px;
         border: none;
@@ -3436,6 +3597,7 @@ select {
         <div style="display: flex; gap: 4px; margin-top: 4px">
           <button
             onclick="adjustBorder('color','#1A2B3D')"
+            aria-label="Border color #1A2B3D"
             style="
               width: 20px;
               height: 20px;
@@ -3447,6 +3609,7 @@ select {
           ></button>
           <button
             onclick="adjustBorder('color','#286348')"
+            aria-label="Border color #286348"
             style="
               width: 20px;
               height: 20px;
@@ -3458,6 +3621,7 @@ select {
           ></button>
           <button
             onclick="adjustBorder('color','#D1D5DB')"
+            aria-label="Border color #D1D5DB"
             style="
               width: 20px;
               height: 20px;
@@ -3469,6 +3633,7 @@ select {
           ></button>
           <button
             onclick="adjustBorder('color','#FF3B30')"
+            aria-label="Border color #FF3B30"
             style="
               width: 20px;
               height: 20px;
@@ -3734,8 +3899,9 @@ select {
     </button>
   </div>
 </div>
-<div
+<dialog
   id="ui-editor-modal"
+  aria-label="Edit page source"
   style="
     display: none;
     position: fixed;
@@ -3839,6 +4005,7 @@ select {
     <div style="flex: 1; position: relative; overflow: hidden">
       <textarea
         id="editor-area"
+        aria-label="Page source"
         spellcheck="false"
         style="
           width: 100%;
@@ -3883,7 +4050,7 @@ select {
       ></div>
     </div>
   </div>
-</div>
+</dialog>
 <div
   id="ui-toolbar"
   style="
@@ -4060,6 +4227,7 @@ select {
     document.getElementById("size-label").textContent =
       Math.round(fs * 100) + "%";
     localStorage.setItem("ui-font-scale", fs);
+    document.dispatchEvent(new Event("ui-font-scale"));
   }
 
   (function () {
@@ -4134,7 +4302,19 @@ select {
 
   let isEditing = false,
     editSnapshot = "",
+    editStylesSnapshot = "",
+    editControls = [],
     lastFocusedBlock = null;
+
+  function restoreEditControls(disable = false) {
+    for (const state of editControls) {
+      const control = document.getElementById(state.id);
+      if (!control) continue;
+      control.value = state.value;
+      if (state.checked !== undefined) control.checked = state.checked;
+      control.disabled = disable || state.disabled;
+    }
+  }
 
   function openEditor() {
     if (isEditing) {
@@ -4144,6 +4324,16 @@ select {
     isEditing = true;
     const content = document.getElementById("ui-content");
     editSnapshot = content.innerHTML;
+    editStylesSnapshot = document.querySelector("head style").textContent;
+    editControls = [...content.querySelectorAll("input, select, textarea")].map(
+      (control) => ({
+        id: control.id,
+        value: control.value,
+        checked: control.checked,
+        disabled: control.disabled,
+      }),
+    );
+    restoreEditControls(true);
     content.contentEditable = "true";
     content.style.outline = "2px dashed rgba(166,227,161,0.3)";
     content.style.outlineOffset = "-2px";
@@ -4160,6 +4350,7 @@ select {
   }
 
   function saveEdits() {
+    restoreEditControls();
     const content = document.getElementById("ui-content");
     content.contentEditable = "false";
     content.style.outline = "";
@@ -4169,11 +4360,15 @@ select {
     document.getElementById("edit-btn").style.background = "transparent";
     editSnapshot = "";
     isEditing = false;
+    document.dispatchEvent(new Event("ui-content-restored"));
+    document.getElementById("edit-btn").focus({ preventScroll: true });
   }
 
   function cancelEdits() {
     const content = document.getElementById("ui-content");
     content.innerHTML = editSnapshot;
+    document.querySelector("head style").textContent = editStylesSnapshot;
+    restoreEditControls();
     content.contentEditable = "false";
     content.style.outline = "";
     content.style.outlineOffset = "";
@@ -4181,6 +4376,8 @@ select {
     document.getElementById("ui-edit-bar").style.display = "none";
     document.getElementById("edit-btn").style.background = "transparent";
     isEditing = false;
+    document.dispatchEvent(new Event("ui-content-restored"));
+    document.getElementById("edit-btn").focus({ preventScroll: true });
   }
 
   function downloadEdits() {
@@ -4344,10 +4541,15 @@ select {
     document.getElementById("editor-area").value = editorContentCache;
     updateEditorTabs();
     updateLineNumbers();
-    document.getElementById("ui-editor-modal").style.display = "block";
+    const modal = document.getElementById("ui-editor-modal");
+    modal.style.display = "block";
+    modal.showModal();
+    document.getElementById("editor-area").focus();
   }
   function closeSourceEditor() {
-    document.getElementById("ui-editor-modal").style.display = "none";
+    const modal = document.getElementById("ui-editor-modal");
+    modal.close();
+    modal.style.display = "none";
   }
   function switchEditorTab(tab) {
     const area = document.getElementById("editor-area");
@@ -4382,6 +4584,7 @@ select {
     document.getElementById("ui-content").innerHTML = editorContentCache;
     const styleEl = document.querySelector("head style");
     if (styleEl) styleEl.textContent = editorStylesCache;
+    restoreEditControls(isEditing);
     closeSourceEditor();
   }
   document

@@ -56,3 +56,11 @@ Three diagnostic plots were added: per-query Recall@20 changes, observed versus 
 - No browser console errors observed during these checks.
 
 A dedicated screen-reader audit remains unperformed. The recall SVG uses a group role so its query links remain accessible; other plots expose a title and adjacent numerical readouts.
+
+## Follow-up review
+
+See REVIEW.md for reproduced bugs, fixes, and the UI Skills guidance used. Browser checks confirmed that Cancel restores both live selectors and CSS, query selection retains keyboard focus, and full-text BM25 calibration labels no longer overlap. The source editor is now a native dialog, and calibration data has a table alternative. Keyboard slider input does not animate the marker; pointer input enables a transform transition. The static curve is retained during slider changes.
+
+Reduced-motion rules were checked in source. A forced reduced-motion browser emulation was not available through the current browser controls. No screen-reader compliance or frame-rate benchmark is claimed.
+
+At 390 px and 200% text size, the final layout reports a 390 px document width. Numeric chart columns scale with the text; controls and confidence summaries wrap. Calibration bin spacing responds to the text-size control and the dense plot scrolls within its own container. The normal 100% layout was restored after testing.

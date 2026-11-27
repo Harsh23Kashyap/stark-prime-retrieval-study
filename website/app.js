@@ -39,7 +39,8 @@ import {
     detailsPromise,
     selectedId = 35,
     dialogRequest = 0,
-    toastTimer;
+    toastTimer,
+    plotObserver;
   let left = "dense",
     right = "rrf_full";
 
@@ -67,13 +68,20 @@ import {
     const hash = new URLSearchParams(location.hash.slice(1));
     if (!hash.has("q")) return false;
     const candidate = Number(hash.get("q"));
-    if (data.cases.some((item) => item.id === candidate))
+    if (
+      /^\d+$/.test(hash.get("q")) &&
+      data.cases.some((item) => item.id === candidate)
+    ) {
       selectedId = candidate;
+    } else {
+      toast(`Query not found. Showing query ${selectedId}.`);
+    }
     const methods = new Set(data.methods.map((method) => method.id));
     if (methods.has(hash.get("left"))) left = hash.get("left");
     if (methods.has(hash.get("right"))) right = hash.get("right");
     $("left-method").value = left;
     $("right-method").value = right;
+    updateHash();
     return true;
   }
 
@@ -86,10 +94,15 @@ import {
   }
 
   function selectQuery(id, scroll = false) {
+    const restoreFocus = document.activeElement?.closest("[data-query]");
     selectedId = Number(id);
     updateHash();
     renderList();
     renderDetail();
+    if (restoreFocus)
+      $("query-list")
+        .querySelector(`[data-query="${selectedId}"]`)
+        ?.focus({ preventScroll: true });
     if (scroll)
       $("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -222,12 +235,12 @@ import {
     const changes = recallChanges(data.cases, method);
     const gains = changes.filter((item) => item.change > 0).length;
     const losses = changes.filter((item) => item.change < 0).length;
-    const x = (index) => 56 + index * 9.4;
+    const x = (index) => 112 + index * 9.4;
     const y = (value) => 128 - value * 96;
     let drawing = [-1, -0.5, 0, 0.5, 1]
       .map(
         (value) =>
-          `<line class="plot-grid" x1="48" y1="${y(value)}" x2="984" y2="${y(value)}" stroke="#d6d6ca"/><text class="plot-label" x="36" y="${y(value) + 6}" text-anchor="end">${value > 0 ? "+" : ""}${value * 100}</text>`,
+          `<line class="plot-grid" x1="104" y1="${y(value)}" x2="1040" y2="${y(value)}" stroke="#d6d6ca"/><text class="plot-label" x="92" y="${y(value) + 6}" text-anchor="end">${value > 0 ? "+" : ""}${value * 100}</text>`,
       )
       .join("");
     drawing += changes
@@ -237,11 +250,11 @@ import {
       )
       .join("");
     drawing +=
-      '<text class="plot-label" x="48" y="260">Lower recall</text><text class="plot-label" x="984" y="260" text-anchor="end">Higher recall</text><text class="plot-label" x="516" y="288" text-anchor="middle">98 human queries, sorted by change (percentage points)</text>';
+      '<text class="plot-label" x="104" y="260">Lower recall</text><text class="plot-label" x="1040" y="260" text-anchor="end">Higher recall</text><text class="plot-label" x="572" y="288" text-anchor="middle">98 human queries, sorted by change (percentage points)</text>';
     $("recall-deltas").innerHTML = chartSvg(
       `${label} compared with dense: per-query Recall@20 changes`,
       drawing,
-      1020,
+      1100,
       308,
       true,
     );
@@ -271,17 +284,33 @@ import {
       `${label} predicts ${percent(summary.confidence.human.mean_confidence)} mean correctness on the human split. Its first answer is correct ${percent(summary.retrieval.human.hit1)} of the time. The model was fitted on synthetic queries.`;
     $("confidence-figures").innerHTML =
       `<div><span>Mean prediction</span><strong>${percent(summary.confidence.human.mean_confidence)}</strong></div><div><span>Observed accuracy</span><strong>${percent(summary.retrieval.human.hit1)}</strong></div><p>Calibration error (10 bins): <b>${summary.confidence.test.ece10.toFixed(4)}</b> synthetic test / <b>${summary.confidence.human.ece10.toFixed(4)}</b> human</p>`;
+    renderCalibration();
+    renderThreshold(true);
+  }
+
+  function renderCalibration() {
+    const rows = confidenceRows();
     const bins = calibrationBins(rows).filter((bin) => bin.count);
-    const groupWidth = 360 / bins.length;
+    const fontScale = Number(
+      getComputedStyle(document.documentElement).getPropertyValue(
+        "--font-scale",
+      ),
+    );
+    const plotWidth = Math.max(480, 152 + bins.length * 88 * fontScale);
+    const groupWidth = (plotWidth - 152) / bins.length;
+    $("calibration-chart").classList.toggle(
+      "wide-calibration",
+      plotWidth > 480,
+    );
     let bars = [0, 0.25, 0.5, 0.75, 1]
       .map(
         (value) =>
-          `<line class="plot-grid" x1="56" x2="436" y1="${232 - value * 184}" y2="${232 - value * 184}" stroke="#d6d6ca"/><text class="plot-label" x="44" y="${238 - value * 184}" text-anchor="end">${Math.round(value * 100)}%</text>`,
+          `<line class="plot-grid" x1="92" x2="${plotWidth - 44}" y1="${232 - value * 184}" y2="${232 - value * 184}" stroke="#d6d6ca"/><text class="plot-label" x="80" y="${238 - value * 184}" text-anchor="end">${Math.round(value * 100)}%</text>`,
       )
       .join("");
     bars += bins
       .map((bin, index) => {
-        const center = 66 + groupWidth * (index + 0.5);
+        const center = 102 + groupWidth * (index + 0.5);
         const width = Math.min(32, groupWidth * 0.26);
         return `<g><title>Confidence ${bin.lower * 100} to ${bin.upper * 100}%: ${bin.count} queries, predicted ${percent(bin.confidence)}, observed ${percent(bin.accuracy)}</title><rect class="plot-neutral-fill" x="${center - width - 3}" y="${232 - bin.confidence * 184}" width="${width}" height="${bin.confidence * 184}" fill="#63785f"/><rect class="plot-accent" x="${center + 3}" y="${232 - bin.accuracy * 184}" width="${width}" height="${bin.accuracy * 184}" fill="#a35413"/><text class="plot-label" x="${center}" y="260" text-anchor="middle">${Math.round(bin.lower * 100)}–${Math.round(bin.upper * 100)}%</text><text class="plot-label" x="${center}" y="284" text-anchor="middle">n = ${bin.count}</text></g>`;
       })
@@ -289,13 +318,17 @@ import {
     $("calibration-chart").innerHTML = chartSvg(
       "Mean predicted correctness and observed accuracy in occupied confidence bins",
       bars,
+      plotWidth,
     );
+    $("calibration-table").innerHTML =
+      `<table><caption>Occupied confidence bins on the human split</caption><thead><tr><th scope="col">Score range</th><th scope="col">Queries</th><th scope="col">Mean prediction</th><th scope="col">Observed accuracy</th></tr></thead><tbody>${bins.map((bin) => `<tr><th scope="row">${Math.round(bin.lower * 100)}–${Math.round(bin.upper * 100)}%</th><td>${bin.count}</td><td>${percent(bin.confidence)}</td><td>${percent(bin.accuracy)}</td></tr>`).join("")}</tbody></table>`;
     $("calibration-caption").innerHTML =
-      '<span class="chart-legend"><span><i class="swatch both_right"></i>Mean prediction</span><span><i class="swatch fixed"></i>Observed accuracy</span></span><span>Ten fixed bins of width 10 percentage points; empty bins omitted. Small groups can have unstable accuracy.</span>';
-    renderThreshold();
+      '<span class="chart-legend"><span><i class="swatch both_right"></i>Mean prediction</span><span><i class="swatch fixed"></i>Observed accuracy</span></span><span>Ten fixed bins of width 10 percentage points; empty bins omitted. Small groups can have unstable accuracy. Wider plots scroll horizontally.</span>';
+    const plot = $("calibration-chart").querySelector("svg");
+    if (plotWidth > 480) plot.style.minWidth = `${plotWidth}px`;
   }
 
-  function renderThreshold() {
+  function renderThreshold(rebuild = false) {
     const rows = confidenceRows();
     const threshold = Number($("threshold").value) / 100;
     const stats = thresholdStats(rows, threshold);
@@ -308,26 +341,37 @@ import {
       : stats.accepted < 30
         ? `Only ${stats.accepted} answers remain. Accuracy from this small group is uncertain; the registered procedure required at least 30.`
         : `At this cutoff, ${stats.correct} of ${stats.accepted} accepted answers match the gold labels. Compare with ${percent(baseline)} accuracy when all answers are kept.`;
-    const x = (value) => 56 + value * 380,
+    const x = (value) => 92 + value * 344,
       y = (value) => 232 - value * 184;
+    const marker = $("coverage-chart").querySelector(".plot-selected");
+    if (!rebuild && marker) {
+      marker.style.display = stats.accepted ? "" : "none";
+      if (stats.accepted) {
+        marker.classList.toggle(
+          "marker-motion",
+          $("threshold").dataset.inputMode === "pointer",
+        );
+        marker.style.transform = `translate(${x(stats.coverage)}px, ${y(stats.accuracy)}px)`;
+      }
+      return;
+    }
     const points = selectionCurve(rows);
     let drawing = [0, 0.25, 0.5, 0.75, 1]
       .map(
         (value) =>
-          `<line class="plot-grid" x1="56" x2="436" y1="${y(value)}" y2="${y(value)}" stroke="#d6d6ca"/><text class="plot-label" x="44" y="${y(value) + 6}" text-anchor="end">${value * 100}%</text><text class="plot-label" x="${x(value)}" y="260" text-anchor="middle">${value * 100}%</text>`,
+          `<line class="plot-grid" x1="92" x2="436" y1="${y(value)}" y2="${y(value)}" stroke="#d6d6ca"/><text class="plot-label" x="80" y="${y(value) + 6}" text-anchor="end">${value * 100}%</text><text class="plot-label" x="${x(value)}" y="260" text-anchor="middle">${value * 100}%</text>`,
       )
       .join("");
-    drawing += `<line class="plot-baseline" x1="56" x2="436" y1="${y(baseline)}" y2="${y(baseline)}" stroke="#63785f" stroke-dasharray="5 5"/><polyline class="plot-line" points="${points.map((point) => `${x(point.coverage)},${y(point.accuracy)}`).join(" ")}" fill="none" stroke="#a35413" stroke-width="2"/>`;
+    drawing += `<line class="plot-baseline" x1="92" x2="436" y1="${y(baseline)}" y2="${y(baseline)}" stroke="#63785f" stroke-dasharray="5 5"/><polyline class="plot-line" points="${points.map((point) => `${x(point.coverage)},${y(point.accuracy)}`).join(" ")}" fill="none" stroke="#a35413" stroke-width="2"/>`;
     drawing += points
       .map(
         (point) =>
           `<circle class="plot-muted" cx="${x(point.coverage)}" cy="${y(point.accuracy)}" r="2" fill="#63785f"><title>${point.accepted} kept, ${percent(point.accuracy)} accuracy, cutoff ${percent(point.threshold)}</title></circle>`,
       )
       .join("");
-    if (stats.accepted)
-      drawing += `<circle class="plot-selected" cx="${x(stats.coverage)}" cy="${y(stats.accuracy)}" r="6" fill="#a35413" stroke="#fdfbf7" stroke-width="2"/>`;
+    drawing += `<circle class="plot-selected" cx="0" cy="0" r="6" fill="#a35413" stroke="#fdfbf7" stroke-width="2" style="display:${stats.accepted ? "inline" : "none"};transform:translate(${x(stats.coverage)}px,${y(stats.accuracy ?? 0)}px)"/>`;
     drawing +=
-      '<text class="plot-label" x="56" y="24">Accuracy among kept answers</text><text class="plot-label" x="246" y="292" text-anchor="middle">Coverage (fraction of 98 answers kept)</text>';
+      '<text class="plot-label" x="92" y="24">Accuracy (%)</text><text class="plot-label" x="264" y="292" text-anchor="middle">Coverage (%)</text>';
     $("coverage-chart").innerHTML = chartSvg(
       "Accuracy versus coverage on the 98 human queries",
       drawing,
@@ -376,7 +420,18 @@ import {
   }
 
   function attachEvents() {
+    document.addEventListener("pointerdown", (event) => {
+      if (event.target.id === "threshold")
+        event.target.dataset.inputMode = "pointer";
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.target.id === "threshold")
+        event.target.dataset.inputMode = "keyboard";
+    });
+    document.addEventListener("ui-content-restored", observePlots);
+    document.addEventListener("ui-font-scale", renderCalibration);
     document.addEventListener("change", (event) => {
+      if ($("ui-content").isContentEditable) return;
       const id = event.target.id;
       if (["left-method", "right-method"].includes(id)) {
         left = $("left-method").value;
@@ -394,6 +449,7 @@ import {
       if (id === "confidence-method") renderConfidence();
     });
     document.addEventListener("input", (event) => {
+      if ($("ui-content").isContentEditable) return;
       if (event.target.id === "search") {
         renderList();
         renderDetail();
@@ -401,6 +457,10 @@ import {
       if (event.target.id === "threshold") renderThreshold();
     });
     document.addEventListener("click", async (event) => {
+      if ($("ui-content").isContentEditable) {
+        if (event.target.closest("#ui-content a")) event.preventDefault();
+        return;
+      }
       if (event.target.closest("#reset-filters")) {
         resetFilters();
         renderDetail();
@@ -415,7 +475,6 @@ import {
         );
         return;
       }
-      if (document.getElementById("ui-content").isContentEditable) return;
       const node = event.target.closest("[data-node]");
       if (node) {
         event.preventDefault();
@@ -487,6 +546,28 @@ import {
     $("theme").setAttribute("aria-label", "Switch to light theme");
   }
 
+  function observePlots() {
+    plotObserver?.disconnect();
+    plotObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("plot-entered");
+          entry.target.querySelector(".plot-line")?.classList.add("draw-once");
+          plotObserver.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.15 },
+    );
+    document
+      .querySelectorAll(
+        ".outcome-figure, #recall-deltas, #calibration-chart, #coverage-chart",
+      )
+      .forEach((el) => {
+        if (!el.classList.contains("plot-entered")) plotObserver.observe(el);
+      });
+  }
+
   async function init() {
     try {
       const response = await fetch("./research-data.json");
@@ -515,6 +596,7 @@ import {
       renderDeltas();
       renderConfidence();
       attachEvents();
+      observePlots();
       $("provenance").innerHTML =
         `<p>Dataset: <a href="${data.meta.datasetUrl}">${escape(data.meta.dataRevision)}</a></p><p>Upstream STaRK code: ${escape(data.meta.codeRevision)}</p><p>Encoder: ${escape(data.meta.model)}<br>Revision: ${escape(data.meta.modelRevision)}</p><p>Local research baseline: ${escape(data.meta.sourceCommit)}</p><p>Export hash: ${escape(data.meta.outputHash)}<br>${escape(data.meta.outputHashScope)}</p><p>Graph artifacts: ${Object.entries(
           data.meta.graphHashes,

@@ -56,3 +56,5 @@ The public repository starts from a fresh snapshot. The original local research 
 The recall-change plot links each of the 98 points to its saved query. It compares the selected method with dense retrieval. The confidence section supports all five methods and includes observed accuracy by confidence bin, plus accuracy versus coverage at each distinct cutoff. Tied confidence scores are accepted together. The slider uses the observed range, with one empty-selection endpoint above the highest score.
 
 Run the plot calculation checks with `node --test website/analysis.test.mjs`. These checks recompute the reported calibration error and mean recall change for each method from the exported rows. The website build and these checks also run in the Pages workflow.
+
+The follow-up [review](REVIEW.md) records editor rollback, keyboard focus, calibration label spacing, and 200% mobile text reflow fixes. Motion uses CSS and IntersectionObserver, with reduced-motion rules and immediate keyboard updates. The source editor uses a native dialog. Calibration values also have a table view.

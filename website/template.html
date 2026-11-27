@@ -494,6 +494,10 @@
                 class="plot-caption"
               ></figcaption>
             </figure>
+            <details class="chart-data">
+              <summary>Read calibration values as a table</summary>
+              <div id="calibration-table" class="table-scroll"></div>
+            </details>
           </div>
           <div class="threshold-panel">
             <div class="panel-heading">
@@ -524,9 +528,10 @@
             <figure>
               <div id="coverage-chart" class="svg-chart"></div>
               <figcaption class="plot-caption">
-                Accuracy among accepted answers, at every distinct confidence
-                cutoff. The horizontal line is accuracy when all 98 answers are
-                kept. The marked point follows the slider.
+                Coverage is the share of the 98 answers kept. Accuracy is
+                measured at every distinct confidence cutoff. The horizontal
+                line is accuracy when all 98 answers are kept. The marked point
+                follows the slider.
               </figcaption>
             </figure>
             <p id="threshold-context" class="control-help"></p>
