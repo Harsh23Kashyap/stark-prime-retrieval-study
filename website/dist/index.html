@@ -3198,11 +3198,189 @@ h1 em { font-weight: 400; color: var(--accent); }
   color: var(--secondary);
   font-size: calc(13px * var(--font-scale));
 }
+.hero {
+  padding-block: 32px;
+}
+.hero h1 {
+  font-size: calc(52px * var(--font-scale));
+  line-height: 1.08;
+  margin-bottom: 16px;
+}
+.hero .lead {
+  font-size: calc(16px * var(--font-scale));
+}
+.hero-finding {
+  display: grid;
+  gap: 4px;
+  margin-top: 24px;
+  max-width: 36rem;
+}
+.hero-finding > strong {
+  color: var(--ink);
+  font-size: calc(34px * var(--font-scale));
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.hero-finding strong span {
+  font-size: 0.65em;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.hero-finding > span {
+  font-size: calc(13px * var(--font-scale));
+}
+.hero-limit {
+  margin-top: 12px;
+  max-width: 50ch;
+  font-size: calc(12px * var(--font-scale));
+  color: var(--secondary);
+  line-height: 1.65;
+}
+.hero .actions {
+  margin-top: 24px;
+  gap: 16px;
+}
+.hero .lead {
+  line-height: 1.65;
+}
+.reading-path {
+  padding-block: 32px 56px;
+}
+.reading-intro {
+  display: flex;
+  gap: 32px;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 24px;
+}
+.reading-intro h2 {
+  font-size: calc(36px * var(--font-scale));
+}
+.reading-intro p {
+  max-width: 46ch;
+  color: var(--secondary);
+  font-size: calc(14px * var(--font-scale));
+}
+.study-depth {
+  border-top: 1px solid var(--line);
+}
+.study-depth:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.study-depth > summary {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: 24px 8px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 88px;
+}
+.study-depth > summary::-webkit-details-marker {
+  display: none;
+}
+.study-depth > summary::marker {
+  content: "";
+}
+.depth-number {
+  font-size: calc(12px * var(--font-scale));
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.study-depth summary strong {
+  display: block;
+  font-weight: 500;
+  font-size: calc(18px * var(--font-scale));
+  line-height: 1.45;
+  color: var(--ink);
+}
+.study-depth summary small {
+  display: block;
+  font-size: calc(13px * var(--font-scale));
+  color: var(--secondary);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.depth-action {
+  color: var(--accent);
+  font-size: calc(12px * var(--font-scale));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.depth-action::after {
+  content: " +";
+  text-decoration: none;
+}
+.study-depth[open] > summary .depth-action::after {
+  content: " −";
+}
+.study-depth[open] > summary {
+  border-bottom: 1px solid var(--line);
+  background: var(--raised);
+}
+.study-depth > .wrap {
+  width: 100%;
+  max-width: none;
+  padding: 48px 24px;
+  margin-inline: 0;
+}
+.study-depth > .explorer-section {
+  padding: 48px 0;
+}
+.study-depth .explorer-section > .wrap {
+  width: calc(100% - 48px);
+}
+.contact.section {
+  padding-block: 40px;
+}
+.contact h2 {
+  font-size: calc(36px * var(--font-scale));
+}
+@media (max-width: 760px) {
+  .hero {
+    padding-top: 20px;
+  }
+  .hero-finding {
+    margin-top: 16px;
+  }
+  .hero-limit {
+    margin-top: 8px;
+  }
+  .hero h1 {
+    font-size: calc(36px * var(--font-scale));
+    margin-bottom: 12px;
+  }
+  .reading-intro {
+    display: block;
+  }
+  .reading-intro p {
+    margin-top: 12px;
+  }
+  .study-depth > summary {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px;
+    padding: 20px 0;
+  }
+  .depth-action {
+    grid-column: 2;
+  }
+  .study-depth > .wrap {
+    padding: 32px 0;
+  }
+  .study-depth .explorer-section > .wrap {
+    width: 100%;
+  }
+  .hero-finding > strong {
+    font-size: calc(30px * var(--font-scale));
+  }
+}
 
     </style>
   </head>
   <body>
-    <a class="skip" href="#explorer">Skip to query explorer</a>
+    <a class="skip" href="#review-desk">Skip to query review</a>
     <main id="ui-content">
       <header class="masthead wrap">
         <a class="wordmark" href="#"
@@ -3210,7 +3388,8 @@ h1 em { font-weight: 400; color: var(--accent); }
         >
         <nav aria-label="Main">
           <a href="#review-desk">Review queue</a
-          ><a href="#explorer">Explore queries</a><a href="#results">Results</a
+          ><a href="#pilot-controls">New result</a
+          ><a href="#original-study">Original study</a
           ><a href="#evidence">Evidence</a
           ><button data-motion-toggle aria-pressed="false">Pause motion</button
           ><button
@@ -3224,12 +3403,20 @@ h1 em { font-weight: 400; color: var(--accent); }
       </header>
       <section class="hero wrap" aria-labelledby="headline">
         <div class="hero-copy">
-          <h1 id="headline">Trace a retrieval<br />decision</h1>
+          <h1 id="headline">A related result<br />can still be wrong.</h1>
           <p class="lead">
-            A related entity can still miss the question. Compare saved candidate
-            orders, inspect the source evidence, and export a review another
-            researcher can follow. A new 512-query check keeps the small gain
-            and its strongest controls in view.
+            A question asks for a protein. Search ranks a disease first. Can a
+            simple answer-type rule fix that mismatch without losing good
+            answers?
+          </p>
+          <p class="hero-finding">
+            <strong>75 → 79 <span>/ 512</span></strong>
+            <span>correct first answers on an unused synthetic cohort</span>
+          </p>
+          <p class="hero-limit">
+            Four fixes, no regressions versus fusion. The advantage over lexical
+            controls remains uncertain. Saved benchmark results, not clinical
+            guidance.
           </p>
           <div class="actions">
             <a class="button primary" href="#review-desk"
@@ -3246,8 +3433,8 @@ h1 em { font-weight: 400; color: var(--accent); }
                   aria-hidden="true"
                 >
                   <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
-            ><a class="text-link" href="#findings"
-              >See two examples
+            ><a class="text-link" href="#pilot-controls"
+              >Compare all five methods
               <span aria-hidden="true"
                 ><svg
                   class="ui-icon"
@@ -3273,7 +3460,7 @@ h1 em { font-weight: 400; color: var(--accent); }
         </div>
         <figure class="route-hero">
           <div class="route-hero-top">
-            <span>A route through query 40</span
+            <span>Selected human example · query 40</span
             ><button
               data-replay="hero-route-scene"
               aria-label="Replay the retrieval explanation"
@@ -3433,37 +3620,30 @@ h1 em { font-weight: 400; color: var(--accent); }
           </figcaption>
         </figure>
       </section>
-      <div class="wrap finding-strip">
-        <p>
-          <span class="big-number">+10.08<span>pp</span></span
-          ><span
-            >Human Recall@20 vs dense<br /><small>45.65% vs 35.58%</small></span
-          >
-        </p>
-        <p>
-          21 of 98 first answers correct<br /><span
-            >Full-text fusion on the human split</span
-          >
-        </p>
-        <a href="#results"
-          >See the comparison
-          <svg
-            class="ui-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 19 19 5M5 5h14v14" /></svg
-        ></a>
-      </div>
-      <section
+      <section class="wrap reading-path" aria-labelledby="reading-heading">
+        <div class="reading-intro">
+          <h2 id="reading-heading">Inspect the evidence</h2>
+          <p>
+            Start with one query. Open the experimental record when you want the
+            detail.
+          </p>
+        </div>
+        <details class="study-depth" name="research-depth" id="review-tool">
+          <summary>
+            <span class="depth-number">01</span
+            ><span
+              ><strong>Review a query and its source evidence</strong
+              ><small
+                >Compare candidate orders, leave a decision, export a
+                review.</small
+              ></span
+            ><span class="depth-action">Open workspace</span>
+          </summary>
+          <section
   id="review-desk"
   class="wrap section review-desk"
   aria-labelledby="review-heading"
+  tabindex="-1"
 >
   <div class="review-heading">
     <div>
@@ -3630,7 +3810,20 @@ h1 em { font-weight: 400; color: var(--accent); }
     evidence remain below.</noscript
   >
 </section>
-<section
+
+        </details>
+        <details class="study-depth" name="research-depth" id="pilot-controls">
+          <summary>
+            <span class="depth-number">02</span
+            ><span
+              ><strong>Compare the new 512-query experiment</strong
+              ><small
+                >Five controls, four changed outcomes, uncertainty and
+                limits.</small
+              ></span
+            ><span class="depth-action">Read results</span>
+          </summary>
+          <section
   id="pilot-result"
   class="wrap section pilot-result"
   aria-labelledby="pilot-heading"
@@ -3682,7 +3875,19 @@ h1 em { font-weight: 400; color: var(--accent); }
   </p>
 </section>
 
-      <section
+        </details>
+        <details class="study-depth" name="research-depth" id="original-study">
+          <summary>
+            <span class="depth-number">03</span
+            ><span
+              ><strong>Explore the original 98 human questions</strong
+              ><small
+                >Routing sandbox, examples, rankings and calibration
+                diagnostics.</small
+              ></span
+            ><span class="depth-action">Explore study</span>
+          </summary>
+          <section
   id="routing-lab"
   class="wrap section routing-lab"
   aria-labelledby="routing-heading"
@@ -3867,648 +4072,684 @@ h1 em { font-weight: 400; color: var(--accent); }
   </div>
 </section>
 
-      <section
-        class="wrap section original-atlas"
-        aria-labelledby="atlas-heading"
-      >
-        <div>
-          <p class="section-no">Original retrieval comparison</p>
-          <h2 id="atlas-heading">More recall, different first answers</h2>
-          <p>
-            Dense search versus full-text fusion: five first answers fixed, one
-            regressed, sixteen stayed correct. Select any question to inspect
-            the original evidence.
-          </p>
-        </div>
-        <figure class="outcome-figure">
-          <div class="figure-top">
-            <span class="map-heading">The query atlas</span
-            ><span
-              >Dense
-              <svg
-                class="ui-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h16M13 5l7 7-7 7" />
-              </svg>
-              full-text fusion</span
-            >
-          </div>
-          <div id="outcome-map" role="group" aria-label="Query outcomes">
-            <svg viewBox="0 0 500 248" role="group" aria-label="All 98 query outcomes, dense compared with full-text fusion"><a class="query-tile" href="#q=0&amp;left=dense&amp;right=rrf_full" aria-label="Query 0: Both incorrect"><title>Query 0: I have pharyngitis and chemosis. What skin disease might I have?: Both incorrect</title><rect x="2" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="16" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">0</text></a><a class="query-tile" href="#q=1&amp;left=dense&amp;right=rrf_full" aria-label="Query 1: Both incorrect"><title>Query 1: Which pathway is a promising therapeutic target in breast cancer that renders the protein insensitive to inhibition by the WNT antagonist DKK1 and interacts with KREMEN, DKK family genes?: Both incorrect</title><rect x="38" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="52" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">1</text></a><a class="query-tile" href="#q=2&amp;left=dense&amp;right=rrf_full" aria-label="Query 2: Both incorrect"><title>Query 2: Which gene is involved in vesicle transport and locate in kinetochore, and in the pathway of antigen processing?: Both incorrect</title><rect x="74" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="88" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">2</text></a><a class="query-tile" href="#q=3&amp;left=dense&amp;right=rrf_full" aria-label="Query 3: Both incorrect"><title>Query 3: What drug with ~300 Da weight that stimulates the immune system has synergy with a few different acids?: Both incorrect</title><rect x="110" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="124" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">3</text></a><a class="query-tile" href="#q=4&amp;left=dense&amp;right=rrf_full" aria-label="Query 4: Both incorrect"><title>Query 4: Which gene is present in endometrium, adipose tissue, colon and is a pseudogene on chromosome 9?: Both incorrect</title><rect x="146" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="160" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">4</text></a><a class="query-tile" href="#q=5&amp;left=dense&amp;right=rrf_full" aria-label="Query 5: Both incorrect"><title>Query 5: What variant of sugar (yum!) hits a protein involved in carbohydrate binding?: Both incorrect</title><rect x="182" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="196" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">5</text></a><a class="query-tile" href="#q=6&amp;left=dense&amp;right=rrf_full" aria-label="Query 6: Both incorrect"><title>Query 6: My friend has been prescribed Tasonermin, what diseases might they have?: Both incorrect</title><rect x="218" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="232" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">6</text></a><a class="query-tile" href="#q=7&amp;left=dense&amp;right=rrf_full" aria-label="Query 7: Both incorrect"><title>Query 7: What is the gene that causes significant bleeding if defected and interact with cellular response to manganese ion and ATP binding?: Both incorrect</title><rect x="254" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="268" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">7</text></a><a class="query-tile" href="#q=8&amp;left=dense&amp;right=rrf_full" aria-label="Query 8: Both incorrect"><title>Query 8: I remember I heard of a drug whos name sounds like &quot;depression&quot; and is used to treat nocturia. What is it?: Both incorrect</title><rect x="290" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="304" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">8</text></a><a class="query-tile" href="#q=9&amp;left=dense&amp;right=rrf_full" aria-label="Query 9: Both incorrect"><title>Query 9: Which HIV drug targets CCR5 and has side effects like Alopecia, Syncope, Chronic sinusitis?: Both incorrect</title><rect x="326" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">9</text></a><a class="query-tile" href="#q=10&amp;left=dense&amp;right=rrf_full" aria-label="Query 10: Both incorrect"><title>Query 10: I have visual loss and abnormal electroretinogram, what I got?: Both incorrect</title><rect x="362" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="376" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">10</text></a><a class="query-tile" href="#q=11&amp;left=dense&amp;right=rrf_full" aria-label="Query 11: Both incorrect"><title>Query 11: I was diagnosed with RA and i want to avoid elevated hepatic transaminase, which drug should I avoid?: Both incorrect</title><rect x="398" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="412" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">11</text></a><a class="query-tile" href="#q=12&amp;left=dense&amp;right=rrf_full" aria-label="Query 12: Both correct"><title>Query 12: Is there a new formulation of ciprofloxacin to be used as radioimaging agent for diagnosis?: Both correct</title><rect x="434" y="2" width="28" height="28" rx="3" fill="#63785f"/><text x="448" y="20" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">12</text></a><a class="query-tile" href="#q=13&amp;left=dense&amp;right=rrf_full" aria-label="Query 13: Both incorrect"><title>Query 13: What type of disease is a paraphilic disorder?: Both incorrect</title><rect x="470" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="484" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">13</text></a><a class="query-tile" href="#q=14&amp;left=dense&amp;right=rrf_full" aria-label="Query 14: Both incorrect"><title>Query 14: This protein interacts with HBQ1 and SIRT5: Both incorrect</title><rect x="2" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="16" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">14</text></a><a class="query-tile" href="#q=15&amp;left=dense&amp;right=rrf_full" aria-label="Query 15: Both incorrect"><title>Query 15: My dad said his head hurts and his muscles have been feeling really weak. He also told me he saw stars yesterday. What might be wrong with him?: Both incorrect</title><rect x="38" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="52" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">15</text></a><a class="query-tile" href="#q=16&amp;left=dense&amp;right=rrf_full" aria-label="Query 16: Both incorrect"><title>Query 16: What is a drug to treat sclerosing cholangitis: Both incorrect</title><rect x="74" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="88" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">16</text></a><a class="query-tile" href="#q=17&amp;left=dense&amp;right=rrf_full" aria-label="Query 17: Both correct"><title>Query 17: Which gene involve in the process of action potentials in vertebrate neurons after AHP, and is present in numerous cellular contexts such as amygdala, epithelium,  cerebral cortex, etc: Both correct</title><rect x="110" y="38" width="28" height="28" rx="3" fill="#63785f"/><text x="124" y="56" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">17</text></a><a class="query-tile" href="#q=18&amp;left=dense&amp;right=rrf_full" aria-label="Query 18: Both correct"><title>Query 18: I have inflammation in my gums, and it turns sollwne and puffy. Which disease could potentially be the issue?: Both correct</title><rect x="146" y="38" width="28" height="28" rx="3" fill="#63785f"/><text x="160" y="56" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">18</text></a><a class="query-tile" href="#q=19&amp;left=dense&amp;right=rrf_full" aria-label="Query 19: Both incorrect"><title>Query 19: What drug would you give to a patient whose grandmother suffered from glutathione reductase deficiency?: Both incorrect</title><rect x="182" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="196" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">19</text></a><a class="query-tile" href="#q=20&amp;left=dense&amp;right=rrf_full" aria-label="Query 20: Both incorrect"><title>Query 20: Is there an Fe-containing compound that works with an antibiotic that is contraindicated for gout?: Both incorrect</title><rect x="218" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="232" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">20</text></a><a class="query-tile" href="#q=21&amp;left=dense&amp;right=rrf_full" aria-label="Query 21: Both incorrect"><title>Query 21: I am a doctor, and I have this patient with the following symptoms: a lack of T lymphocytes, lack of immunodeficiency, severe respiratory infections. The patient has the following biomarkers enriched: JAK3, RAG2, CTLA4. What disease is this?: Both incorrect</title><rect x="254" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="268" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">21</text></a><a class="query-tile" href="#q=22&amp;left=dense&amp;right=rrf_full" aria-label="Query 22: Both incorrect"><title>Query 22: Which drug has a synergistic interaction with Cloranolol, Hydrolyzed Cephalothin, Vorapaxar, Guanethidine, Ertapenem, Lomerizine, Cadralazine, and Pentobarbital?: Both incorrect</title><rect x="290" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="304" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">22</text></a><a class="query-tile" href="#q=23&amp;left=dense&amp;right=rrf_full" aria-label="Query 23: Both incorrect"><title>Query 23: This protein is found in the vastus lateralis and cingulate cortex and intestine: Both incorrect</title><rect x="326" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">23</text></a><a class="query-tile" href="#q=24&amp;left=dense&amp;right=rrf_full" aria-label="Query 24: Both incorrect"><title>Query 24: I have GJB2, GJA1, GJB1 enriched, which pathway is this?: Both incorrect</title><rect x="362" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="376" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">24</text></a><a class="query-tile" href="#q=25&amp;left=dense&amp;right=rrf_full" aria-label="Query 25: Both incorrect"><title>Query 25: Which gene is involved in chromosome positioning, and interact with MTUS1, SLC25A2, and PDE3A?: Both incorrect</title><rect x="398" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="412" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">25</text></a><a class="query-tile" href="#q=26&amp;left=dense&amp;right=rrf_full" aria-label="Query 26: Both incorrect"><title>Query 26: What&#x27;s an amino acid variant that can target a protein in rod cells in my patient&#x27;s eyes?: Both incorrect</title><rect x="434" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="448" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">26</text></a><a class="query-tile" href="#q=27&amp;left=dense&amp;right=rrf_full" aria-label="Query 27: Both incorrect"><title>Query 27: I think I have the flu but it&#x27;s not flu season. Also I&#x27;m really tired and my temperature is over 100. I was recently in France and drank a lot of tap water there. Any idea why I might be sick?: Both incorrect</title><rect x="470" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="484" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">27</text></a><a class="query-tile" href="#q=28&amp;left=dense&amp;right=rrf_full" aria-label="Query 28: Both incorrect"><title>Query 28: TBXAS1 can be affected by what drug?: Both incorrect</title><rect x="2" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="16" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">28</text></a><a class="query-tile" href="#q=29&amp;left=dense&amp;right=rrf_full" aria-label="Query 29: Both incorrect"><title>Query 29: The production of interleukin 10 (IL-10) contributes to the development of which disease?: Both incorrect</title><rect x="38" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="52" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">29</text></a><a class="query-tile" href="#q=30&amp;left=dense&amp;right=rrf_full" aria-label="Query 30: Both incorrect"><title>Query 30: I am a doctor and I ran NICU and I have a baby with severe infections in pneumonia, diiarrhea and skin rashes, deafness. The blood test shows increased marker of IL7R, CD3D. Which disease is this?: Both incorrect</title><rect x="74" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="88" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">30</text></a><a class="query-tile" href="#q=31&amp;left=dense&amp;right=rrf_full" aria-label="Query 31: Both incorrect"><title>Query 31: Which gene is intronless, and is associated with Hermansky-Pudlak syndrome when disrupted?: Both incorrect</title><rect x="110" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="124" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">31</text></a><a class="query-tile" href="#q=32&amp;left=dense&amp;right=rrf_full" aria-label="Query 32: Both incorrect"><title>Query 32: Which gene is evolved to respond to gram-negative bacterial infections and interact with CD14, PSMA3, TSC22D4?: Both incorrect</title><rect x="146" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="160" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">32</text></a><a class="query-tile" href="#q=33&amp;left=dense&amp;right=rrf_full" aria-label="Query 33: Both incorrect"><title>Query 33: A ROS1 tumor mutation might lead to which carcinomas?: Both incorrect</title><rect x="182" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="196" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">33</text></a><a class="query-tile" href="#q=34&amp;left=dense&amp;right=rrf_full" aria-label="Query 34: Both incorrect"><title>Query 34: What is a gene target of Cyanocobalamin that encodes for GTPase activity and protein homodimerization activity in the Propionyl-CoA catabolism pathway?: Both incorrect</title><rect x="218" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="232" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">34</text></a><a class="query-tile" href="#q=35&amp;left=dense&amp;right=rrf_full" aria-label="Query 35: Right fixes left"><title>Query 35: What&#x27;s an example of a gene that is part of the RNA recognition motif family and is involved in transcription coactivator activity?: Right fixes left</title><rect x="254" y="74" width="28" height="28" rx="3" fill="#a35413"/><text x="268" y="92" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">35</text></a><a class="query-tile" href="#q=36&amp;left=dense&amp;right=rrf_full" aria-label="Query 36: Both incorrect"><title>Query 36: Which pathway involves APEX1, POLB and locates in nucleoplasm and is part of the resolution of AP sites?: Both incorrect</title><rect x="290" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="304" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">36</text></a><a class="query-tile" href="#q=37&amp;left=dense&amp;right=rrf_full" aria-label="Query 37: Both incorrect"><title>Query 37: Which protein is involved in regulation of keratinocyte differentiation and transcription by RNA polymerase II and is in chromosome 17?: Both incorrect</title><rect x="326" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">37</text></a><a class="query-tile" href="#q=38&amp;left=dense&amp;right=rrf_full" aria-label="Query 38: Both incorrect"><title>Query 38: I&#x27;m currently taking tremelimumab for HIV. Do you know of any antibody-like molecules that would work well with my current treatment?: Both incorrect</title><rect x="362" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="376" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">38</text></a><a class="query-tile" href="#q=39&amp;left=dense&amp;right=rrf_full" aria-label="Query 39: Both incorrect"><title>Query 39: What is a membrane-crossing protein that interacts with RETREG3?: Both incorrect</title><rect x="398" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="412" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">39</text></a><a class="query-tile" href="#q=40&amp;left=dense&amp;right=rrf_full" aria-label="Query 40: Right loses left"><title>Query 40: Hermansky-Pudlak syndrome is associated with what protein?: Right loses left</title><rect x="434" y="74" width="28" height="28" rx="3" fill="#9d443b"/><text x="448" y="92" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">40</text></a><a class="query-tile" href="#q=41&amp;left=dense&amp;right=rrf_full" aria-label="Query 41: Both incorrect"><title>Query 41: An expecting couple performed genotyping on their unborn child and discovered SNPs on chromosome 16. The fetus displays some abnormal bone developement. What can the obstetrician report to the parents?: Both incorrect</title><rect x="470" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="484" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">41</text></a><a class="query-tile" href="#q=42&amp;left=dense&amp;right=rrf_full" aria-label="Query 42: Both incorrect"><title>Query 42: CSNK1A1 interacts with what other protein?: Both incorrect</title><rect x="2" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="16" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">42</text></a><a class="query-tile" href="#q=43&amp;left=dense&amp;right=rrf_full" aria-label="Query 43: Both incorrect"><title>Query 43: PAN2 and various CNOTs are all involved in what biological process?: Both incorrect</title><rect x="38" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="52" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">43</text></a><a class="query-tile" href="#q=44&amp;left=dense&amp;right=rrf_full" aria-label="Query 44: Both correct"><title>Query 44: Which skin disease is caused by a mutation in AAGAB or COL14A1 gene, and super rare, with  epidermal hyperkeratosis in palms and soles?: Both correct</title><rect x="74" y="110" width="28" height="28" rx="3" fill="#63785f"/><text x="88" y="128" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">44</text></a><a class="query-tile" href="#q=45&amp;left=dense&amp;right=rrf_full" aria-label="Query 45: Both incorrect"><title>Query 45: Which gene is part of a post-splicing multiprotein complex, exhibit RNA helicase and hydrolase, present only in the cytoplasm?: Both incorrect</title><rect x="110" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="124" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">45</text></a><a class="query-tile" href="#q=46&amp;left=dense&amp;right=rrf_full" aria-label="Query 46: Both incorrect"><title>Query 46: Which drug can treat migraine by blocking CGRP binding and targets CALCRL, CALCB?: Both incorrect</title><rect x="146" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="160" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">46</text></a><a class="query-tile" href="#q=47&amp;left=dense&amp;right=rrf_full" aria-label="Query 47: Both incorrect"><title>Query 47: GTF2F2 initiates transcription with what polymerase?: Both incorrect</title><rect x="182" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="196" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">47</text></a><a class="query-tile" href="#q=48&amp;left=dense&amp;right=rrf_full" aria-label="Query 48: Both incorrect"><title>Query 48: RPS6KA4, TUBA1A, KIF4A, CLTC, SHTN1, ACTB, SH3GL2, RPS6KA6, and TUBB8 are part of which pathway?: Both incorrect</title><rect x="218" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="232" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">48</text></a><a class="query-tile" href="#q=49&amp;left=dense&amp;right=rrf_full" aria-label="Query 49: Both incorrect"><title>Query 49: My mom got into ICU unfortunately and had ventilator on. The doctor said she got COPD and pneumonia, which drug should the doctor give my mom?: Both incorrect</title><rect x="254" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="268" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">49</text></a><a class="query-tile" href="#q=50&amp;left=dense&amp;right=rrf_full" aria-label="Query 50: Both incorrect"><title>Query 50: I&#x27;m on prednisolone for juvenile arthritis. What&#x27;s a possible protein that my drug is targeting based on its relation to this disease?: Both incorrect</title><rect x="290" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="304" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">50</text></a><a class="query-tile" href="#q=51&amp;left=dense&amp;right=rrf_full" aria-label="Query 51: Both incorrect"><title>Query 51: Are there genes on chromosome 19 involved in gene transcription?: Both incorrect</title><rect x="326" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">51</text></a><a class="query-tile" href="#q=52&amp;left=dense&amp;right=rrf_full" aria-label="Query 52: Both incorrect"><title>Query 52: I have severe insomnia and I have pyoureter, what insomnia drugs that I CANNOT have?: Both incorrect</title><rect x="362" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="376" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">52</text></a><a class="query-tile" href="#q=53&amp;left=dense&amp;right=rrf_full" aria-label="Query 53: Both incorrect"><title>Query 53: Which gene is present in spinal cord, nasal cavity mucosa, intestine, biceps brachii, tendon and involved in cell migration?: Both incorrect</title><rect x="398" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="412" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">53</text></a><a class="query-tile" href="#q=54&amp;left=dense&amp;right=rrf_full" aria-label="Query 54: Both incorrect"><title>Query 54: BTNL8 is part of which pathway of the adaptive Immune System?: Both incorrect</title><rect x="434" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="448" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">54</text></a><a class="query-tile" href="#q=55&amp;left=dense&amp;right=rrf_full" aria-label="Query 55: Right fixes left"><title>Query 55: I have a patient with the following symptoms: young, tropical regions, resttrctive cardimyopathy, hypertesnion,  Prolonged QRS complex, Left atrial enlargement. What disease should I diagnose?: Right fixes left</title><rect x="470" y="110" width="28" height="28" rx="3" fill="#a35413"/><text x="484" y="128" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">55</text></a><a class="query-tile" href="#q=56&amp;left=dense&amp;right=rrf_full" aria-label="Query 56: Both incorrect"><title>Query 56: I have a cardiovascular disease and my WGS result tells me that I have a mutation in TBXAS1 gene. Which drug should I have?: Both incorrect</title><rect x="2" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="16" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">56</text></a><a class="query-tile" href="#q=57&amp;left=dense&amp;right=rrf_full" aria-label="Query 57: Both incorrect"><title>Query 57: Are there any rare diseases related to ERF?: Both incorrect</title><rect x="38" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="52" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">57</text></a><a class="query-tile" href="#q=58&amp;left=dense&amp;right=rrf_full" aria-label="Query 58: Both incorrect"><title>Query 58: Which gene is related to platelet function and is involved in rRNA catabolic process and if disrupted, can cause excessive blooding?: Both incorrect</title><rect x="74" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="88" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">58</text></a><a class="query-tile" href="#q=59&amp;left=dense&amp;right=rrf_full" aria-label="Query 59: Both incorrect"><title>Query 59: bronchogenic carcinoma is a subtype of what disease?: Both incorrect</title><rect x="110" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="124" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">59</text></a><a class="query-tile" href="#q=60&amp;left=dense&amp;right=rrf_full" aria-label="Query 60: Both incorrect"><title>Query 60: My doctor told me that I have a disease whose cause is unknown but that can lead to heart failure. She also told me that I have unusual brain lactate levels, whatever that means. Can you guess what I&#x27;m sick with?: Both incorrect</title><rect x="146" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="160" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">60</text></a><a class="query-tile" href="#q=61&amp;left=dense&amp;right=rrf_full" aria-label="Query 61: Both incorrect"><title>Query 61: Chlorhexidine can treat what gum disease?: Both incorrect</title><rect x="182" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="196" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">61</text></a><a class="query-tile" href="#q=62&amp;left=dense&amp;right=rrf_full" aria-label="Query 62: Both incorrect"><title>Query 62: Which gene locates in chomorosme 4, and is part of the complex that initiates GPI in the brain and is associated with hypercoagulability syndrome?: Both incorrect</title><rect x="218" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="232" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">62</text></a><a class="query-tile" href="#q=63&amp;left=dense&amp;right=rrf_full" aria-label="Query 63: Both incorrect"><title>Query 63: I have a patient with WGS result showing mutaiton in KRT85 gene, and has Atrichia, Photophobia, and Sparse hair, which does he got?: Both incorrect</title><rect x="254" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="268" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">63</text></a><a class="query-tile" href="#q=64&amp;left=dense&amp;right=rrf_full" aria-label="Query 64: Both incorrect"><title>Query 64: I am interested in genes implicated in visual disorders such as myopia that relate to retinoid processing: Both incorrect</title><rect x="290" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="304" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">64</text></a><a class="query-tile" href="#q=65&amp;left=dense&amp;right=rrf_full" aria-label="Query 65: Both incorrect"><title>Query 65: Which gene encodes the GIP-GnT complex and is present in temporal lobe and prefrontal cortex and associated with hyperphosphatasia?: Both incorrect</title><rect x="326" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">65</text></a><a class="query-tile" href="#q=66&amp;left=dense&amp;right=rrf_full" aria-label="Query 66: Both incorrect"><title>Query 66: Acute Lymphocytic Leukemia is associated with what gene?: Both incorrect</title><rect x="362" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="376" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">66</text></a><a class="query-tile" href="#q=67&amp;left=dense&amp;right=rrf_full" aria-label="Query 67: Both incorrect"><title>Query 67: My breast cancer is expressing too much MAP3K1. What drug can I take to help?: Both incorrect</title><rect x="398" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="412" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">67</text></a><a class="query-tile" href="#q=68&amp;left=dense&amp;right=rrf_full" aria-label="Query 68: Both incorrect"><title>Query 68: Amoxicillin is often used to treat what disease?: Both incorrect</title><rect x="434" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="448" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">68</text></a><a class="query-tile" href="#q=69&amp;left=dense&amp;right=rrf_full" aria-label="Query 69: Both incorrect"><title>Query 69: Are there any investigational drugs targeting the same gene fumagillin?: Both incorrect</title><rect x="470" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="484" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">69</text></a><a class="query-tile" href="#q=70&amp;left=dense&amp;right=rrf_full" aria-label="Query 70: Both incorrect"><title>Query 70: What are the challenges of treating a FLT3 mutation in Acute Myeloid Leukemia: Both incorrect</title><rect x="2" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="16" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">70</text></a><a class="query-tile" href="#q=71&amp;left=dense&amp;right=rrf_full" aria-label="Query 71: Both incorrect"><title>Query 71: What is a gene involved in transcription by RNA polymerase II: Both incorrect</title><rect x="38" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="52" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">71</text></a><a class="query-tile" href="#q=72&amp;left=dense&amp;right=rrf_full" aria-label="Query 72: Both incorrect"><title>Query 72: If a patient can&#x27;t metabolize vitamins and cofactors, what&#x27;s an example of a more specific pathway that might be interrupted?: Both incorrect</title><rect x="74" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="88" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">72</text></a><a class="query-tile" href="#q=73&amp;left=dense&amp;right=rrf_full" aria-label="Query 73: Both incorrect"><title>Query 73: Which gene in chromosme 11 and is iinvolved in heart left ventricle, liver and is a pseudogene?: Both incorrect</title><rect x="110" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="124" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">73</text></a><a class="query-tile" href="#q=74&amp;left=dense&amp;right=rrf_full" aria-label="Query 74: Both incorrect"><title>Query 74: What is the name of the drug that both (1) has synergistic interaction with Tenoxicam, and (2) has molecular weight 120.36?: Both incorrect</title><rect x="146" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="160" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">74</text></a><a class="query-tile" href="#q=75&amp;left=dense&amp;right=rrf_full" aria-label="Query 75: Both correct"><title>Query 75: Which biological pathway, identified with a stable identifier &quot;R-HSA-8853333&quot; in REACTOME, specifically focuses on the signaling mechanisms of FGFR2 fusions associated with various types of cancers and includes events like dimerization and autophosphorylation of these fusions?: Both correct</title><rect x="182" y="182" width="28" height="28" rx="3" fill="#63785f"/><text x="196" y="200" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">75</text></a><a class="query-tile" href="#q=76&amp;left=dense&amp;right=rrf_full" aria-label="Query 76: Both correct"><title>Query 76: What is a human pathway that involves defective translocation of RB1 mutants, is associated with cancer, and has been externally reviewed?: Both correct</title><rect x="218" y="182" width="28" height="28" rx="3" fill="#63785f"/><text x="232" y="200" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">76</text></a><a class="query-tile" href="#q=77&amp;left=dense&amp;right=rrf_full" aria-label="Query 77: Both correct"><title>Query 77: What is a rare type of cancer that can develop in the small intestine, causing symptoms like abdominal pain and weight loss?: Both correct</title><rect x="254" y="182" width="28" height="28" rx="3" fill="#63785f"/><text x="268" y="200" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">77</text></a><a class="query-tile" href="#q=78&amp;left=dense&amp;right=rrf_full" aria-label="Query 78: Both incorrect"><title>Query 78: What signaling pathway is abnormally activated by FLT3 ITD mutations in cancer cells, leading to increased expression of genes that promote cell survival and proliferation?: Both incorrect</title><rect x="290" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="304" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">78</text></a><a class="query-tile" href="#q=79&amp;left=dense&amp;right=rrf_full" aria-label="Query 79: Both incorrect"><title>Query 79: Which drug targets a protein that is associated with acute promyelocytic leukemia: Both incorrect</title><rect x="326" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">79</text></a><a class="query-tile" href="#q=80&amp;left=dense&amp;right=rrf_full" aria-label="Query 80: Both correct"><title>Query 80: What is a group of rare genetic disorders characterized by a distinctive &quot;molar tooth sign&quot; on brain imaging, along with neurological symptoms like developmental delay, intellectual disability, and abnormal eye movements, sometimes accompanied by additional organ system abnormalities?: Both correct</title><rect x="362" y="182" width="28" height="28" rx="3" fill="#63785f"/><text x="376" y="200" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">80</text></a><a class="query-tile" href="#q=81&amp;left=dense&amp;right=rrf_full" aria-label="Query 81: Right fixes left"><title>Query 81: What is the signaling pathway that regulates the development of the testes in the male embryo, and interacts with both protein WT1 and GATA4?: Right fixes left</title><rect x="398" y="182" width="28" height="28" rx="3" fill="#a35413"/><text x="412" y="200" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">81</text></a><a class="query-tile" href="#q=82&amp;left=dense&amp;right=rrf_full" aria-label="Query 82: Both incorrect"><title>Query 82: What is the name of the gene whose expression is related to intestine, but is not CHD7?: Both incorrect</title><rect x="434" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="448" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">82</text></a><a class="query-tile" href="#q=83&amp;left=dense&amp;right=rrf_full" aria-label="Query 83: Both incorrect"><title>Query 83: Which biological process interacts with GCNT2, STK39, FOXC1 and CHMP4B?: Both incorrect</title><rect x="470" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="484" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">83</text></a><a class="query-tile" href="#q=84&amp;left=dense&amp;right=rrf_full" aria-label="Query 84: Both correct"><title>Query 84: What is an investigational small molecule drug that aims to treat multiple sclerosis by blocking the interaction between VCAM-1 and alpha4-integrins to prevent immune cell migration into the central nervous system?: Both correct</title><rect x="2" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="16" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">84</text></a><a class="query-tile" href="#q=85&amp;left=dense&amp;right=rrf_full" aria-label="Query 85: Right fixes left"><title>Query 85: What is a gene that hosts a cluster of at least six microRNAs involved in processes like cell survival and proliferation, and is often amplified in some cancers?: Right fixes left</title><rect x="38" y="218" width="28" height="28" rx="3" fill="#a35413"/><text x="52" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">85</text></a><a class="query-tile" href="#q=86&amp;left=dense&amp;right=rrf_full" aria-label="Query 86: Both correct"><title>Query 86: What signaling pathway is triggered when the innate immune system detects viral RNA in the cytoplasm, leading to the activation of transcription factor IRF7 by the TRAF6 protein complex to induce the production of type I interferons? This pathway helps defend against RNA viruses like influenza, measles, and hepatitis C.: Both correct</title><rect x="74" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="88" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">86</text></a><a class="query-tile" href="#q=87&amp;left=dense&amp;right=rrf_full" aria-label="Query 87: Both correct"><title>Query 87: What are the initial steps in the assembly of the RNA polymerase II preinitiation complex at a gene promoter? This involves the sequential binding of general transcription factors and ultimately enables transcription to begin.: Both correct</title><rect x="110" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="124" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">87</text></a><a class="query-tile" href="#q=88&amp;left=dense&amp;right=rrf_full" aria-label="Query 88: Both incorrect"><title>Query 88: Which disease relates to the Neoplasm of the inner ear phenotype?: Both incorrect</title><rect x="146" y="218" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="160" y="236" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">88</text></a><a class="query-tile" href="#q=89&amp;left=dense&amp;right=rrf_full" aria-label="Query 89: Both incorrect"><title>Query 89: Let&#x27;s study the genetics of limb development and wonder how mutations in certain genes can lead to limb abnormalities. What is an example of a gene belonging to the homeobox family of transcription factors that, when deleted along with other nearby HOXD genes, is associated with severe limb defects?: Both incorrect</title><rect x="182" y="218" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="196" y="236" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">89</text></a><a class="query-tile" href="#q=90&amp;left=dense&amp;right=rrf_full" aria-label="Query 90: Both correct"><title>Query 90: I am wondering how connective tissues like skin, bone and tendons get their strength and structure. What biochemical pathway involves the synthesis of collagen and its modification by enzymes like hydroxylases to enable the formation of strong collagen fibrils?: Both correct</title><rect x="218" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="232" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">90</text></a><a class="query-tile" href="#q=91&amp;left=dense&amp;right=rrf_full" aria-label="Query 91: Both correct"><title>Query 91: Imagine you&#x27;re a detective trying to diagnose a very rare genetic disorder based on a unique combination of symptoms. What syndrome is characterized by the triad of Klippel-Feil anomaly (cervical vertebral fusion), Duane syndrome (bilateral abducens nerve palsy with eye retraction), and congenital deafness?: Both correct</title><rect x="254" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="268" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">91</text></a><a class="query-tile" href="#q=92&amp;left=dense&amp;right=rrf_full" aria-label="Query 92: Right fixes left"><title>Query 92: Imagine you&#x27;re a pharmacologist on a quest to find an experimental drug to treat high blood pressure. What is an investigational adrenergic alpha-1 receptor antagonist that has been studied for the treatment of hypertension?: Right fixes left</title><rect x="290" y="218" width="28" height="28" rx="3" fill="#a35413"/><text x="304" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">92</text></a><a class="query-tile" href="#q=93&amp;left=dense&amp;right=rrf_full" aria-label="Query 93: Both incorrect"><title>Query 93: What&#x27;s the name of the cellular pathway that takes place in the nucleolus, where RNA polymerase I transcribes ribosomal DNA into the 45S precursor RNA that&#x27;s processed into mature ribosomal RNAs?: Both incorrect</title><rect x="326" y="218" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="236" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">93</text></a><a class="query-tile" href="#q=94&amp;left=dense&amp;right=rrf_full" aria-label="Query 94: Both correct"><title>Query 94: What cellular pathway involves the repression of E2F target genes like Cyclin A, CDK1, and E2F1 by RBL1 (p107) and RBL2 (p130) in complex with the histone deacetylase HDAC1 during G0 and early G1 phases of the cell cycle?: Both correct</title><rect x="362" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="376" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">94</text></a><a class="query-tile" href="#q=95&amp;left=dense&amp;right=rrf_full" aria-label="Query 95: Both correct"><title>Query 95: Help me. I am trying to diagnose a patient with persistent joint pain, and I suspect a condition where the bone is dying due to compromised blood supply, often linked to factors like steroid use, alcohol abuse, or underlying diseases - what&#x27;s the name of this sneaky bone-killing culprit?: Both correct</title><rect x="398" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="412" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">95</text></a><a class="query-tile" href="#q=96&amp;left=dense&amp;right=rrf_full" aria-label="Query 96: Both incorrect"><title>Query 96: Which drug targets PDEIVB?: Both incorrect</title><rect x="434" y="218" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="448" y="236" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">96</text></a><a class="query-tile" href="#q=97&amp;left=dense&amp;right=rrf_full" aria-label="Query 97: Both correct"><title>Query 97: What host defense pathway involves proteins like S100A7, S100A8/A9, lactoferrin, and lipocalin-2 sequestering metal ions such as zinc, manganese, and iron to limit their availability to invading microbes?: Both correct</title><rect x="470" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="484" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">97</text></a></svg>
-          </div>
-          <figcaption>
-            <div class="legend">
-              <span><i class="swatch fixed"></i>5 fixed</span
-              ><span><i class="swatch regressed"></i>1 regressed</span
-              ><span><i class="swatch both_right"></i>16 stay correct</span
-              ><span><i class="swatch both_wrong"></i>76 stay wrong</span>
-            </div>
-            <p>
-              98 questions. One tile per question. Select any tile to inspect
-              its answers.
-            </p>
-          </figcaption>
-          <div class="figure-foot">
-            <span>Hit@1 outcomes · benchmark labels</span
-            ><span>Human split, n = 98</span>
-          </div>
-        </figure>
-      </section>
-      <section id="findings" class="wrap section">
-        <div class="section-intro">
-          <p class="section-no">Two examples</p>
-          <h2>Related entities,<br />different answer types</h2>
-          <p>
-            Both queries ask for a protein or gene. One method returns a related
-            function or disease instead. An answer-type check is a possible next
-            experiment.
-          </p>
-        </div>
-        <div class="case-studies">
-          <article class="case-fixed">
-            <div class="case-caption">
-              <span class="status fixed">Fixed by fusion</span
-              ><span>Query 35</span>
-            </div>
-            <h3>Query 35: retrieving the gene</h3>
-            <p class="question">
-              “What's an example of a gene that is part of the RNA recognition
-              motif family and is involved in transcription coactivator
-              activity?”
-            </p>
-            <div class="answer-pair">
-              <div>
-                <span>Dense · incorrect</span
-                ><button class="node-link" data-node="55462">
-                  transcription coactivator activity
-                  <svg
-                    class="ui-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 19 19 5M5 5h14v14" />
-                  </svg></button
-                ><small>Molecular function</small>
-              </div>
-              <span class="pair-arrow" aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4 12h16M13 5l7 7-7 7" /></svg
-              ></span>
-              <div>
-                <span>Fusion · correct</span
-                ><button class="node-link" data-node="2257">
-                  RBPMS
-                  <svg
-                    class="ui-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 19 19 5M5 5h14v14" />
-                  </svg></button
-                ><small>Gene / protein</small>
-              </div>
-            </div>
-            <p class="case-note">
-              The released graph connects these entities through an “interacts
-              with” edge. Fusion retrieves the gene asked for.
-            </p>
-            <a class="text-link" href="#q=35&left=dense&right=rrf_full"
-              >Inspect query 35
-              <svg
-                class="ui-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h16M13 5l7 7-7 7" /></svg
-            ></a>
-          </article>
-          <article class="case-regressed">
-            <div class="case-caption">
-              <span class="status regressed">Regressed under fusion</span
-              ><span>Query 40</span>
-            </div>
-            <h3>Query 40: losing the protein</h3>
-            <p class="question">
-              “Hermansky-Pudlak syndrome is associated with what protein?”
-            </p>
-            <div class="answer-pair">
-              <div>
-                <span>Dense · correct</span
-                ><button class="node-link" data-node="7437">
-                  HPS5
-                  <svg
-                    class="ui-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 19 19 5M5 5h14v14" />
-                  </svg></button
-                ><small>Gene / protein</small>
-              </div>
-              <span class="pair-arrow" aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4 12h16M13 5l7 7-7 7" /></svg
-              ></span>
-              <div>
-                <span>Fusion · incorrect</span
-                ><button class="node-link" data-node="27618">
-                  Hermansky-Pudlak syndrome
-                  <svg
-                    class="ui-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 19 19 5M5 5h14v14" />
-                  </svg></button
-                ><small>Disease</small>
-              </div>
-            </div>
-            <p class="case-note">
-              An “associated with” edge connects HPS5 and the syndrome.
-              Relatedness alone does not identify the requested answer.
-            </p>
-            <a class="text-link" href="#q=40&left=dense&right=rrf_full"
-              >Inspect query 40
-              <svg
-                class="ui-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h16M13 5l7 7-7 7" /></svg
-            ></a>
-          </article>
-        </div>
-        <p class="footnote">
-          Graph edges are verified dataset context for inspection. None of the
-          five retrievers uses graph traversal. These are selected cases, not an
-          estimate of how often answer-type errors occur.
-        </p>
-      </section>
-      <section id="explorer" class="explorer-section section">
-        <div class="wrap">
-          <div class="section-intro wide">
-            <p class="section-no">Query explorer</p>
-            <h2>Compare the rankings</h2>
-            <p>
-              Compare any two methods across every human query. Open an entity
-              to read its source description and, where available, inspect a
-              sample of its graph neighbors.
-            </p>
-          </div>
-          <div id="load-error" role="alert" hidden></div>
-          <div class="explorer-controls">
-            <label
-              >Left method<select
-                id="left-method"
-                aria-label="Left method"
-              ></select></label
-            ><label
-              >Right method<select
-                id="right-method"
-                aria-label="Right method"
-              ></select></label
-            ><label class="search-label"
-              >Search queries<input
-                id="search"
-                type="search"
-                placeholder="Query, entity, or ID"
-                autocomplete="off" /></label
-            ><label
-              >Top-1 outcome<select id="outcome-filter">
-                <option value="all">All outcomes</option>
-                <option value="fixed">Right fixes left</option>
-                <option value="regressed">Right loses left</option>
-                <option value="both_wrong">Both incorrect</option>
-                <option value="both_right">Both correct</option>
-              </select></label
-            >
-          </div>
-          <div class="explorer-layout">
-            <aside class="query-sidebar" role="region" aria-label="Queries">
-              <div class="list-heading">
-                <span id="query-count" aria-live="polite">Loading queries</span
-                ><button id="reset-filters" class="plain">Reset</button>
-              </div>
-              <a class="text-link" href="#query-detail"
-                >Skip to selected rankings</a
-              >
-              <div id="query-list" class="query-list"></div>
-            </aside>
-            <p
-              id="query-status"
-              class="sr-only"
-              role="status"
-              aria-atomic="true"
-            ></p>
-            <article
-              id="query-detail"
-              class="query-detail"
-              aria-label="Selected query rankings"
-              tabindex="-1"
-            >
-              <p class="loading">Loading the saved experiment…</p>
-            </article>
-          </div>
-          <details class="reading-details">
-            <summary>How to read these rankings</summary>
-            <p class="footnote">
-              “Correct” means the released benchmark includes that entity as an
-              answer. Rankings are saved experiment outputs, not live search or
-              medical guidance. Raw scores are method-specific and should not be
-              compared across methods.
-            </p>
-          </details>
-        </div>
-      </section>
-      <section id="results" class="wrap section">
-        <div class="section-intro">
-          <p class="section-no">Retrieval results</p>
-          <h2>Better recall, mixed<br />first answers</h2>
-          <p>
-            Full-text fusion leads these five methods on human Recall@20.
-            Full-text BM25 has the highest human Hit@1: 22 correct answers,
-            compared with fusion’s 21.
-          </p>
-        </div>
-        <div class="results-layout">
-          <div class="results-chart">
-            <div class="chart-controls">
-              <label
-                >Evaluation split<select id="split">
-                  <option value="human">Human · 98 queries</option>
-                  <option value="test">Synthetic test · 2,801 queries</option>
-                </select></label
-              ><label
-                >Metric<select id="metric">
-                  <option value="recall20">Recall@20</option>
-                  <option value="hit1">Hit@1</option>
-                  <option value="mrr20">MRR@20</option>
-                </select></label
-              >
-            </div>
-            <div id="metric-chart" aria-live="polite"></div>
-            <p class="footnote" id="metric-description"></p>
-          </div>
-          <aside class="result-note" role="region" aria-label="Recall interval">
-            <span class="note-index">95% interval for the recall gain</span>
-            <p class="interval">+2.80 to +17.74 pp</p>
-            <p>
-              Exploratory paired 95% bootstrap interval for the human Recall@20
-              gain of full-text fusion over dense search.
-            </p>
-            <p>
-              Fusion’s advantage over full-text BM25 is less certain: that
-              paired interval crosses zero. The human set has only 98 questions.
-            </p>
-            <a class="text-link" href="./downloads/retrieval-controls.md"
-              >Read controls & intervals
-              <svg
-                class="ui-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5h14v14" /></svg
-            ></a>
-          </aside>
-        </div>
-        <div class="diagnostic-block">
-          <div class="plot-heading">
+          <section
+            class="wrap section original-atlas"
+            aria-labelledby="atlas-heading"
+          >
             <div>
-              <h3>Where does recall change?</h3>
+              <p class="section-no">Original retrieval comparison</p>
+              <h2 id="atlas-heading">More recall, different first answers</h2>
               <p>
-                Each point is one human query, sorted by its change in Recall@20
+                Dense search versus full-text fusion: five first answers fixed,
+                one regressed, sixteen stayed correct. Select any question to
+                inspect the original evidence.
               </p>
             </div>
-            <label
-              >Compare with dense<select id="change-method"></select
-            ></label>
-          </div>
-          <div id="recall-deltas" class="svg-chart"></div>
-          <p id="delta-summary" class="plot-caption" aria-live="polite"></p>
-          <p class="footnote">
-            Select a point to inspect the query. These per-query changes concern
-            Recall@20; the hero map concerns top-1 correctness.
-          </p>
-        </div>
-      </section>
-      <section id="confidence" class="wrap section confidence-section">
-        <div class="section-intro">
-          <p class="section-no">Confidence and abstention</p>
-          <h2>Which answers<br />should we keep?</h2>
-          <p id="confidence-intro">
-            Compare predicted correctness with observed answers, then see what
-            happens when lower-confidence answers are excluded.
-          </p>
-        </div>
-        <div class="diagnostic-toolbar">
-          <label
-            >Confidence model<select id="confidence-method"></select
-          ></label>
-          <p>Trained on synthetic queries · evaluated on 98 human questions</p>
-        </div>
-        <div class="confidence-layout">
-          <div>
-            <div class="confidence-figures" id="confidence-figures"></div>
-            <figure class="calibration-figure">
-              <h3>Prediction versus observation</h3>
-              <div id="calibration-chart" class="svg-chart" role="region" aria-label="Calibration plot" tabindex="0"></div>
-              <figcaption
-                id="calibration-caption"
-                class="plot-caption"
-              ></figcaption>
+            <figure class="outcome-figure">
+              <div class="figure-top">
+                <span class="map-heading">The query atlas</span
+                ><span
+                  >Dense
+                  <svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16M13 5l7 7-7 7" />
+                  </svg>
+                  full-text fusion</span
+                >
+              </div>
+              <div id="outcome-map" role="group" aria-label="Query outcomes">
+                <svg viewBox="0 0 500 248" role="group" aria-label="All 98 query outcomes, dense compared with full-text fusion"><a class="query-tile" href="#q=0&amp;left=dense&amp;right=rrf_full" aria-label="Query 0: Both incorrect"><title>Query 0: I have pharyngitis and chemosis. What skin disease might I have?: Both incorrect</title><rect x="2" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="16" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">0</text></a><a class="query-tile" href="#q=1&amp;left=dense&amp;right=rrf_full" aria-label="Query 1: Both incorrect"><title>Query 1: Which pathway is a promising therapeutic target in breast cancer that renders the protein insensitive to inhibition by the WNT antagonist DKK1 and interacts with KREMEN, DKK family genes?: Both incorrect</title><rect x="38" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="52" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">1</text></a><a class="query-tile" href="#q=2&amp;left=dense&amp;right=rrf_full" aria-label="Query 2: Both incorrect"><title>Query 2: Which gene is involved in vesicle transport and locate in kinetochore, and in the pathway of antigen processing?: Both incorrect</title><rect x="74" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="88" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">2</text></a><a class="query-tile" href="#q=3&amp;left=dense&amp;right=rrf_full" aria-label="Query 3: Both incorrect"><title>Query 3: What drug with ~300 Da weight that stimulates the immune system has synergy with a few different acids?: Both incorrect</title><rect x="110" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="124" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">3</text></a><a class="query-tile" href="#q=4&amp;left=dense&amp;right=rrf_full" aria-label="Query 4: Both incorrect"><title>Query 4: Which gene is present in endometrium, adipose tissue, colon and is a pseudogene on chromosome 9?: Both incorrect</title><rect x="146" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="160" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">4</text></a><a class="query-tile" href="#q=5&amp;left=dense&amp;right=rrf_full" aria-label="Query 5: Both incorrect"><title>Query 5: What variant of sugar (yum!) hits a protein involved in carbohydrate binding?: Both incorrect</title><rect x="182" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="196" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">5</text></a><a class="query-tile" href="#q=6&amp;left=dense&amp;right=rrf_full" aria-label="Query 6: Both incorrect"><title>Query 6: My friend has been prescribed Tasonermin, what diseases might they have?: Both incorrect</title><rect x="218" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="232" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">6</text></a><a class="query-tile" href="#q=7&amp;left=dense&amp;right=rrf_full" aria-label="Query 7: Both incorrect"><title>Query 7: What is the gene that causes significant bleeding if defected and interact with cellular response to manganese ion and ATP binding?: Both incorrect</title><rect x="254" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="268" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">7</text></a><a class="query-tile" href="#q=8&amp;left=dense&amp;right=rrf_full" aria-label="Query 8: Both incorrect"><title>Query 8: I remember I heard of a drug whos name sounds like &quot;depression&quot; and is used to treat nocturia. What is it?: Both incorrect</title><rect x="290" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="304" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">8</text></a><a class="query-tile" href="#q=9&amp;left=dense&amp;right=rrf_full" aria-label="Query 9: Both incorrect"><title>Query 9: Which HIV drug targets CCR5 and has side effects like Alopecia, Syncope, Chronic sinusitis?: Both incorrect</title><rect x="326" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">9</text></a><a class="query-tile" href="#q=10&amp;left=dense&amp;right=rrf_full" aria-label="Query 10: Both incorrect"><title>Query 10: I have visual loss and abnormal electroretinogram, what I got?: Both incorrect</title><rect x="362" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="376" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">10</text></a><a class="query-tile" href="#q=11&amp;left=dense&amp;right=rrf_full" aria-label="Query 11: Both incorrect"><title>Query 11: I was diagnosed with RA and i want to avoid elevated hepatic transaminase, which drug should I avoid?: Both incorrect</title><rect x="398" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="412" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">11</text></a><a class="query-tile" href="#q=12&amp;left=dense&amp;right=rrf_full" aria-label="Query 12: Both correct"><title>Query 12: Is there a new formulation of ciprofloxacin to be used as radioimaging agent for diagnosis?: Both correct</title><rect x="434" y="2" width="28" height="28" rx="3" fill="#63785f"/><text x="448" y="20" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">12</text></a><a class="query-tile" href="#q=13&amp;left=dense&amp;right=rrf_full" aria-label="Query 13: Both incorrect"><title>Query 13: What type of disease is a paraphilic disorder?: Both incorrect</title><rect x="470" y="2" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="484" y="20" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">13</text></a><a class="query-tile" href="#q=14&amp;left=dense&amp;right=rrf_full" aria-label="Query 14: Both incorrect"><title>Query 14: This protein interacts with HBQ1 and SIRT5: Both incorrect</title><rect x="2" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="16" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">14</text></a><a class="query-tile" href="#q=15&amp;left=dense&amp;right=rrf_full" aria-label="Query 15: Both incorrect"><title>Query 15: My dad said his head hurts and his muscles have been feeling really weak. He also told me he saw stars yesterday. What might be wrong with him?: Both incorrect</title><rect x="38" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="52" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">15</text></a><a class="query-tile" href="#q=16&amp;left=dense&amp;right=rrf_full" aria-label="Query 16: Both incorrect"><title>Query 16: What is a drug to treat sclerosing cholangitis: Both incorrect</title><rect x="74" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="88" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">16</text></a><a class="query-tile" href="#q=17&amp;left=dense&amp;right=rrf_full" aria-label="Query 17: Both correct"><title>Query 17: Which gene involve in the process of action potentials in vertebrate neurons after AHP, and is present in numerous cellular contexts such as amygdala, epithelium,  cerebral cortex, etc: Both correct</title><rect x="110" y="38" width="28" height="28" rx="3" fill="#63785f"/><text x="124" y="56" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">17</text></a><a class="query-tile" href="#q=18&amp;left=dense&amp;right=rrf_full" aria-label="Query 18: Both correct"><title>Query 18: I have inflammation in my gums, and it turns sollwne and puffy. Which disease could potentially be the issue?: Both correct</title><rect x="146" y="38" width="28" height="28" rx="3" fill="#63785f"/><text x="160" y="56" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">18</text></a><a class="query-tile" href="#q=19&amp;left=dense&amp;right=rrf_full" aria-label="Query 19: Both incorrect"><title>Query 19: What drug would you give to a patient whose grandmother suffered from glutathione reductase deficiency?: Both incorrect</title><rect x="182" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="196" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">19</text></a><a class="query-tile" href="#q=20&amp;left=dense&amp;right=rrf_full" aria-label="Query 20: Both incorrect"><title>Query 20: Is there an Fe-containing compound that works with an antibiotic that is contraindicated for gout?: Both incorrect</title><rect x="218" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="232" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">20</text></a><a class="query-tile" href="#q=21&amp;left=dense&amp;right=rrf_full" aria-label="Query 21: Both incorrect"><title>Query 21: I am a doctor, and I have this patient with the following symptoms: a lack of T lymphocytes, lack of immunodeficiency, severe respiratory infections. The patient has the following biomarkers enriched: JAK3, RAG2, CTLA4. What disease is this?: Both incorrect</title><rect x="254" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="268" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">21</text></a><a class="query-tile" href="#q=22&amp;left=dense&amp;right=rrf_full" aria-label="Query 22: Both incorrect"><title>Query 22: Which drug has a synergistic interaction with Cloranolol, Hydrolyzed Cephalothin, Vorapaxar, Guanethidine, Ertapenem, Lomerizine, Cadralazine, and Pentobarbital?: Both incorrect</title><rect x="290" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="304" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">22</text></a><a class="query-tile" href="#q=23&amp;left=dense&amp;right=rrf_full" aria-label="Query 23: Both incorrect"><title>Query 23: This protein is found in the vastus lateralis and cingulate cortex and intestine: Both incorrect</title><rect x="326" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">23</text></a><a class="query-tile" href="#q=24&amp;left=dense&amp;right=rrf_full" aria-label="Query 24: Both incorrect"><title>Query 24: I have GJB2, GJA1, GJB1 enriched, which pathway is this?: Both incorrect</title><rect x="362" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="376" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">24</text></a><a class="query-tile" href="#q=25&amp;left=dense&amp;right=rrf_full" aria-label="Query 25: Both incorrect"><title>Query 25: Which gene is involved in chromosome positioning, and interact with MTUS1, SLC25A2, and PDE3A?: Both incorrect</title><rect x="398" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="412" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">25</text></a><a class="query-tile" href="#q=26&amp;left=dense&amp;right=rrf_full" aria-label="Query 26: Both incorrect"><title>Query 26: What&#x27;s an amino acid variant that can target a protein in rod cells in my patient&#x27;s eyes?: Both incorrect</title><rect x="434" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="448" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">26</text></a><a class="query-tile" href="#q=27&amp;left=dense&amp;right=rrf_full" aria-label="Query 27: Both incorrect"><title>Query 27: I think I have the flu but it&#x27;s not flu season. Also I&#x27;m really tired and my temperature is over 100. I was recently in France and drank a lot of tap water there. Any idea why I might be sick?: Both incorrect</title><rect x="470" y="38" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="484" y="56" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">27</text></a><a class="query-tile" href="#q=28&amp;left=dense&amp;right=rrf_full" aria-label="Query 28: Both incorrect"><title>Query 28: TBXAS1 can be affected by what drug?: Both incorrect</title><rect x="2" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="16" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">28</text></a><a class="query-tile" href="#q=29&amp;left=dense&amp;right=rrf_full" aria-label="Query 29: Both incorrect"><title>Query 29: The production of interleukin 10 (IL-10) contributes to the development of which disease?: Both incorrect</title><rect x="38" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="52" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">29</text></a><a class="query-tile" href="#q=30&amp;left=dense&amp;right=rrf_full" aria-label="Query 30: Both incorrect"><title>Query 30: I am a doctor and I ran NICU and I have a baby with severe infections in pneumonia, diiarrhea and skin rashes, deafness. The blood test shows increased marker of IL7R, CD3D. Which disease is this?: Both incorrect</title><rect x="74" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="88" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">30</text></a><a class="query-tile" href="#q=31&amp;left=dense&amp;right=rrf_full" aria-label="Query 31: Both incorrect"><title>Query 31: Which gene is intronless, and is associated with Hermansky-Pudlak syndrome when disrupted?: Both incorrect</title><rect x="110" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="124" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">31</text></a><a class="query-tile" href="#q=32&amp;left=dense&amp;right=rrf_full" aria-label="Query 32: Both incorrect"><title>Query 32: Which gene is evolved to respond to gram-negative bacterial infections and interact with CD14, PSMA3, TSC22D4?: Both incorrect</title><rect x="146" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="160" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">32</text></a><a class="query-tile" href="#q=33&amp;left=dense&amp;right=rrf_full" aria-label="Query 33: Both incorrect"><title>Query 33: A ROS1 tumor mutation might lead to which carcinomas?: Both incorrect</title><rect x="182" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="196" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">33</text></a><a class="query-tile" href="#q=34&amp;left=dense&amp;right=rrf_full" aria-label="Query 34: Both incorrect"><title>Query 34: What is a gene target of Cyanocobalamin that encodes for GTPase activity and protein homodimerization activity in the Propionyl-CoA catabolism pathway?: Both incorrect</title><rect x="218" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="232" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">34</text></a><a class="query-tile" href="#q=35&amp;left=dense&amp;right=rrf_full" aria-label="Query 35: Right fixes left"><title>Query 35: What&#x27;s an example of a gene that is part of the RNA recognition motif family and is involved in transcription coactivator activity?: Right fixes left</title><rect x="254" y="74" width="28" height="28" rx="3" fill="#a35413"/><text x="268" y="92" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">35</text></a><a class="query-tile" href="#q=36&amp;left=dense&amp;right=rrf_full" aria-label="Query 36: Both incorrect"><title>Query 36: Which pathway involves APEX1, POLB and locates in nucleoplasm and is part of the resolution of AP sites?: Both incorrect</title><rect x="290" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="304" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">36</text></a><a class="query-tile" href="#q=37&amp;left=dense&amp;right=rrf_full" aria-label="Query 37: Both incorrect"><title>Query 37: Which protein is involved in regulation of keratinocyte differentiation and transcription by RNA polymerase II and is in chromosome 17?: Both incorrect</title><rect x="326" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">37</text></a><a class="query-tile" href="#q=38&amp;left=dense&amp;right=rrf_full" aria-label="Query 38: Both incorrect"><title>Query 38: I&#x27;m currently taking tremelimumab for HIV. Do you know of any antibody-like molecules that would work well with my current treatment?: Both incorrect</title><rect x="362" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="376" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">38</text></a><a class="query-tile" href="#q=39&amp;left=dense&amp;right=rrf_full" aria-label="Query 39: Both incorrect"><title>Query 39: What is a membrane-crossing protein that interacts with RETREG3?: Both incorrect</title><rect x="398" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="412" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">39</text></a><a class="query-tile" href="#q=40&amp;left=dense&amp;right=rrf_full" aria-label="Query 40: Right loses left"><title>Query 40: Hermansky-Pudlak syndrome is associated with what protein?: Right loses left</title><rect x="434" y="74" width="28" height="28" rx="3" fill="#9d443b"/><text x="448" y="92" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">40</text></a><a class="query-tile" href="#q=41&amp;left=dense&amp;right=rrf_full" aria-label="Query 41: Both incorrect"><title>Query 41: An expecting couple performed genotyping on their unborn child and discovered SNPs on chromosome 16. The fetus displays some abnormal bone developement. What can the obstetrician report to the parents?: Both incorrect</title><rect x="470" y="74" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="484" y="92" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">41</text></a><a class="query-tile" href="#q=42&amp;left=dense&amp;right=rrf_full" aria-label="Query 42: Both incorrect"><title>Query 42: CSNK1A1 interacts with what other protein?: Both incorrect</title><rect x="2" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="16" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">42</text></a><a class="query-tile" href="#q=43&amp;left=dense&amp;right=rrf_full" aria-label="Query 43: Both incorrect"><title>Query 43: PAN2 and various CNOTs are all involved in what biological process?: Both incorrect</title><rect x="38" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="52" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">43</text></a><a class="query-tile" href="#q=44&amp;left=dense&amp;right=rrf_full" aria-label="Query 44: Both correct"><title>Query 44: Which skin disease is caused by a mutation in AAGAB or COL14A1 gene, and super rare, with  epidermal hyperkeratosis in palms and soles?: Both correct</title><rect x="74" y="110" width="28" height="28" rx="3" fill="#63785f"/><text x="88" y="128" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">44</text></a><a class="query-tile" href="#q=45&amp;left=dense&amp;right=rrf_full" aria-label="Query 45: Both incorrect"><title>Query 45: Which gene is part of a post-splicing multiprotein complex, exhibit RNA helicase and hydrolase, present only in the cytoplasm?: Both incorrect</title><rect x="110" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="124" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">45</text></a><a class="query-tile" href="#q=46&amp;left=dense&amp;right=rrf_full" aria-label="Query 46: Both incorrect"><title>Query 46: Which drug can treat migraine by blocking CGRP binding and targets CALCRL, CALCB?: Both incorrect</title><rect x="146" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="160" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">46</text></a><a class="query-tile" href="#q=47&amp;left=dense&amp;right=rrf_full" aria-label="Query 47: Both incorrect"><title>Query 47: GTF2F2 initiates transcription with what polymerase?: Both incorrect</title><rect x="182" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="196" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">47</text></a><a class="query-tile" href="#q=48&amp;left=dense&amp;right=rrf_full" aria-label="Query 48: Both incorrect"><title>Query 48: RPS6KA4, TUBA1A, KIF4A, CLTC, SHTN1, ACTB, SH3GL2, RPS6KA6, and TUBB8 are part of which pathway?: Both incorrect</title><rect x="218" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="232" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">48</text></a><a class="query-tile" href="#q=49&amp;left=dense&amp;right=rrf_full" aria-label="Query 49: Both incorrect"><title>Query 49: My mom got into ICU unfortunately and had ventilator on. The doctor said she got COPD and pneumonia, which drug should the doctor give my mom?: Both incorrect</title><rect x="254" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="268" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">49</text></a><a class="query-tile" href="#q=50&amp;left=dense&amp;right=rrf_full" aria-label="Query 50: Both incorrect"><title>Query 50: I&#x27;m on prednisolone for juvenile arthritis. What&#x27;s a possible protein that my drug is targeting based on its relation to this disease?: Both incorrect</title><rect x="290" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="304" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">50</text></a><a class="query-tile" href="#q=51&amp;left=dense&amp;right=rrf_full" aria-label="Query 51: Both incorrect"><title>Query 51: Are there genes on chromosome 19 involved in gene transcription?: Both incorrect</title><rect x="326" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">51</text></a><a class="query-tile" href="#q=52&amp;left=dense&amp;right=rrf_full" aria-label="Query 52: Both incorrect"><title>Query 52: I have severe insomnia and I have pyoureter, what insomnia drugs that I CANNOT have?: Both incorrect</title><rect x="362" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="376" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">52</text></a><a class="query-tile" href="#q=53&amp;left=dense&amp;right=rrf_full" aria-label="Query 53: Both incorrect"><title>Query 53: Which gene is present in spinal cord, nasal cavity mucosa, intestine, biceps brachii, tendon and involved in cell migration?: Both incorrect</title><rect x="398" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="412" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">53</text></a><a class="query-tile" href="#q=54&amp;left=dense&amp;right=rrf_full" aria-label="Query 54: Both incorrect"><title>Query 54: BTNL8 is part of which pathway of the adaptive Immune System?: Both incorrect</title><rect x="434" y="110" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="448" y="128" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">54</text></a><a class="query-tile" href="#q=55&amp;left=dense&amp;right=rrf_full" aria-label="Query 55: Right fixes left"><title>Query 55: I have a patient with the following symptoms: young, tropical regions, resttrctive cardimyopathy, hypertesnion,  Prolonged QRS complex, Left atrial enlargement. What disease should I diagnose?: Right fixes left</title><rect x="470" y="110" width="28" height="28" rx="3" fill="#a35413"/><text x="484" y="128" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">55</text></a><a class="query-tile" href="#q=56&amp;left=dense&amp;right=rrf_full" aria-label="Query 56: Both incorrect"><title>Query 56: I have a cardiovascular disease and my WGS result tells me that I have a mutation in TBXAS1 gene. Which drug should I have?: Both incorrect</title><rect x="2" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="16" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">56</text></a><a class="query-tile" href="#q=57&amp;left=dense&amp;right=rrf_full" aria-label="Query 57: Both incorrect"><title>Query 57: Are there any rare diseases related to ERF?: Both incorrect</title><rect x="38" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="52" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">57</text></a><a class="query-tile" href="#q=58&amp;left=dense&amp;right=rrf_full" aria-label="Query 58: Both incorrect"><title>Query 58: Which gene is related to platelet function and is involved in rRNA catabolic process and if disrupted, can cause excessive blooding?: Both incorrect</title><rect x="74" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="88" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">58</text></a><a class="query-tile" href="#q=59&amp;left=dense&amp;right=rrf_full" aria-label="Query 59: Both incorrect"><title>Query 59: bronchogenic carcinoma is a subtype of what disease?: Both incorrect</title><rect x="110" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="124" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">59</text></a><a class="query-tile" href="#q=60&amp;left=dense&amp;right=rrf_full" aria-label="Query 60: Both incorrect"><title>Query 60: My doctor told me that I have a disease whose cause is unknown but that can lead to heart failure. She also told me that I have unusual brain lactate levels, whatever that means. Can you guess what I&#x27;m sick with?: Both incorrect</title><rect x="146" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="160" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">60</text></a><a class="query-tile" href="#q=61&amp;left=dense&amp;right=rrf_full" aria-label="Query 61: Both incorrect"><title>Query 61: Chlorhexidine can treat what gum disease?: Both incorrect</title><rect x="182" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="196" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">61</text></a><a class="query-tile" href="#q=62&amp;left=dense&amp;right=rrf_full" aria-label="Query 62: Both incorrect"><title>Query 62: Which gene locates in chomorosme 4, and is part of the complex that initiates GPI in the brain and is associated with hypercoagulability syndrome?: Both incorrect</title><rect x="218" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="232" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">62</text></a><a class="query-tile" href="#q=63&amp;left=dense&amp;right=rrf_full" aria-label="Query 63: Both incorrect"><title>Query 63: I have a patient with WGS result showing mutaiton in KRT85 gene, and has Atrichia, Photophobia, and Sparse hair, which does he got?: Both incorrect</title><rect x="254" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="268" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">63</text></a><a class="query-tile" href="#q=64&amp;left=dense&amp;right=rrf_full" aria-label="Query 64: Both incorrect"><title>Query 64: I am interested in genes implicated in visual disorders such as myopia that relate to retinoid processing: Both incorrect</title><rect x="290" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="304" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">64</text></a><a class="query-tile" href="#q=65&amp;left=dense&amp;right=rrf_full" aria-label="Query 65: Both incorrect"><title>Query 65: Which gene encodes the GIP-GnT complex and is present in temporal lobe and prefrontal cortex and associated with hyperphosphatasia?: Both incorrect</title><rect x="326" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">65</text></a><a class="query-tile" href="#q=66&amp;left=dense&amp;right=rrf_full" aria-label="Query 66: Both incorrect"><title>Query 66: Acute Lymphocytic Leukemia is associated with what gene?: Both incorrect</title><rect x="362" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="376" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">66</text></a><a class="query-tile" href="#q=67&amp;left=dense&amp;right=rrf_full" aria-label="Query 67: Both incorrect"><title>Query 67: My breast cancer is expressing too much MAP3K1. What drug can I take to help?: Both incorrect</title><rect x="398" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="412" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">67</text></a><a class="query-tile" href="#q=68&amp;left=dense&amp;right=rrf_full" aria-label="Query 68: Both incorrect"><title>Query 68: Amoxicillin is often used to treat what disease?: Both incorrect</title><rect x="434" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="448" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">68</text></a><a class="query-tile" href="#q=69&amp;left=dense&amp;right=rrf_full" aria-label="Query 69: Both incorrect"><title>Query 69: Are there any investigational drugs targeting the same gene fumagillin?: Both incorrect</title><rect x="470" y="146" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="484" y="164" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">69</text></a><a class="query-tile" href="#q=70&amp;left=dense&amp;right=rrf_full" aria-label="Query 70: Both incorrect"><title>Query 70: What are the challenges of treating a FLT3 mutation in Acute Myeloid Leukemia: Both incorrect</title><rect x="2" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="16" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">70</text></a><a class="query-tile" href="#q=71&amp;left=dense&amp;right=rrf_full" aria-label="Query 71: Both incorrect"><title>Query 71: What is a gene involved in transcription by RNA polymerase II: Both incorrect</title><rect x="38" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="52" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">71</text></a><a class="query-tile" href="#q=72&amp;left=dense&amp;right=rrf_full" aria-label="Query 72: Both incorrect"><title>Query 72: If a patient can&#x27;t metabolize vitamins and cofactors, what&#x27;s an example of a more specific pathway that might be interrupted?: Both incorrect</title><rect x="74" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="88" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">72</text></a><a class="query-tile" href="#q=73&amp;left=dense&amp;right=rrf_full" aria-label="Query 73: Both incorrect"><title>Query 73: Which gene in chromosme 11 and is iinvolved in heart left ventricle, liver and is a pseudogene?: Both incorrect</title><rect x="110" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="124" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">73</text></a><a class="query-tile" href="#q=74&amp;left=dense&amp;right=rrf_full" aria-label="Query 74: Both incorrect"><title>Query 74: What is the name of the drug that both (1) has synergistic interaction with Tenoxicam, and (2) has molecular weight 120.36?: Both incorrect</title><rect x="146" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="160" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">74</text></a><a class="query-tile" href="#q=75&amp;left=dense&amp;right=rrf_full" aria-label="Query 75: Both correct"><title>Query 75: Which biological pathway, identified with a stable identifier &quot;R-HSA-8853333&quot; in REACTOME, specifically focuses on the signaling mechanisms of FGFR2 fusions associated with various types of cancers and includes events like dimerization and autophosphorylation of these fusions?: Both correct</title><rect x="182" y="182" width="28" height="28" rx="3" fill="#63785f"/><text x="196" y="200" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">75</text></a><a class="query-tile" href="#q=76&amp;left=dense&amp;right=rrf_full" aria-label="Query 76: Both correct"><title>Query 76: What is a human pathway that involves defective translocation of RB1 mutants, is associated with cancer, and has been externally reviewed?: Both correct</title><rect x="218" y="182" width="28" height="28" rx="3" fill="#63785f"/><text x="232" y="200" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">76</text></a><a class="query-tile" href="#q=77&amp;left=dense&amp;right=rrf_full" aria-label="Query 77: Both correct"><title>Query 77: What is a rare type of cancer that can develop in the small intestine, causing symptoms like abdominal pain and weight loss?: Both correct</title><rect x="254" y="182" width="28" height="28" rx="3" fill="#63785f"/><text x="268" y="200" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">77</text></a><a class="query-tile" href="#q=78&amp;left=dense&amp;right=rrf_full" aria-label="Query 78: Both incorrect"><title>Query 78: What signaling pathway is abnormally activated by FLT3 ITD mutations in cancer cells, leading to increased expression of genes that promote cell survival and proliferation?: Both incorrect</title><rect x="290" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="304" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">78</text></a><a class="query-tile" href="#q=79&amp;left=dense&amp;right=rrf_full" aria-label="Query 79: Both incorrect"><title>Query 79: Which drug targets a protein that is associated with acute promyelocytic leukemia: Both incorrect</title><rect x="326" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">79</text></a><a class="query-tile" href="#q=80&amp;left=dense&amp;right=rrf_full" aria-label="Query 80: Both correct"><title>Query 80: What is a group of rare genetic disorders characterized by a distinctive &quot;molar tooth sign&quot; on brain imaging, along with neurological symptoms like developmental delay, intellectual disability, and abnormal eye movements, sometimes accompanied by additional organ system abnormalities?: Both correct</title><rect x="362" y="182" width="28" height="28" rx="3" fill="#63785f"/><text x="376" y="200" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">80</text></a><a class="query-tile" href="#q=81&amp;left=dense&amp;right=rrf_full" aria-label="Query 81: Right fixes left"><title>Query 81: What is the signaling pathway that regulates the development of the testes in the male embryo, and interacts with both protein WT1 and GATA4?: Right fixes left</title><rect x="398" y="182" width="28" height="28" rx="3" fill="#a35413"/><text x="412" y="200" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">81</text></a><a class="query-tile" href="#q=82&amp;left=dense&amp;right=rrf_full" aria-label="Query 82: Both incorrect"><title>Query 82: What is the name of the gene whose expression is related to intestine, but is not CHD7?: Both incorrect</title><rect x="434" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="448" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">82</text></a><a class="query-tile" href="#q=83&amp;left=dense&amp;right=rrf_full" aria-label="Query 83: Both incorrect"><title>Query 83: Which biological process interacts with GCNT2, STK39, FOXC1 and CHMP4B?: Both incorrect</title><rect x="470" y="182" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="484" y="200" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">83</text></a><a class="query-tile" href="#q=84&amp;left=dense&amp;right=rrf_full" aria-label="Query 84: Both correct"><title>Query 84: What is an investigational small molecule drug that aims to treat multiple sclerosis by blocking the interaction between VCAM-1 and alpha4-integrins to prevent immune cell migration into the central nervous system?: Both correct</title><rect x="2" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="16" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">84</text></a><a class="query-tile" href="#q=85&amp;left=dense&amp;right=rrf_full" aria-label="Query 85: Right fixes left"><title>Query 85: What is a gene that hosts a cluster of at least six microRNAs involved in processes like cell survival and proliferation, and is often amplified in some cancers?: Right fixes left</title><rect x="38" y="218" width="28" height="28" rx="3" fill="#a35413"/><text x="52" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">85</text></a><a class="query-tile" href="#q=86&amp;left=dense&amp;right=rrf_full" aria-label="Query 86: Both correct"><title>Query 86: What signaling pathway is triggered when the innate immune system detects viral RNA in the cytoplasm, leading to the activation of transcription factor IRF7 by the TRAF6 protein complex to induce the production of type I interferons? This pathway helps defend against RNA viruses like influenza, measles, and hepatitis C.: Both correct</title><rect x="74" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="88" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">86</text></a><a class="query-tile" href="#q=87&amp;left=dense&amp;right=rrf_full" aria-label="Query 87: Both correct"><title>Query 87: What are the initial steps in the assembly of the RNA polymerase II preinitiation complex at a gene promoter? This involves the sequential binding of general transcription factors and ultimately enables transcription to begin.: Both correct</title><rect x="110" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="124" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">87</text></a><a class="query-tile" href="#q=88&amp;left=dense&amp;right=rrf_full" aria-label="Query 88: Both incorrect"><title>Query 88: Which disease relates to the Neoplasm of the inner ear phenotype?: Both incorrect</title><rect x="146" y="218" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="160" y="236" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">88</text></a><a class="query-tile" href="#q=89&amp;left=dense&amp;right=rrf_full" aria-label="Query 89: Both incorrect"><title>Query 89: Let&#x27;s study the genetics of limb development and wonder how mutations in certain genes can lead to limb abnormalities. What is an example of a gene belonging to the homeobox family of transcription factors that, when deleted along with other nearby HOXD genes, is associated with severe limb defects?: Both incorrect</title><rect x="182" y="218" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="196" y="236" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">89</text></a><a class="query-tile" href="#q=90&amp;left=dense&amp;right=rrf_full" aria-label="Query 90: Both correct"><title>Query 90: I am wondering how connective tissues like skin, bone and tendons get their strength and structure. What biochemical pathway involves the synthesis of collagen and its modification by enzymes like hydroxylases to enable the formation of strong collagen fibrils?: Both correct</title><rect x="218" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="232" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">90</text></a><a class="query-tile" href="#q=91&amp;left=dense&amp;right=rrf_full" aria-label="Query 91: Both correct"><title>Query 91: Imagine you&#x27;re a detective trying to diagnose a very rare genetic disorder based on a unique combination of symptoms. What syndrome is characterized by the triad of Klippel-Feil anomaly (cervical vertebral fusion), Duane syndrome (bilateral abducens nerve palsy with eye retraction), and congenital deafness?: Both correct</title><rect x="254" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="268" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">91</text></a><a class="query-tile" href="#q=92&amp;left=dense&amp;right=rrf_full" aria-label="Query 92: Right fixes left"><title>Query 92: Imagine you&#x27;re a pharmacologist on a quest to find an experimental drug to treat high blood pressure. What is an investigational adrenergic alpha-1 receptor antagonist that has been studied for the treatment of hypertension?: Right fixes left</title><rect x="290" y="218" width="28" height="28" rx="3" fill="#a35413"/><text x="304" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">92</text></a><a class="query-tile" href="#q=93&amp;left=dense&amp;right=rrf_full" aria-label="Query 93: Both incorrect"><title>Query 93: What&#x27;s the name of the cellular pathway that takes place in the nucleolus, where RNA polymerase I transcribes ribosomal DNA into the 45S precursor RNA that&#x27;s processed into mature ribosomal RNAs?: Both incorrect</title><rect x="326" y="218" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="340" y="236" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">93</text></a><a class="query-tile" href="#q=94&amp;left=dense&amp;right=rrf_full" aria-label="Query 94: Both correct"><title>Query 94: What cellular pathway involves the repression of E2F target genes like Cyclin A, CDK1, and E2F1 by RBL1 (p107) and RBL2 (p130) in complex with the histone deacetylase HDAC1 during G0 and early G1 phases of the cell cycle?: Both correct</title><rect x="362" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="376" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">94</text></a><a class="query-tile" href="#q=95&amp;left=dense&amp;right=rrf_full" aria-label="Query 95: Both correct"><title>Query 95: Help me. I am trying to diagnose a patient with persistent joint pain, and I suspect a condition where the bone is dying due to compromised blood supply, often linked to factors like steroid use, alcohol abuse, or underlying diseases - what&#x27;s the name of this sneaky bone-killing culprit?: Both correct</title><rect x="398" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="412" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">95</text></a><a class="query-tile" href="#q=96&amp;left=dense&amp;right=rrf_full" aria-label="Query 96: Both incorrect"><title>Query 96: Which drug targets PDEIVB?: Both incorrect</title><rect x="434" y="218" width="28" height="28" rx="3" fill="#c7cbbd"/><text x="448" y="236" text-anchor="middle" fill="#354032" style="font-size:calc(10px * var(--font-scale))">96</text></a><a class="query-tile" href="#q=97&amp;left=dense&amp;right=rrf_full" aria-label="Query 97: Both correct"><title>Query 97: What host defense pathway involves proteins like S100A7, S100A8/A9, lactoferrin, and lipocalin-2 sequestering metal ions such as zinc, manganese, and iron to limit their availability to invading microbes?: Both correct</title><rect x="470" y="218" width="28" height="28" rx="3" fill="#63785f"/><text x="484" y="236" text-anchor="middle" fill="#fdfbf7" style="font-size:calc(10px * var(--font-scale))">97</text></a></svg>
+              </div>
+              <figcaption>
+                <div class="legend">
+                  <span><i class="swatch fixed"></i>5 fixed</span
+                  ><span><i class="swatch regressed"></i>1 regressed</span
+                  ><span><i class="swatch both_right"></i>16 stay correct</span
+                  ><span><i class="swatch both_wrong"></i>76 stay wrong</span>
+                </div>
+                <p>
+                  98 questions. One tile per question. Select any tile to
+                  inspect its answers.
+                </p>
+              </figcaption>
+              <div class="figure-foot">
+                <span>Hit@1 outcomes · benchmark labels</span
+                ><span>Human split, n = 98</span>
+              </div>
             </figure>
-            <details class="chart-data">
-              <summary>Read calibration values as a table</summary>
-              <div id="calibration-table" class="table-scroll"></div>
-            </details>
-          </div>
-          <div class="threshold-panel">
-            <div class="panel-heading">
-              <h3>Keep higher-confidence answers</h3>
-              <span>Human split · 98 queries</span>
+          </section>
+          <section id="findings" class="wrap section">
+            <div class="section-intro">
+              <p class="section-no">Two examples</p>
+              <h2>Related entities,<br />different answer types</h2>
+              <p>
+                Both queries ask for a protein or gene. One method returns a
+                related function or disease instead. An answer-type check is a
+                possible next experiment.
+              </p>
             </div>
-            <p class="control-help">
-              Raise the cutoff to keep fewer answers. The graph shows whether
-              accuracy improves as coverage falls.
+            <div class="case-studies">
+              <article class="case-fixed">
+                <div class="case-caption">
+                  <span class="status fixed">Fixed by fusion</span
+                  ><span>Query 35</span>
+                </div>
+                <h3>Query 35: retrieving the gene</h3>
+                <p class="question">
+                  “What's an example of a gene that is part of the RNA
+                  recognition motif family and is involved in transcription
+                  coactivator activity?”
+                </p>
+                <div class="answer-pair">
+                  <div>
+                    <span>Dense · incorrect</span
+                    ><button class="node-link" data-node="55462">
+                      transcription coactivator activity
+                      <svg
+                        class="ui-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 19 19 5M5 5h14v14" />
+                      </svg></button
+                    ><small>Molecular function</small>
+                  </div>
+                  <span class="pair-arrow" aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 12h16M13 5l7 7-7 7" /></svg
+                  ></span>
+                  <div>
+                    <span>Fusion · correct</span
+                    ><button class="node-link" data-node="2257">
+                      RBPMS
+                      <svg
+                        class="ui-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 19 19 5M5 5h14v14" />
+                      </svg></button
+                    ><small>Gene / protein</small>
+                  </div>
+                </div>
+                <p class="case-note">
+                  The released graph connects these entities through an
+                  “interacts with” edge. Fusion retrieves the gene asked for.
+                </p>
+                <a class="text-link" href="#q=35&left=dense&right=rrf_full"
+                  >Inspect query 35
+                  <svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16M13 5l7 7-7 7" /></svg
+                ></a>
+              </article>
+              <article class="case-regressed">
+                <div class="case-caption">
+                  <span class="status regressed">Regressed under fusion</span
+                  ><span>Query 40</span>
+                </div>
+                <h3>Query 40: losing the protein</h3>
+                <p class="question">
+                  “Hermansky-Pudlak syndrome is associated with what protein?”
+                </p>
+                <div class="answer-pair">
+                  <div>
+                    <span>Dense · correct</span
+                    ><button class="node-link" data-node="7437">
+                      HPS5
+                      <svg
+                        class="ui-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 19 19 5M5 5h14v14" />
+                      </svg></button
+                    ><small>Gene / protein</small>
+                  </div>
+                  <span class="pair-arrow" aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 12h16M13 5l7 7-7 7" /></svg
+                  ></span>
+                  <div>
+                    <span>Fusion · incorrect</span
+                    ><button class="node-link" data-node="27618">
+                      Hermansky-Pudlak syndrome
+                      <svg
+                        class="ui-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 19 19 5M5 5h14v14" />
+                      </svg></button
+                    ><small>Disease</small>
+                  </div>
+                </div>
+                <p class="case-note">
+                  An “associated with” edge connects HPS5 and the syndrome.
+                  Relatedness alone does not identify the requested answer.
+                </p>
+                <a class="text-link" href="#q=40&left=dense&right=rrf_full"
+                  >Inspect query 40
+                  <svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16M13 5l7 7-7 7" /></svg
+                ></a>
+              </article>
+            </div>
+            <p class="footnote">
+              Graph edges are verified dataset context for inspection. None of
+              the five retrievers uses graph traversal. These are selected
+              cases, not an estimate of how often answer-type errors occur.
             </p>
-            <label for="threshold"
-              >Minimum predicted correctness
-              <output id="threshold-value" for="threshold">0%</output></label
-            >
-            <input
-              id="threshold"
-              type="range"
-              min="0"
-              max="20"
-              value="0"
-              step="0.1"
-            />
-            <div class="range-labels">
-              <span>Keep all</span><span id="threshold-range"></span>
+          </section>
+          <section id="explorer" class="explorer-section section">
+            <div class="wrap">
+              <div class="section-intro wide">
+                <p class="section-no">Query explorer</p>
+                <h2>Compare the rankings</h2>
+                <p>
+                  Compare any two methods across every human query. Open an
+                  entity to read its source description and, where available,
+                  inspect a sample of its graph neighbors.
+                </p>
+              </div>
+              <div id="load-error" role="alert" hidden></div>
+              <div class="explorer-controls">
+                <label
+                  >Left method<select
+                    id="left-method"
+                    aria-label="Left method"
+                  ></select></label
+                ><label
+                  >Right method<select
+                    id="right-method"
+                    aria-label="Right method"
+                  ></select></label
+                ><label class="search-label"
+                  >Search queries<input
+                    id="search"
+                    type="search"
+                    placeholder="Query, entity, or ID"
+                    autocomplete="off" /></label
+                ><label
+                  >Top-1 outcome<select id="outcome-filter">
+                    <option value="all">All outcomes</option>
+                    <option value="fixed">Right fixes left</option>
+                    <option value="regressed">Right loses left</option>
+                    <option value="both_wrong">Both incorrect</option>
+                    <option value="both_right">Both correct</option>
+                  </select></label
+                >
+              </div>
+              <div class="explorer-layout">
+                <aside class="query-sidebar" role="region" aria-label="Queries">
+                  <div class="list-heading">
+                    <span id="query-count" aria-live="polite"
+                      >Loading queries</span
+                    ><button id="reset-filters" class="plain">Reset</button>
+                  </div>
+                  <a class="text-link" href="#query-detail"
+                    >Skip to selected rankings</a
+                  >
+                  <div id="query-list" class="query-list"></div>
+                </aside>
+                <p
+                  id="query-status"
+                  class="sr-only"
+                  role="status"
+                  aria-atomic="true"
+                ></p>
+                <article
+                  id="query-detail"
+                  class="query-detail"
+                  aria-label="Selected query rankings"
+                  tabindex="-1"
+                >
+                  <p class="loading">Loading the saved experiment…</p>
+                </article>
+              </div>
+              <details class="reading-details">
+                <summary>How to read these rankings</summary>
+                <p class="footnote">
+                  “Correct” means the released benchmark includes that entity as
+                  an answer. Rankings are saved experiment outputs, not live
+                  search or medical guidance. Raw scores are method-specific and
+                  should not be compared across methods.
+                </p>
+              </details>
             </div>
-            <p id="confidence-range" class="plot-caption"></p>
-            <div id="threshold-result" aria-live="polite"></div>
-            <figure>
-              <div id="coverage-chart" class="svg-chart"></div>
-              <figcaption class="plot-caption">
-                Move the cutoff to compare accuracy with the share of answers
-                kept. The dashed line shows accuracy with all 98 answers.
-                <details class="reading-details">
-                  <summary>Read the coverage plot</summary>
+          </section>
+          <section id="results" class="wrap section">
+            <div class="section-intro">
+              <p class="section-no">Retrieval results</p>
+              <h2>Better recall, mixed<br />first answers</h2>
+              <p>
+                Full-text fusion leads these five methods on human Recall@20.
+                Full-text BM25 has the highest human Hit@1: 22 correct answers,
+                compared with fusion’s 21.
+              </p>
+            </div>
+            <div class="results-layout">
+              <div class="results-chart">
+                <div class="chart-controls">
+                  <label
+                    >Evaluation split<select id="split">
+                      <option value="human">Human · 98 queries</option>
+                      <option value="test">
+                        Synthetic test · 2,801 queries
+                      </option>
+                    </select></label
+                  ><label
+                    >Metric<select id="metric">
+                      <option value="recall20">Recall@20</option>
+                      <option value="hit1">Hit@1</option>
+                      <option value="mrr20">MRR@20</option>
+                    </select></label
+                  >
+                </div>
+                <div id="metric-chart" aria-live="polite"></div>
+                <p class="footnote" id="metric-description"></p>
+              </div>
+              <aside
+                class="result-note"
+                role="region"
+                aria-label="Recall interval"
+              >
+                <span class="note-index">95% interval for the recall gain</span>
+                <p class="interval">+2.80 to +17.74 pp</p>
+                <p>
+                  Exploratory paired 95% bootstrap interval for the human
+                  Recall@20 gain of full-text fusion over dense search.
+                </p>
+                <p>
+                  Fusion’s advantage over full-text BM25 is less certain: that
+                  paired interval crosses zero. The human set has only 98
+                  questions.
+                </p>
+                <a class="text-link" href="./downloads/retrieval-controls.md"
+                  >Read controls & intervals
+                  <svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 19 19 5M5 5h14v14" /></svg
+                ></a>
+              </aside>
+            </div>
+            <div class="diagnostic-block">
+              <div class="plot-heading">
+                <div>
+                  <h3>Where does recall change?</h3>
                   <p>
-                    Coverage is the share of the 98 answers kept. Accuracy is
-                    measured at every distinct confidence cutoff. The marked
-                    point follows the slider.
+                    Each point is one human query, sorted by its change in
+                    Recall@20
+                  </p>
+                </div>
+                <label
+                  >Compare with dense<select id="change-method"></select
+                ></label>
+              </div>
+              <div id="recall-deltas" class="svg-chart"></div>
+              <p id="delta-summary" class="plot-caption" aria-live="polite"></p>
+              <p class="footnote">
+                Select a point to inspect the query. These per-query changes
+                concern Recall@20; the hero map concerns top-1 correctness.
+              </p>
+            </div>
+          </section>
+          <section id="confidence" class="wrap section confidence-section">
+            <div class="section-intro">
+              <p class="section-no">Confidence and abstention</p>
+              <h2>Which answers<br />should we keep?</h2>
+              <p id="confidence-intro">
+                Compare predicted correctness with observed answers, then see
+                what happens when lower-confidence answers are excluded.
+              </p>
+            </div>
+            <div class="diagnostic-toolbar">
+              <label
+                >Confidence model<select id="confidence-method"></select
+              ></label>
+              <p>
+                Trained on synthetic queries · evaluated on 98 human questions
+              </p>
+            </div>
+            <div class="confidence-layout">
+              <div>
+                <div class="confidence-figures" id="confidence-figures"></div>
+                <figure class="calibration-figure">
+                  <h3>Prediction versus observation</h3>
+                  <div
+                    id="calibration-chart"
+                    class="svg-chart"
+                    role="region"
+                    aria-label="Calibration plot"
+                    tabindex="0"
+                  ></div>
+                  <figcaption
+                    id="calibration-caption"
+                    class="plot-caption"
+                  ></figcaption>
+                </figure>
+                <details class="chart-data">
+                  <summary>Read calibration values as a table</summary>
+                  <div id="calibration-table" class="table-scroll"></div>
+                </details>
+              </div>
+              <div class="threshold-panel">
+                <div class="panel-heading">
+                  <h3>Keep higher-confidence answers</h3>
+                  <span>Human split · 98 queries</span>
+                </div>
+                <p class="control-help">
+                  Raise the cutoff to keep fewer answers. The graph shows
+                  whether accuracy improves as coverage falls.
+                </p>
+                <label for="threshold"
+                  >Minimum predicted correctness
+                  <output id="threshold-value" for="threshold"
+                    >0%</output
+                  ></label
+                >
+                <input
+                  id="threshold"
+                  type="range"
+                  min="0"
+                  max="20"
+                  value="0"
+                  step="0.1"
+                />
+                <div class="range-labels">
+                  <span>Keep all</span><span id="threshold-range"></span>
+                </div>
+                <p id="confidence-range" class="plot-caption"></p>
+                <div id="threshold-result" aria-live="polite"></div>
+                <figure>
+                  <div id="coverage-chart" class="svg-chart"></div>
+                  <figcaption class="plot-caption">
+                    Move the cutoff to compare accuracy with the share of
+                    answers kept. The dashed line shows accuracy with all 98
+                    answers.
+                    <details class="reading-details">
+                      <summary>Read the coverage plot</summary>
+                      <p>
+                        Coverage is the share of the 98 answers kept. Accuracy
+                        is measured at every distinct confidence cutoff. The
+                        marked point follows the slider.
+                      </p>
+                    </details>
+                  </figcaption>
+                </figure>
+                <p id="threshold-context" class="control-help"></p>
+                <p class="research-caution">
+                  Exploratory replay · no validated safe cutoff
+                </p>
+                <details class="reading-details">
+                  <summary>Validation criteria and limits</summary>
+                  <p>
+                    This replay uses the same 98 queries for exploration. No
+                    registered score-and-margin threshold met the validation
+                    criteria of 20% or 50% error with at least 30 accepted
+                    queries.
                   </p>
                 </details>
-              </figcaption>
-            </figure>
-            <p id="threshold-context" class="control-help"></p>
-            <p class="research-caution">
-              Exploratory replay · no validated safe cutoff
-            </p>
-            <details class="reading-details">
-              <summary>Validation criteria and limits</summary>
+              </div>
+            </div>
+          </section>
+        </details>
+        <details class="study-depth" name="research-depth" id="reproduce-study">
+          <summary>
+            <span class="depth-number">04</span
+            ><span
+              ><strong>Check the methods and reproduce the work</strong
+              ><small
+                >Frozen protocols, source revisions, raw outputs and
+                code.</small
+              ></span
+            ><span class="depth-action">Open methods</span>
+          </summary>
+          <section id="evidence" class="wrap section">
+            <div class="section-intro wide">
+              <p class="section-no">Code and evidence</p>
+              <h2>Reproduce the experiment</h2>
               <p>
-                This replay uses the same 98 queries for exploration. No
-                registered score-and-margin threshold met the validation
-                criteria of 20% or 50% error with at least 30 accepted queries.
+                The code, protocols, saved predictions, and numerical reports
+                are public. This explorer replays them in your browser; it makes
+                no model or API calls.
               </p>
-            </details>
-          </div>
-        </div>
-      </section>
-      <section id="evidence" class="wrap section">
-        <div class="section-intro wide">
-          <p class="section-no">Code and evidence</p>
-          <h2>Reproduce the experiment</h2>
-          <p>
-            The code, protocols, saved predictions, and numerical reports are
-            public. This explorer replays them in your browser; it makes no
-            model or API calls.
-          </p>
-        </div>
-        <div class="evidence-grid">
-          <div>
-            <h3>What ran</h3>
-            <dl class="specs">
+            </div>
+            <div class="evidence-grid">
               <div>
-                <dt>Dataset</dt>
-                <dd>STaRK-Prime · 129,375 candidates</dd>
+                <h3>What ran</h3>
+                <dl class="specs">
+                  <div>
+                    <dt>Dataset</dt>
+                    <dd>STaRK-Prime · 129,375 candidates</dd>
+                  </div>
+                  <div>
+                    <dt>Dense encoder</dt>
+                    <dd>BGE-small-en-v1.5 · 512 tokens</dd>
+                  </div>
+                  <div>
+                    <dt>Lexical control</dt>
+                    <dd>BM25 · matched span / full text</dd>
+                  </div>
+                  <div>
+                    <dt>Fusion</dt>
+                    <dd>Equal-weight RRF · top 100 · k = 60</dd>
+                  </div>
+                  <div>
+                    <dt>Splits</dt>
+                    <dd>2,000 train · 2,241 val · 2,801 test · 98 human</dd>
+                  </div>
+                </dl>
+                <details>
+                  <summary>Scope and limitations</summary>
+                  <p>
+                    This is an independent exploratory reproduction, not a
+                    reproduction of the paper’s full system. Full-context fusion
+                    was added after the first controls, without a fresh
+                    confirmatory holdout. The human set is small and curated.
+                    Dense input truncation affects 9,448 candidate descriptions
+                    (7.30%). Confidence estimates concern top-1 benchmark
+                    correctness, not Recall@20 or clinical safety.
+                  </p>
+                </details>
+                <details>
+                  <summary>Dataset, model, and source revisions</summary>
+                  <div id="provenance"></div>
+                </details>
               </div>
-              <div>
-                <dt>Dense encoder</dt>
-                <dd>BGE-small-en-v1.5 · 512 tokens</dd>
+              <div class="downloads">
+                <a
+                  href="https://github.com/Harsh23Kashyap/stark-prime-retrieval-study"
+                  ><span
+                    ><b>Research repository</b
+                    ><small
+                      >All code, protocols, saved results, and website
+                      source</small
+                    ></span
+                  ><span aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
+                ><a href="./downloads/source.zip" download
+                  ><span
+                    ><b>Research source bundle</b
+                    ><small>Code and reports · ZIP</small></span
+                  ><span aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 4v16M5 13l7 7 7-7" /></svg></span></a
+                ><a href="./downloads/research-data.json" download
+                  ><span
+                    ><b>Explorer data</b
+                    ><small
+                      >98 queries · five methods · top-20 rankings · JSON</small
+                    ></span
+                  ><span aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 4v16M5 13l7 7 7-7" /></svg></span></a
+                ><a href="./downloads/retrieval-controls.md"
+                  ><span
+                    ><b>Retrieval controls</b
+                    ><small
+                      >Methods, paired intervals, and failure cases</small
+                    ></span
+                  ><span aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
+                ><a href="./downloads/protocol.md"
+                  ><span
+                    ><b>Original study protocol</b
+                    ><small
+                      >Evaluation, calibration, and abstention rules</small
+                    ></span
+                  ><span aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
+                ><a href="./downloads/findings.md"
+                  ><span
+                    ><b>Findings & limitations</b
+                    ><small>Numerical results with interpretation</small></span
+                  ><span aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 19 19 5M5 5h14v14" /></svg></span
+                ></a>
               </div>
-              <div>
-                <dt>Lexical control</dt>
-                <dd>BM25 · matched span / full text</dd>
-              </div>
-              <div>
-                <dt>Fusion</dt>
-                <dd>Equal-weight RRF · top 100 · k = 60</dd>
-              </div>
-              <div>
-                <dt>Splits</dt>
-                <dd>2,000 train · 2,241 val · 2,801 test · 98 human</dd>
-              </div>
-            </dl>
-            <details>
-              <summary>Scope and limitations</summary>
-              <p>
-                This is an independent exploratory reproduction, not a
-                reproduction of the paper’s full system. Full-context fusion was
-                added after the first controls, without a fresh confirmatory
-                holdout. The human set is small and curated. Dense input
-                truncation affects 9,448 candidate descriptions (7.30%).
-                Confidence estimates concern top-1 benchmark correctness, not
-                Recall@20 or clinical safety.
-              </p>
-            </details>
-            <details>
-              <summary>Dataset, model, and source revisions</summary>
-              <div id="provenance"></div>
-            </details>
-          </div>
-          <div class="downloads">
-            <a
-              href="https://github.com/Harsh23Kashyap/stark-prime-retrieval-study"
-              ><span
-                ><b>Research repository</b
-                ><small
-                  >All code, protocols, saved results, and website source</small
-                ></span
-              ><span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
-            ><a href="./downloads/source.zip" download
-              ><span
-                ><b>Research source bundle</b
-                ><small>Code and reports · ZIP</small></span
-              ><span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 4v16M5 13l7 7 7-7" /></svg></span></a
-            ><a href="./downloads/research-data.json" download
-              ><span
-                ><b>Explorer data</b
-                ><small
-                  >98 queries · five methods · top-20 rankings · JSON</small
-                ></span
-              ><span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 4v16M5 13l7 7 7-7" /></svg></span></a
-            ><a href="./downloads/retrieval-controls.md"
-              ><span
-                ><b>Retrieval controls</b
-                ><small
-                  >Methods, paired intervals, and failure cases</small
-                ></span
-              ><span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
-            ><a href="./downloads/protocol.md"
-              ><span
-                ><b>Original study protocol</b
-                ><small
-                  >Evaluation, calibration, and abstention rules</small
-                ></span
-              ><span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
-            ><a href="./downloads/findings.md"
-              ><span
-                ><b>Findings & limitations</b
-                ><small>Numerical results with interpretation</small></span
-              ><span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" /></svg></span
-            ></a>
-          </div>
-        </div>
+            </div>
+          </section>
+        </details>
       </section>
       <section class="wrap contact section">
         <p class="section-no">An experiment to try next</p>
         <h2>Test new human questions</h2>
         <div class="contact-bottom">
           <p>
-            The frozen router has now been checked on a new local synthetic cohort.
-            Genuinely new human questions, independent intent labels and measured
-            review utility remain unrun. A bounded next contribution would build
-            and evaluate that cohort under guidance.
+            The frozen router has now been checked on a new local synthetic
+            cohort. Genuinely new human questions, independent intent labels and
+            measured review utility remain unrun. A bounded next contribution
+            would build and evaluate that cohort under guidance.
           </p>
           <a
             class="button primary"
@@ -6617,7 +6858,7 @@ h1 em { font-weight: 400; color: var(--accent); }
 </script>
 
     <script type="module" src="./lab.js?v=7ee4533e3f65" integrity="sha256-fuRTPj9lN7HKANiprFS1b44O8VBqJLpiriJSHuLYsH8=" crossorigin="anonymous"></script>
-    <script type="module" src="./app.js?v=9fbc8bf53b76" integrity="sha256-n7yL9Tt2NU9tFNR3/J3BsVPpfPDi7cic0QnFHMxRzeU=" crossorigin="anonymous"></script>
+    <script type="module" src="./app.js?v=16f3c8a3430d" integrity="sha256-FvPIo0MNHhsr3H2RCDi4HpVA2sgHWouqNXxhflqWeuI=" crossorigin="anonymous"></script>
     <script type="module" src="./review.js?v=3364c78d0e9d" integrity="sha256-M2THjQ6dC7D+xN89J4Lr6EanMm4IvX1uVHdlewdPEtQ=" crossorigin="anonymous"></script>
   </body>
 </html>

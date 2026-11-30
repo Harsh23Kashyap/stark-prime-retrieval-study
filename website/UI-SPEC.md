@@ -29,3 +29,11 @@ User-started finite four-step sequence: read question,match phrase,compare ranks
 Acceptance: actual native interactions at desktop/tablet/phone,light/dark,200%text,keyboard,empty/retry,manual override,decision persistence/export,editor/source/Cancel restoration and reduced motion. Whole-document axe retains incomplete checks. Spoken screen-reader and first official hosted mobile/desktop performance remain separate gates. Design targets30 seconds to understand and90 seconds to inspect are unmeasured goals.
 
 Unslop credit: Damir Sokolovsky (@heydamir),https://github.com/heydamir/unslop,CC BY4.0,revision620163eedb3529d9cd23a3994ed8d287d06f760d. UI/Clean Slop/Humanizer apply to the new work without removing uncertainty or Codex attribution. Established notebook fonts/palette win over conflicting generic style recipes.
+
+## Professor-facing reading order
+
+The opening now answers three questions before asking for a long read: what fails, what was measured, and what can the visitor inspect? The selected human example shows a protein question whose fusion result is a disease. The adjacent 512-query synthetic result is a separately labeled cohort: 75 to 79 correct first answers, four fixes and no regressions versus fusion, with uncertainty against lexical controls visible at the top.
+
+The default page then offers four ordered disclosures: review a query; compare the new five-method experiment; explore the original human-query study; inspect reproduction material. One top-level section opens at a time. Native fragment links reveal their containing section, and the existing query links continue to open the original explorer. Hidden content remains in the document and source download. The primary skip link opens and focuses the review region. Source-editor cancellation restores the overview and working listeners.
+
+Measured default reading length at 1200px is 1,895px versus the previous published 12,578px; at 390px it is 2,951px versus 19,180px. This measures page geometry, not professor attention or usability. At the tested 390×648 frame, the complete primary action fits between y=556 and y=604. New native checks and explicit incomplete accessibility checks are recorded in reading-verification.json. Original research results, seals and experimental claims are unchanged.

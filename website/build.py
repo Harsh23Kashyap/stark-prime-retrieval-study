@@ -17,7 +17,8 @@ html = html.replace(
     "/* STYLES */",
     (ROOT / "style.css").read_text()
     + (ROOT / "lab.css").read_text()
-    + (ROOT / "review.css").read_text(),
+    + (ROOT / "review.css").read_text()
+    + (ROOT / "reading.css").read_text(),
 )
 data = json.loads((ROOT / "dist/research-data.json").read_text())
 colors = {
@@ -103,16 +104,19 @@ review = (
         + "</tbody></table>",
     )
 )
-html = html.replace("<!-- REVIEW_DESK -->", review)
+review_desk, pilot_marker, pilot_body = review.partition('<section\n  id="pilot-result"')
+assert pilot_marker, "Keep the review workspace and experiment result independently reachable"
+html = html.replace("<!-- REVIEW_DESK -->", review_desk)
+html = html.replace("<!-- PILOT_RESULT -->", pilot_marker + pilot_body)
 html = html.replace("LAB_VERSION", hashlib.sha256((ROOT / "lab.js").read_bytes()).hexdigest()[:12])
 
 editor = (ROOT / "editor.html").read_text()
 html = html.replace("<!-- EDITOR -->", editor)
 (ROOT / "dist").mkdir(exist_ok=True)
 versions = {}
-for name in ("app.js", "analysis.mjs", "lab.js", "motion.js", "review.js", "review-model.mjs"):
+for name in ("app.js", "analysis.mjs", "lab.js", "motion.js", "review.js", "review-model.mjs", "reading.js"):
     (ROOT / "dist" / name).write_text((ROOT / name).read_text())
-for name in ("analysis.mjs", "motion.js", "review-model.mjs", "app.js", "lab.js", "review.js"):
+for name in ("analysis.mjs", "motion.js", "review-model.mjs", "reading.js", "app.js", "lab.js", "review.js"):
     code = (ROOT / name).read_text()
     if name == "review.js":
         data_version = hashlib.sha256((ROOT / "dist/review-data.json").read_bytes()).hexdigest()[

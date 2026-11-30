@@ -29,7 +29,7 @@
     </style>
   </head>
   <body>
-    <a class="skip" href="#explorer">Skip to query explorer</a>
+    <a class="skip" href="#review-desk">Skip to query review</a>
     <main id="ui-content">
       <header class="masthead wrap">
         <a class="wordmark" href="#"
@@ -37,7 +37,8 @@
         >
         <nav aria-label="Main">
           <a href="#review-desk">Review queue</a
-          ><a href="#explorer">Explore queries</a><a href="#results">Results</a
+          ><a href="#pilot-controls">New result</a
+          ><a href="#original-study">Original study</a
           ><a href="#evidence">Evidence</a
           ><button data-motion-toggle aria-pressed="false">Pause motion</button
           ><button
@@ -51,12 +52,20 @@
       </header>
       <section class="hero wrap" aria-labelledby="headline">
         <div class="hero-copy">
-          <h1 id="headline">Trace a retrieval<br />decision</h1>
+          <h1 id="headline">A related result<br />can still be wrong.</h1>
           <p class="lead">
-            A related entity can still miss the question. Compare saved candidate
-            orders, inspect the source evidence, and export a review another
-            researcher can follow. A new 512-query check keeps the small gain
-            and its strongest controls in view.
+            A question asks for a protein. Search ranks a disease first. Can a
+            simple answer-type rule fix that mismatch without losing good
+            answers?
+          </p>
+          <p class="hero-finding">
+            <strong>75 → 79 <span>/ 512</span></strong>
+            <span>correct first answers on an unused synthetic cohort</span>
+          </p>
+          <p class="hero-limit">
+            Four fixes, no regressions versus fusion. The advantage over lexical
+            controls remains uncertain. Saved benchmark results, not clinical
+            guidance.
           </p>
           <div class="actions">
             <a class="button primary" href="#review-desk"
@@ -73,8 +82,8 @@
                   aria-hidden="true"
                 >
                   <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
-            ><a class="text-link" href="#findings"
-              >See two examples
+            ><a class="text-link" href="#pilot-controls"
+              >Compare all five methods
               <span aria-hidden="true"
                 ><svg
                   class="ui-icon"
@@ -100,7 +109,7 @@
         </div>
         <figure class="route-hero">
           <div class="route-hero-top">
-            <span>A route through query 40</span
+            <span>Selected human example · query 40</span
             ><button
               data-replay="hero-route-scene"
               aria-label="Replay the retrieval explanation"
@@ -260,677 +269,730 @@
           </figcaption>
         </figure>
       </section>
-      <div class="wrap finding-strip">
-        <p>
-          <span class="big-number">+10.08<span>pp</span></span
-          ><span
-            >Human Recall@20 vs dense<br /><small>45.65% vs 35.58%</small></span
-          >
-        </p>
-        <p>
-          21 of 98 first answers correct<br /><span
-            >Full-text fusion on the human split</span
-          >
-        </p>
-        <a href="#results"
-          >See the comparison
-          <svg
-            class="ui-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 19 19 5M5 5h14v14" /></svg
-        ></a>
-      </div>
-      <!-- REVIEW_DESK -->
-      <!-- ROUTING_LAB -->
-      <section
-        class="wrap section original-atlas"
-        aria-labelledby="atlas-heading"
-      >
-        <div>
-          <p class="section-no">Original retrieval comparison</p>
-          <h2 id="atlas-heading">More recall, different first answers</h2>
+      <section class="wrap reading-path" aria-labelledby="reading-heading">
+        <div class="reading-intro">
+          <h2 id="reading-heading">Inspect the evidence</h2>
           <p>
-            Dense search versus full-text fusion: five first answers fixed, one
-            regressed, sixteen stayed correct. Select any question to inspect
-            the original evidence.
+            Start with one query. Open the experimental record when you want the
+            detail.
           </p>
         </div>
-        <figure class="outcome-figure">
-          <div class="figure-top">
-            <span class="map-heading">The query atlas</span
+        <details class="study-depth" name="research-depth" id="review-tool">
+          <summary>
+            <span class="depth-number">01</span
             ><span
-              >Dense
-              <svg
-                class="ui-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h16M13 5l7 7-7 7" />
-              </svg>
-              full-text fusion</span
-            >
-          </div>
-          <div id="outcome-map" role="group" aria-label="Query outcomes">
-            <p class="loading">Loading saved results…</p>
-          </div>
-          <figcaption>
-            <div class="legend">
-              <span><i class="swatch fixed"></i>5 fixed</span
-              ><span><i class="swatch regressed"></i>1 regressed</span
-              ><span><i class="swatch both_right"></i>16 stay correct</span
-              ><span><i class="swatch both_wrong"></i>76 stay wrong</span>
-            </div>
-            <p>
-              98 questions. One tile per question. Select any tile to inspect
-              its answers.
-            </p>
-          </figcaption>
-          <div class="figure-foot">
-            <span>Hit@1 outcomes · benchmark labels</span
-            ><span>Human split, n = 98</span>
-          </div>
-        </figure>
-      </section>
-      <section id="findings" class="wrap section">
-        <div class="section-intro">
-          <p class="section-no">Two examples</p>
-          <h2>Related entities,<br />different answer types</h2>
-          <p>
-            Both queries ask for a protein or gene. One method returns a related
-            function or disease instead. An answer-type check is a possible next
-            experiment.
-          </p>
-        </div>
-        <div class="case-studies">
-          <article class="case-fixed">
-            <div class="case-caption">
-              <span class="status fixed">Fixed by fusion</span
-              ><span>Query 35</span>
-            </div>
-            <h3>Query 35: retrieving the gene</h3>
-            <p class="question">
-              “What's an example of a gene that is part of the RNA recognition
-              motif family and is involved in transcription coactivator
-              activity?”
-            </p>
-            <div class="answer-pair">
-              <div>
-                <span>Dense · incorrect</span
-                ><button class="node-link" data-node="55462">
-                  transcription coactivator activity
-                  <svg
-                    class="ui-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 19 19 5M5 5h14v14" />
-                  </svg></button
-                ><small>Molecular function</small>
-              </div>
-              <span class="pair-arrow" aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4 12h16M13 5l7 7-7 7" /></svg
-              ></span>
-              <div>
-                <span>Fusion · correct</span
-                ><button class="node-link" data-node="2257">
-                  RBPMS
-                  <svg
-                    class="ui-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 19 19 5M5 5h14v14" />
-                  </svg></button
-                ><small>Gene / protein</small>
-              </div>
-            </div>
-            <p class="case-note">
-              The released graph connects these entities through an “interacts
-              with” edge. Fusion retrieves the gene asked for.
-            </p>
-            <a class="text-link" href="#q=35&left=dense&right=rrf_full"
-              >Inspect query 35
-              <svg
-                class="ui-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h16M13 5l7 7-7 7" /></svg
-            ></a>
-          </article>
-          <article class="case-regressed">
-            <div class="case-caption">
-              <span class="status regressed">Regressed under fusion</span
-              ><span>Query 40</span>
-            </div>
-            <h3>Query 40: losing the protein</h3>
-            <p class="question">
-              “Hermansky-Pudlak syndrome is associated with what protein?”
-            </p>
-            <div class="answer-pair">
-              <div>
-                <span>Dense · correct</span
-                ><button class="node-link" data-node="7437">
-                  HPS5
-                  <svg
-                    class="ui-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 19 19 5M5 5h14v14" />
-                  </svg></button
-                ><small>Gene / protein</small>
-              </div>
-              <span class="pair-arrow" aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4 12h16M13 5l7 7-7 7" /></svg
-              ></span>
-              <div>
-                <span>Fusion · incorrect</span
-                ><button class="node-link" data-node="27618">
-                  Hermansky-Pudlak syndrome
-                  <svg
-                    class="ui-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 19 19 5M5 5h14v14" />
-                  </svg></button
-                ><small>Disease</small>
-              </div>
-            </div>
-            <p class="case-note">
-              An “associated with” edge connects HPS5 and the syndrome.
-              Relatedness alone does not identify the requested answer.
-            </p>
-            <a class="text-link" href="#q=40&left=dense&right=rrf_full"
-              >Inspect query 40
-              <svg
-                class="ui-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h16M13 5l7 7-7 7" /></svg
-            ></a>
-          </article>
-        </div>
-        <p class="footnote">
-          Graph edges are verified dataset context for inspection. None of the
-          five retrievers uses graph traversal. These are selected cases, not an
-          estimate of how often answer-type errors occur.
-        </p>
-      </section>
-      <section id="explorer" class="explorer-section section">
-        <div class="wrap">
-          <div class="section-intro wide">
-            <p class="section-no">Query explorer</p>
-            <h2>Compare the rankings</h2>
-            <p>
-              Compare any two methods across every human query. Open an entity
-              to read its source description and, where available, inspect a
-              sample of its graph neighbors.
-            </p>
-          </div>
-          <div id="load-error" role="alert" hidden></div>
-          <div class="explorer-controls">
-            <label
-              >Left method<select
-                id="left-method"
-                aria-label="Left method"
-              ></select></label
-            ><label
-              >Right method<select
-                id="right-method"
-                aria-label="Right method"
-              ></select></label
-            ><label class="search-label"
-              >Search queries<input
-                id="search"
-                type="search"
-                placeholder="Query, entity, or ID"
-                autocomplete="off" /></label
-            ><label
-              >Top-1 outcome<select id="outcome-filter">
-                <option value="all">All outcomes</option>
-                <option value="fixed">Right fixes left</option>
-                <option value="regressed">Right loses left</option>
-                <option value="both_wrong">Both incorrect</option>
-                <option value="both_right">Both correct</option>
-              </select></label
-            >
-          </div>
-          <div class="explorer-layout">
-            <aside class="query-sidebar" role="region" aria-label="Queries">
-              <div class="list-heading">
-                <span id="query-count" aria-live="polite">Loading queries</span
-                ><button id="reset-filters" class="plain">Reset</button>
-              </div>
-              <a class="text-link" href="#query-detail"
-                >Skip to selected rankings</a
-              >
-              <div id="query-list" class="query-list"></div>
-            </aside>
-            <p
-              id="query-status"
-              class="sr-only"
-              role="status"
-              aria-atomic="true"
-            ></p>
-            <article
-              id="query-detail"
-              class="query-detail"
-              aria-label="Selected query rankings"
-              tabindex="-1"
-            >
-              <p class="loading">Loading the saved experiment…</p>
-            </article>
-          </div>
-          <details class="reading-details">
-            <summary>How to read these rankings</summary>
-            <p class="footnote">
-              “Correct” means the released benchmark includes that entity as an
-              answer. Rankings are saved experiment outputs, not live search or
-              medical guidance. Raw scores are method-specific and should not be
-              compared across methods.
-            </p>
-          </details>
-        </div>
-      </section>
-      <section id="results" class="wrap section">
-        <div class="section-intro">
-          <p class="section-no">Retrieval results</p>
-          <h2>Better recall, mixed<br />first answers</h2>
-          <p>
-            Full-text fusion leads these five methods on human Recall@20.
-            Full-text BM25 has the highest human Hit@1: 22 correct answers,
-            compared with fusion’s 21.
-          </p>
-        </div>
-        <div class="results-layout">
-          <div class="results-chart">
-            <div class="chart-controls">
-              <label
-                >Evaluation split<select id="split">
-                  <option value="human">Human · 98 queries</option>
-                  <option value="test">Synthetic test · 2,801 queries</option>
-                </select></label
-              ><label
-                >Metric<select id="metric">
-                  <option value="recall20">Recall@20</option>
-                  <option value="hit1">Hit@1</option>
-                  <option value="mrr20">MRR@20</option>
-                </select></label
-              >
-            </div>
-            <div id="metric-chart" aria-live="polite"></div>
-            <p class="footnote" id="metric-description"></p>
-          </div>
-          <aside class="result-note" role="region" aria-label="Recall interval">
-            <span class="note-index">95% interval for the recall gain</span>
-            <p class="interval">+2.80 to +17.74 pp</p>
-            <p>
-              Exploratory paired 95% bootstrap interval for the human Recall@20
-              gain of full-text fusion over dense search.
-            </p>
-            <p>
-              Fusion’s advantage over full-text BM25 is less certain: that
-              paired interval crosses zero. The human set has only 98 questions.
-            </p>
-            <a class="text-link" href="./downloads/retrieval-controls.md"
-              >Read controls & intervals
-              <svg
-                class="ui-icon"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5h14v14" /></svg
-            ></a>
-          </aside>
-        </div>
-        <div class="diagnostic-block">
-          <div class="plot-heading">
+              ><strong>Review a query and its source evidence</strong
+              ><small
+                >Compare candidate orders, leave a decision, export a
+                review.</small
+              ></span
+            ><span class="depth-action">Open workspace</span>
+          </summary>
+          <!-- REVIEW_DESK -->
+        </details>
+        <details class="study-depth" name="research-depth" id="pilot-controls">
+          <summary>
+            <span class="depth-number">02</span
+            ><span
+              ><strong>Compare the new 512-query experiment</strong
+              ><small
+                >Five controls, four changed outcomes, uncertainty and
+                limits.</small
+              ></span
+            ><span class="depth-action">Read results</span>
+          </summary>
+          <!-- PILOT_RESULT -->
+        </details>
+        <details class="study-depth" name="research-depth" id="original-study">
+          <summary>
+            <span class="depth-number">03</span
+            ><span
+              ><strong>Explore the original 98 human questions</strong
+              ><small
+                >Routing sandbox, examples, rankings and calibration
+                diagnostics.</small
+              ></span
+            ><span class="depth-action">Explore study</span>
+          </summary>
+          <!-- ROUTING_LAB -->
+          <section
+            class="wrap section original-atlas"
+            aria-labelledby="atlas-heading"
+          >
             <div>
-              <h3>Where does recall change?</h3>
+              <p class="section-no">Original retrieval comparison</p>
+              <h2 id="atlas-heading">More recall, different first answers</h2>
               <p>
-                Each point is one human query, sorted by its change in Recall@20
+                Dense search versus full-text fusion: five first answers fixed,
+                one regressed, sixteen stayed correct. Select any question to
+                inspect the original evidence.
               </p>
             </div>
-            <label
-              >Compare with dense<select id="change-method"></select
-            ></label>
-          </div>
-          <div id="recall-deltas" class="svg-chart"></div>
-          <p id="delta-summary" class="plot-caption" aria-live="polite"></p>
-          <p class="footnote">
-            Select a point to inspect the query. These per-query changes concern
-            Recall@20; the hero map concerns top-1 correctness.
-          </p>
-        </div>
-      </section>
-      <section id="confidence" class="wrap section confidence-section">
-        <div class="section-intro">
-          <p class="section-no">Confidence and abstention</p>
-          <h2>Which answers<br />should we keep?</h2>
-          <p id="confidence-intro">
-            Compare predicted correctness with observed answers, then see what
-            happens when lower-confidence answers are excluded.
-          </p>
-        </div>
-        <div class="diagnostic-toolbar">
-          <label
-            >Confidence model<select id="confidence-method"></select
-          ></label>
-          <p>Trained on synthetic queries · evaluated on 98 human questions</p>
-        </div>
-        <div class="confidence-layout">
-          <div>
-            <div class="confidence-figures" id="confidence-figures"></div>
-            <figure class="calibration-figure">
-              <h3>Prediction versus observation</h3>
-              <div id="calibration-chart" class="svg-chart" role="region" aria-label="Calibration plot" tabindex="0"></div>
-              <figcaption
-                id="calibration-caption"
-                class="plot-caption"
-              ></figcaption>
+            <figure class="outcome-figure">
+              <div class="figure-top">
+                <span class="map-heading">The query atlas</span
+                ><span
+                  >Dense
+                  <svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16M13 5l7 7-7 7" />
+                  </svg>
+                  full-text fusion</span
+                >
+              </div>
+              <div id="outcome-map" role="group" aria-label="Query outcomes">
+                <p class="loading">Loading saved results…</p>
+              </div>
+              <figcaption>
+                <div class="legend">
+                  <span><i class="swatch fixed"></i>5 fixed</span
+                  ><span><i class="swatch regressed"></i>1 regressed</span
+                  ><span><i class="swatch both_right"></i>16 stay correct</span
+                  ><span><i class="swatch both_wrong"></i>76 stay wrong</span>
+                </div>
+                <p>
+                  98 questions. One tile per question. Select any tile to
+                  inspect its answers.
+                </p>
+              </figcaption>
+              <div class="figure-foot">
+                <span>Hit@1 outcomes · benchmark labels</span
+                ><span>Human split, n = 98</span>
+              </div>
             </figure>
-            <details class="chart-data">
-              <summary>Read calibration values as a table</summary>
-              <div id="calibration-table" class="table-scroll"></div>
-            </details>
-          </div>
-          <div class="threshold-panel">
-            <div class="panel-heading">
-              <h3>Keep higher-confidence answers</h3>
-              <span>Human split · 98 queries</span>
+          </section>
+          <section id="findings" class="wrap section">
+            <div class="section-intro">
+              <p class="section-no">Two examples</p>
+              <h2>Related entities,<br />different answer types</h2>
+              <p>
+                Both queries ask for a protein or gene. One method returns a
+                related function or disease instead. An answer-type check is a
+                possible next experiment.
+              </p>
             </div>
-            <p class="control-help">
-              Raise the cutoff to keep fewer answers. The graph shows whether
-              accuracy improves as coverage falls.
+            <div class="case-studies">
+              <article class="case-fixed">
+                <div class="case-caption">
+                  <span class="status fixed">Fixed by fusion</span
+                  ><span>Query 35</span>
+                </div>
+                <h3>Query 35: retrieving the gene</h3>
+                <p class="question">
+                  “What's an example of a gene that is part of the RNA
+                  recognition motif family and is involved in transcription
+                  coactivator activity?”
+                </p>
+                <div class="answer-pair">
+                  <div>
+                    <span>Dense · incorrect</span
+                    ><button class="node-link" data-node="55462">
+                      transcription coactivator activity
+                      <svg
+                        class="ui-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 19 19 5M5 5h14v14" />
+                      </svg></button
+                    ><small>Molecular function</small>
+                  </div>
+                  <span class="pair-arrow" aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 12h16M13 5l7 7-7 7" /></svg
+                  ></span>
+                  <div>
+                    <span>Fusion · correct</span
+                    ><button class="node-link" data-node="2257">
+                      RBPMS
+                      <svg
+                        class="ui-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 19 19 5M5 5h14v14" />
+                      </svg></button
+                    ><small>Gene / protein</small>
+                  </div>
+                </div>
+                <p class="case-note">
+                  The released graph connects these entities through an
+                  “interacts with” edge. Fusion retrieves the gene asked for.
+                </p>
+                <a class="text-link" href="#q=35&left=dense&right=rrf_full"
+                  >Inspect query 35
+                  <svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16M13 5l7 7-7 7" /></svg
+                ></a>
+              </article>
+              <article class="case-regressed">
+                <div class="case-caption">
+                  <span class="status regressed">Regressed under fusion</span
+                  ><span>Query 40</span>
+                </div>
+                <h3>Query 40: losing the protein</h3>
+                <p class="question">
+                  “Hermansky-Pudlak syndrome is associated with what protein?”
+                </p>
+                <div class="answer-pair">
+                  <div>
+                    <span>Dense · correct</span
+                    ><button class="node-link" data-node="7437">
+                      HPS5
+                      <svg
+                        class="ui-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 19 19 5M5 5h14v14" />
+                      </svg></button
+                    ><small>Gene / protein</small>
+                  </div>
+                  <span class="pair-arrow" aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 12h16M13 5l7 7-7 7" /></svg
+                  ></span>
+                  <div>
+                    <span>Fusion · incorrect</span
+                    ><button class="node-link" data-node="27618">
+                      Hermansky-Pudlak syndrome
+                      <svg
+                        class="ui-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 19 19 5M5 5h14v14" />
+                      </svg></button
+                    ><small>Disease</small>
+                  </div>
+                </div>
+                <p class="case-note">
+                  An “associated with” edge connects HPS5 and the syndrome.
+                  Relatedness alone does not identify the requested answer.
+                </p>
+                <a class="text-link" href="#q=40&left=dense&right=rrf_full"
+                  >Inspect query 40
+                  <svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 12h16M13 5l7 7-7 7" /></svg
+                ></a>
+              </article>
+            </div>
+            <p class="footnote">
+              Graph edges are verified dataset context for inspection. None of
+              the five retrievers uses graph traversal. These are selected
+              cases, not an estimate of how often answer-type errors occur.
             </p>
-            <label for="threshold"
-              >Minimum predicted correctness
-              <output id="threshold-value" for="threshold">0%</output></label
-            >
-            <input
-              id="threshold"
-              type="range"
-              min="0"
-              max="20"
-              value="0"
-              step="0.1"
-            />
-            <div class="range-labels">
-              <span>Keep all</span><span id="threshold-range"></span>
+          </section>
+          <section id="explorer" class="explorer-section section">
+            <div class="wrap">
+              <div class="section-intro wide">
+                <p class="section-no">Query explorer</p>
+                <h2>Compare the rankings</h2>
+                <p>
+                  Compare any two methods across every human query. Open an
+                  entity to read its source description and, where available,
+                  inspect a sample of its graph neighbors.
+                </p>
+              </div>
+              <div id="load-error" role="alert" hidden></div>
+              <div class="explorer-controls">
+                <label
+                  >Left method<select
+                    id="left-method"
+                    aria-label="Left method"
+                  ></select></label
+                ><label
+                  >Right method<select
+                    id="right-method"
+                    aria-label="Right method"
+                  ></select></label
+                ><label class="search-label"
+                  >Search queries<input
+                    id="search"
+                    type="search"
+                    placeholder="Query, entity, or ID"
+                    autocomplete="off" /></label
+                ><label
+                  >Top-1 outcome<select id="outcome-filter">
+                    <option value="all">All outcomes</option>
+                    <option value="fixed">Right fixes left</option>
+                    <option value="regressed">Right loses left</option>
+                    <option value="both_wrong">Both incorrect</option>
+                    <option value="both_right">Both correct</option>
+                  </select></label
+                >
+              </div>
+              <div class="explorer-layout">
+                <aside class="query-sidebar" role="region" aria-label="Queries">
+                  <div class="list-heading">
+                    <span id="query-count" aria-live="polite"
+                      >Loading queries</span
+                    ><button id="reset-filters" class="plain">Reset</button>
+                  </div>
+                  <a class="text-link" href="#query-detail"
+                    >Skip to selected rankings</a
+                  >
+                  <div id="query-list" class="query-list"></div>
+                </aside>
+                <p
+                  id="query-status"
+                  class="sr-only"
+                  role="status"
+                  aria-atomic="true"
+                ></p>
+                <article
+                  id="query-detail"
+                  class="query-detail"
+                  aria-label="Selected query rankings"
+                  tabindex="-1"
+                >
+                  <p class="loading">Loading the saved experiment…</p>
+                </article>
+              </div>
+              <details class="reading-details">
+                <summary>How to read these rankings</summary>
+                <p class="footnote">
+                  “Correct” means the released benchmark includes that entity as
+                  an answer. Rankings are saved experiment outputs, not live
+                  search or medical guidance. Raw scores are method-specific and
+                  should not be compared across methods.
+                </p>
+              </details>
             </div>
-            <p id="confidence-range" class="plot-caption"></p>
-            <div id="threshold-result" aria-live="polite"></div>
-            <figure>
-              <div id="coverage-chart" class="svg-chart"></div>
-              <figcaption class="plot-caption">
-                Move the cutoff to compare accuracy with the share of answers
-                kept. The dashed line shows accuracy with all 98 answers.
-                <details class="reading-details">
-                  <summary>Read the coverage plot</summary>
+          </section>
+          <section id="results" class="wrap section">
+            <div class="section-intro">
+              <p class="section-no">Retrieval results</p>
+              <h2>Better recall, mixed<br />first answers</h2>
+              <p>
+                Full-text fusion leads these five methods on human Recall@20.
+                Full-text BM25 has the highest human Hit@1: 22 correct answers,
+                compared with fusion’s 21.
+              </p>
+            </div>
+            <div class="results-layout">
+              <div class="results-chart">
+                <div class="chart-controls">
+                  <label
+                    >Evaluation split<select id="split">
+                      <option value="human">Human · 98 queries</option>
+                      <option value="test">
+                        Synthetic test · 2,801 queries
+                      </option>
+                    </select></label
+                  ><label
+                    >Metric<select id="metric">
+                      <option value="recall20">Recall@20</option>
+                      <option value="hit1">Hit@1</option>
+                      <option value="mrr20">MRR@20</option>
+                    </select></label
+                  >
+                </div>
+                <div id="metric-chart" aria-live="polite"></div>
+                <p class="footnote" id="metric-description"></p>
+              </div>
+              <aside
+                class="result-note"
+                role="region"
+                aria-label="Recall interval"
+              >
+                <span class="note-index">95% interval for the recall gain</span>
+                <p class="interval">+2.80 to +17.74 pp</p>
+                <p>
+                  Exploratory paired 95% bootstrap interval for the human
+                  Recall@20 gain of full-text fusion over dense search.
+                </p>
+                <p>
+                  Fusion’s advantage over full-text BM25 is less certain: that
+                  paired interval crosses zero. The human set has only 98
+                  questions.
+                </p>
+                <a class="text-link" href="./downloads/retrieval-controls.md"
+                  >Read controls & intervals
+                  <svg
+                    class="ui-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 19 19 5M5 5h14v14" /></svg
+                ></a>
+              </aside>
+            </div>
+            <div class="diagnostic-block">
+              <div class="plot-heading">
+                <div>
+                  <h3>Where does recall change?</h3>
                   <p>
-                    Coverage is the share of the 98 answers kept. Accuracy is
-                    measured at every distinct confidence cutoff. The marked
-                    point follows the slider.
+                    Each point is one human query, sorted by its change in
+                    Recall@20
+                  </p>
+                </div>
+                <label
+                  >Compare with dense<select id="change-method"></select
+                ></label>
+              </div>
+              <div id="recall-deltas" class="svg-chart"></div>
+              <p id="delta-summary" class="plot-caption" aria-live="polite"></p>
+              <p class="footnote">
+                Select a point to inspect the query. These per-query changes
+                concern Recall@20; the hero map concerns top-1 correctness.
+              </p>
+            </div>
+          </section>
+          <section id="confidence" class="wrap section confidence-section">
+            <div class="section-intro">
+              <p class="section-no">Confidence and abstention</p>
+              <h2>Which answers<br />should we keep?</h2>
+              <p id="confidence-intro">
+                Compare predicted correctness with observed answers, then see
+                what happens when lower-confidence answers are excluded.
+              </p>
+            </div>
+            <div class="diagnostic-toolbar">
+              <label
+                >Confidence model<select id="confidence-method"></select
+              ></label>
+              <p>
+                Trained on synthetic queries · evaluated on 98 human questions
+              </p>
+            </div>
+            <div class="confidence-layout">
+              <div>
+                <div class="confidence-figures" id="confidence-figures"></div>
+                <figure class="calibration-figure">
+                  <h3>Prediction versus observation</h3>
+                  <div
+                    id="calibration-chart"
+                    class="svg-chart"
+                    role="region"
+                    aria-label="Calibration plot"
+                    tabindex="0"
+                  ></div>
+                  <figcaption
+                    id="calibration-caption"
+                    class="plot-caption"
+                  ></figcaption>
+                </figure>
+                <details class="chart-data">
+                  <summary>Read calibration values as a table</summary>
+                  <div id="calibration-table" class="table-scroll"></div>
+                </details>
+              </div>
+              <div class="threshold-panel">
+                <div class="panel-heading">
+                  <h3>Keep higher-confidence answers</h3>
+                  <span>Human split · 98 queries</span>
+                </div>
+                <p class="control-help">
+                  Raise the cutoff to keep fewer answers. The graph shows
+                  whether accuracy improves as coverage falls.
+                </p>
+                <label for="threshold"
+                  >Minimum predicted correctness
+                  <output id="threshold-value" for="threshold"
+                    >0%</output
+                  ></label
+                >
+                <input
+                  id="threshold"
+                  type="range"
+                  min="0"
+                  max="20"
+                  value="0"
+                  step="0.1"
+                />
+                <div class="range-labels">
+                  <span>Keep all</span><span id="threshold-range"></span>
+                </div>
+                <p id="confidence-range" class="plot-caption"></p>
+                <div id="threshold-result" aria-live="polite"></div>
+                <figure>
+                  <div id="coverage-chart" class="svg-chart"></div>
+                  <figcaption class="plot-caption">
+                    Move the cutoff to compare accuracy with the share of
+                    answers kept. The dashed line shows accuracy with all 98
+                    answers.
+                    <details class="reading-details">
+                      <summary>Read the coverage plot</summary>
+                      <p>
+                        Coverage is the share of the 98 answers kept. Accuracy
+                        is measured at every distinct confidence cutoff. The
+                        marked point follows the slider.
+                      </p>
+                    </details>
+                  </figcaption>
+                </figure>
+                <p id="threshold-context" class="control-help"></p>
+                <p class="research-caution">
+                  Exploratory replay · no validated safe cutoff
+                </p>
+                <details class="reading-details">
+                  <summary>Validation criteria and limits</summary>
+                  <p>
+                    This replay uses the same 98 queries for exploration. No
+                    registered score-and-margin threshold met the validation
+                    criteria of 20% or 50% error with at least 30 accepted
+                    queries.
                   </p>
                 </details>
-              </figcaption>
-            </figure>
-            <p id="threshold-context" class="control-help"></p>
-            <p class="research-caution">
-              Exploratory replay · no validated safe cutoff
-            </p>
-            <details class="reading-details">
-              <summary>Validation criteria and limits</summary>
+              </div>
+            </div>
+          </section>
+        </details>
+        <details class="study-depth" name="research-depth" id="reproduce-study">
+          <summary>
+            <span class="depth-number">04</span
+            ><span
+              ><strong>Check the methods and reproduce the work</strong
+              ><small
+                >Frozen protocols, source revisions, raw outputs and
+                code.</small
+              ></span
+            ><span class="depth-action">Open methods</span>
+          </summary>
+          <section id="evidence" class="wrap section">
+            <div class="section-intro wide">
+              <p class="section-no">Code and evidence</p>
+              <h2>Reproduce the experiment</h2>
               <p>
-                This replay uses the same 98 queries for exploration. No
-                registered score-and-margin threshold met the validation
-                criteria of 20% or 50% error with at least 30 accepted queries.
+                The code, protocols, saved predictions, and numerical reports
+                are public. This explorer replays them in your browser; it makes
+                no model or API calls.
               </p>
-            </details>
-          </div>
-        </div>
-      </section>
-      <section id="evidence" class="wrap section">
-        <div class="section-intro wide">
-          <p class="section-no">Code and evidence</p>
-          <h2>Reproduce the experiment</h2>
-          <p>
-            The code, protocols, saved predictions, and numerical reports are
-            public. This explorer replays them in your browser; it makes no
-            model or API calls.
-          </p>
-        </div>
-        <div class="evidence-grid">
-          <div>
-            <h3>What ran</h3>
-            <dl class="specs">
+            </div>
+            <div class="evidence-grid">
               <div>
-                <dt>Dataset</dt>
-                <dd>STaRK-Prime · 129,375 candidates</dd>
+                <h3>What ran</h3>
+                <dl class="specs">
+                  <div>
+                    <dt>Dataset</dt>
+                    <dd>STaRK-Prime · 129,375 candidates</dd>
+                  </div>
+                  <div>
+                    <dt>Dense encoder</dt>
+                    <dd>BGE-small-en-v1.5 · 512 tokens</dd>
+                  </div>
+                  <div>
+                    <dt>Lexical control</dt>
+                    <dd>BM25 · matched span / full text</dd>
+                  </div>
+                  <div>
+                    <dt>Fusion</dt>
+                    <dd>Equal-weight RRF · top 100 · k = 60</dd>
+                  </div>
+                  <div>
+                    <dt>Splits</dt>
+                    <dd>2,000 train · 2,241 val · 2,801 test · 98 human</dd>
+                  </div>
+                </dl>
+                <details>
+                  <summary>Scope and limitations</summary>
+                  <p>
+                    This is an independent exploratory reproduction, not a
+                    reproduction of the paper’s full system. Full-context fusion
+                    was added after the first controls, without a fresh
+                    confirmatory holdout. The human set is small and curated.
+                    Dense input truncation affects 9,448 candidate descriptions
+                    (7.30%). Confidence estimates concern top-1 benchmark
+                    correctness, not Recall@20 or clinical safety.
+                  </p>
+                </details>
+                <details>
+                  <summary>Dataset, model, and source revisions</summary>
+                  <div id="provenance"></div>
+                </details>
               </div>
-              <div>
-                <dt>Dense encoder</dt>
-                <dd>BGE-small-en-v1.5 · 512 tokens</dd>
+              <div class="downloads">
+                <a
+                  href="https://github.com/Harsh23Kashyap/stark-prime-retrieval-study"
+                  ><span
+                    ><b>Research repository</b
+                    ><small
+                      >All code, protocols, saved results, and website
+                      source</small
+                    ></span
+                  ><span aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
+                ><a href="./downloads/source.zip" download
+                  ><span
+                    ><b>Research source bundle</b
+                    ><small>Code and reports · ZIP</small></span
+                  ><span aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 4v16M5 13l7 7 7-7" /></svg></span></a
+                ><a href="./downloads/research-data.json" download
+                  ><span
+                    ><b>Explorer data</b
+                    ><small
+                      >98 queries · five methods · top-20 rankings · JSON</small
+                    ></span
+                  ><span aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 4v16M5 13l7 7 7-7" /></svg></span></a
+                ><a href="./downloads/retrieval-controls.md"
+                  ><span
+                    ><b>Retrieval controls</b
+                    ><small
+                      >Methods, paired intervals, and failure cases</small
+                    ></span
+                  ><span aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
+                ><a href="./downloads/protocol.md"
+                  ><span
+                    ><b>Original study protocol</b
+                    ><small
+                      >Evaluation, calibration, and abstention rules</small
+                    ></span
+                  ><span aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
+                ><a href="./downloads/findings.md"
+                  ><span
+                    ><b>Findings & limitations</b
+                    ><small>Numerical results with interpretation</small></span
+                  ><span aria-hidden="true"
+                    ><svg
+                      class="ui-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 19 19 5M5 5h14v14" /></svg></span
+                ></a>
               </div>
-              <div>
-                <dt>Lexical control</dt>
-                <dd>BM25 · matched span / full text</dd>
-              </div>
-              <div>
-                <dt>Fusion</dt>
-                <dd>Equal-weight RRF · top 100 · k = 60</dd>
-              </div>
-              <div>
-                <dt>Splits</dt>
-                <dd>2,000 train · 2,241 val · 2,801 test · 98 human</dd>
-              </div>
-            </dl>
-            <details>
-              <summary>Scope and limitations</summary>
-              <p>
-                This is an independent exploratory reproduction, not a
-                reproduction of the paper’s full system. Full-context fusion was
-                added after the first controls, without a fresh confirmatory
-                holdout. The human set is small and curated. Dense input
-                truncation affects 9,448 candidate descriptions (7.30%).
-                Confidence estimates concern top-1 benchmark correctness, not
-                Recall@20 or clinical safety.
-              </p>
-            </details>
-            <details>
-              <summary>Dataset, model, and source revisions</summary>
-              <div id="provenance"></div>
-            </details>
-          </div>
-          <div class="downloads">
-            <a
-              href="https://github.com/Harsh23Kashyap/stark-prime-retrieval-study"
-              ><span
-                ><b>Research repository</b
-                ><small
-                  >All code, protocols, saved results, and website source</small
-                ></span
-              ><span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
-            ><a href="./downloads/source.zip" download
-              ><span
-                ><b>Research source bundle</b
-                ><small>Code and reports · ZIP</small></span
-              ><span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 4v16M5 13l7 7 7-7" /></svg></span></a
-            ><a href="./downloads/research-data.json" download
-              ><span
-                ><b>Explorer data</b
-                ><small
-                  >98 queries · five methods · top-20 rankings · JSON</small
-                ></span
-              ><span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 4v16M5 13l7 7 7-7" /></svg></span></a
-            ><a href="./downloads/retrieval-controls.md"
-              ><span
-                ><b>Retrieval controls</b
-                ><small
-                  >Methods, paired intervals, and failure cases</small
-                ></span
-              ><span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
-            ><a href="./downloads/protocol.md"
-              ><span
-                ><b>Original study protocol</b
-                ><small
-                  >Evaluation, calibration, and abstention rules</small
-                ></span
-              ><span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" /></svg></span></a
-            ><a href="./downloads/findings.md"
-              ><span
-                ><b>Findings & limitations</b
-                ><small>Numerical results with interpretation</small></span
-              ><span aria-hidden="true"
-                ><svg
-                  class="ui-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5h14v14" /></svg></span
-            ></a>
-          </div>
-        </div>
+            </div>
+          </section>
+        </details>
       </section>
       <section class="wrap contact section">
         <p class="section-no">An experiment to try next</p>
         <h2>Test new human questions</h2>
         <div class="contact-bottom">
           <p>
-            The frozen router has now been checked on a new local synthetic cohort.
-            Genuinely new human questions, independent intent labels and measured
-            review utility remain unrun. A bounded next contribution would build
-            and evaluate that cohort under guidance.
+            The frozen router has now been checked on a new local synthetic
+            cohort. Genuinely new human questions, independent intent labels and
+            measured review utility remain unrun. A bounded next contribution
+            would build and evaluate that cohort under guidance.
           </p>
           <a
             class="button primary"

@@ -1,0 +1,41 @@
+{
+  "scope": "Professor-facing reading hierarchy follow-up; original science and v2 model study unchanged",
+  "source_hashes": {
+    "website/template.html": "2cb8db8504dac7160ed925ecd952251015267dd2dbaf8b129a44d023fb84d825",
+    "website/reading.css": "d59afdc1624d355dd465c1044cd5d88b1da829ba90bfb78ef2d53717e163fee9",
+    "website/reading.js": "60d1c9a58f3111658dfb77fff9c6dace1121e6dcb11eda6d211b4b5edf4ad8a6",
+    "website/app.js": "0bc5dc8ae18f3ceaa07e5346247e7b8b4e5b1150ae5e509d5df6650b00be09fc",
+    "website/build.py": "0fbe9c38586e2167aacc4b4d77aa3ee3838d768695c8ca6d13f76648d216b7c2",
+    "website/review.html": "30789ad80b7767dd0930539c25846c577a53af3b9c91db9d72b459480a4faf89",
+    "website/route-hero.html": "7845752b25e0d77b3bc3a27dcef5b6cea00396a2fb5741e684c47ad4735bb013"
+  },
+  "desktop_default_height": {
+    "before": 12578,
+    "after": 1895,
+    "width": 1200
+  },
+  "phone_default_height": {
+    "before": 19180,
+    "after": 2951,
+    "width": 390
+  },
+  "phone_primary_action": {
+    "top": 556.03125,
+    "bottom": 604.03125,
+    "frame_height": 648
+  },
+  "native_checks": [
+    "Primary action opens review workspace",
+    "Five-method result opens from hero link",
+    "Legacy query49 link selects correct original query and opens original study",
+    "Keyboard skip opens and focuses review region",
+    "Source Back and Cancel preserve closed overview; primary action then reopens working queue",
+    "390px overview and all-open 390px/200% dark, plus 768px overview audits detect zero violations"
+  ],
+  "manual_limits": [
+    "14 SVG contrast nodes and one skip-link incomplete retained for overview; native skip behavior checked separately",
+    "139 contrast incomplete nodes retained in all-open enlarged dark check",
+    "No new spoken-reader or human-attention study",
+    "First official performance measurement for this revision pending publication"
+  ]
+}

@@ -1,3 +1,4 @@
+import { revealSection } from "./reading.js";
 import {
   calibrationBins,
   selectionCurve,
@@ -106,7 +107,7 @@ import {
         .querySelector(`[data-query="${selectedId}"]`)
         ?.focus({ preventScroll: true });
     if (scroll)
-      $("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+      revealSection("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function filteredCases() {
@@ -479,7 +480,7 @@ import {
         readHash();
         resetFilters();
         renderDetail();
-        $("explorer").scrollIntoView({ block: "start" });
+        revealSection("explorer").scrollIntoView({ block: "start" });
         return;
       }
       const action = event.target.closest("[data-action]")?.dataset.action;
@@ -506,7 +507,7 @@ import {
       if (readHash()) {
         resetFilters();
         renderDetail();
-        $("explorer").scrollIntoView({ block: "start" });
+        revealSection("explorer").scrollIntoView({ block: "start" });
       }
     });
     $("close-dialog").addEventListener("click", () => {
@@ -596,7 +597,7 @@ import {
         )
           .map(([name, hash]) => `${escape(name)}<br>${escape(hash)}`)
           .join("<br>")}</p>`;
-      if (deepLink) $("explorer").scrollIntoView({ block: "start" });
+      if (deepLink) revealSection("explorer").scrollIntoView({ block: "start" });
     } catch (error) {
       $("load-error").hidden = false;
       $("load-error").textContent =
