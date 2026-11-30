@@ -171,6 +171,9 @@ bundle_path = ROOT / "dist/downloads/source.zip"
 with zipfile.ZipFile(bundle_path) as archive:
     bundle = {name: archive.read(name) for name in archive.namelist()}
 for name in list(bundle):
+    if name.startswith("experiments/type-routing-v2/"):
+        del bundle[name]
+        continue
     source = ROOT.parent / name
     if source.is_file():
         bundle[name] = source.read_bytes()
