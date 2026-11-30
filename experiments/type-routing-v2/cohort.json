@@ -1,0 +1,4611 @@
+{
+  "status_at_registration": "UNRUN",
+  "registration_commit": "82895aa22b111b1a758735b45bcf80a9105c380d",
+  "eligible_count": 4162,
+  "count": 512,
+  "source_hashes": {
+    "experiments/type-routing-v2/PROTOCOL.md": "fb1802bafbe3a5edee409654d14abcc537da9bd9cefa2100d4526637c1b08fa7",
+    "scripts/type_routing.py": "220cb7b0a95bb1394bc63252e84acb2e70883032f546c89df024941485c253f1",
+    "results/query-selection.json": "1b2870bc3100e1b8e225fbad1d6a96d77b8d823d468ac979cb642671f5f84560",
+    "results/rankings.jsonl": "fef0d013441e5fd265ca5c7c68b8f46e85c024a0c0d31c502f15dc0fa0252831",
+    "cache/full/documents.npy": "112f9840b9ce6bbe711c274abf723f46dbc360d6d989b263d48b4d2186ac6c76",
+    "cache/full/candidate_ids.npy": "24adf0f9d526a0cf8c3264338eae22614224ee630d9e01bc2d0c8af0124a5f28",
+    "data/prime/processed/node_info.pkl": "29f9a8ca8ca923d33c3a02edb75aa31a20255df37e1287366d10a42aecdc577c",
+    "data/source/qa/prime/stark_qa/stark_qa.csv": "a27e5d63da6044e562e33bc94e37f41e076f2cb4142d6adc370a0981c5ee6f16",
+    "data/source/qa/prime/split/train.index": "b828de166d641cc7d2f64001ad868058641de9529e5af36fea2f0a7494349e9c"
+  },
+  "queries": [
+    {
+      "id": 25,
+      "query": "I need to find a gene or protein involved in the cell\u2019s response to erythropoietin by interacting with it and also inhibits the SCF/KIT pathway. It must be able to attach to the erythropoietin receptor and help in promoting red blood cell development. Can you give me a list of potential candidates fitting this description?",
+      "gold_ids": [
+        57521
+      ]
+    },
+    {
+      "id": 31,
+      "query": "What conditions could be associated with my symptoms of muscle weakness and pain alongside non-dystrophic myopathy?",
+      "gold_ids": [
+        27382,
+        29287,
+        35507,
+        35689
+      ]
+    },
+    {
+      "id": 54,
+      "query": "Are there any diseases associated with genetic hair shaft abnormalities that can be passed from parent to child?",
+      "gold_ids": [
+        28034
+      ]
+    },
+    {
+      "id": 68,
+      "query": "Could you list any tablet or capsule medications designed to affect the CAPN1 gene/protein interaction for a patient under my care?",
+      "gold_ids": [
+        19496,
+        19497,
+        19498
+      ]
+    },
+    {
+      "id": 100,
+      "query": "What is the condition associated with SLC13A5 gene abnormalities that presents with altered glutamate decarboxylase function?",
+      "gold_ids": [
+        95085
+      ]
+    },
+    {
+      "id": 115,
+      "query": "Could you help me find a drug that acts on the UROD gene or protein for treatment purposes?",
+      "gold_ids": [
+        18966,
+        18967
+      ]
+    },
+    {
+      "id": 117,
+      "query": "What's the name of the cancer-linked pathway interacting directly with PPP2R5D protein and connected downstream or upstream to \"Signaling by AXIN mutants\"?",
+      "gold_ids": [
+        128511
+      ]
+    },
+    {
+      "id": 137,
+      "query": "What possible conditions could I have that are linked to familial benign eye tumors and involve the tear gland?",
+      "gold_ids": [
+        98999
+      ]
+    },
+    {
+      "id": 149,
+      "query": "Could you assist me in identifying the potential medical issue linked to symptoms like hyper-elastic skin, delayed healing from cuts or bruises, painful hypermobile joints, and frequent joint dislocations? I'm concerned it could be related to Ehlers-Danlos syndrome, as my mother was diagnosed with it and exhibits similar symptoms.",
+      "gold_ids": [
+        27216,
+        27533,
+        27624,
+        28078,
+        28257,
+        28563,
+        28822,
+        28883,
+        28909,
+        29611,
+        29895,
+        29915,
+        30345,
+        31142,
+        31801,
+        31933,
+        32052,
+        32968,
+        33340,
+        33547
+      ]
+    },
+    {
+      "id": 172,
+      "query": "What subtype of malignant germ cell tumors targets the pineal gland?",
+      "gold_ids": [
+        36493,
+        95144,
+        96230,
+        96257,
+        96267,
+        96510
+      ]
+    },
+    {
+      "id": 188,
+      "query": "Could you recommend medications that reduce swelling due to water retention and also prevent blood clots, especially given my lung condition?",
+      "gold_ids": [
+        14774,
+        16635
+      ]
+    },
+    {
+      "id": 215,
+      "query": "Can you find the gene or protein that interacts with NAT14, is involved in protein binding, aids in iron-sulfur cluster assembly, and contributes to protein maturation?",
+      "gold_ids": [
+        9872
+      ]
+    },
+    {
+      "id": 221,
+      "query": "What are the liquid drugs used for Richter syndrome that target MS4A1 and do not bind to plasma proteins?",
+      "gold_ids": [
+        16230
+      ]
+    },
+    {
+      "id": 222,
+      "query": "What is the condition associated with the WDR45 gene, often presenting in late childhood or adolescence?",
+      "gold_ids": [
+        29074
+      ]
+    },
+    {
+      "id": 232,
+      "query": "What other hereditary eye disorders, besides esotropia, could a patient potentially have?",
+      "gold_ids": [
+        95355
+      ]
+    },
+    {
+      "id": 325,
+      "query": "Please find genes and proteins involved in the 'Regulation of HSF1-mediated heat shock response' pathway that are associated with acute myeloblastic leukemia with maturation and play a role in nuclear transport.",
+      "gold_ids": [
+        2371,
+        6133
+      ]
+    },
+    {
+      "id": 328,
+      "query": "What is the name of the condition related to familial glomangioma characterized by a variant of glomus tumor showing notable vascular enlargement surrounded by tight clusters of glomus cells, and often occurring in people with multiple lesions?",
+      "gold_ids": [
+        37220
+      ]
+    },
+    {
+      "id": 341,
+      "query": "What condition is linked to the RSPH4A gene and typically involves fluid buildup in the middle ear?",
+      "gold_ids": [
+        95145
+      ]
+    },
+    {
+      "id": 357,
+      "query": "What could be causing my significant hair loss and skin blisters, especially considering my family history of alopecia?",
+      "gold_ids": [
+        28282,
+        28333
+      ]
+    },
+    {
+      "id": 371,
+      "query": "What is the name of the uncommon myopathy associated with weakening muscles, specific intracytoplasmic inclusions in myofibers, and links to the FHL1 gene?",
+      "gold_ids": [
+        38817
+      ]
+    },
+    {
+      "id": 389,
+      "query": "Identify the genes or proteins that interact with NFYA and are involved in RNA polyadenylation.",
+      "gold_ids": [
+        13789
+      ]
+    },
+    {
+      "id": 470,
+      "query": "What type of disease is characterized by seizures induced by intellectual tasks such as math, chess, or complex problem-solving, within the category of reflex epilepsy?",
+      "gold_ids": [
+        98013
+      ]
+    },
+    {
+      "id": 485,
+      "query": "Could you help me find genes or proteins that interact with the Downstream signal transduction pathway and are involved in activating several Ras family GTPases?",
+      "gold_ids": [
+        729,
+        1364,
+        1633,
+        2024,
+        3737
+      ]
+    },
+    {
+      "id": 518,
+      "query": "I need a list of genes encoding proteins that interact with ATF6 in activating chaperone genes, particularly those that function like HSP70 chaperones in protein folding and maintenance of ER homeostasis.",
+      "gold_ids": [
+        1050
+      ]
+    },
+    {
+      "id": 575,
+      "query": "Please locate genes or proteins involved in the retrograde transport within the Trans-Golgi Network, capable of molecular-level protein binding, and demonstrate a trafficking cycle between early endosomes and the Trans-Golgi Network.",
+      "gold_ids": [
+        1009,
+        2114,
+        2195,
+        2218,
+        2369,
+        2410,
+        2628,
+        2966,
+        3453,
+        3936,
+        3982,
+        4024,
+        5933,
+        6174,
+        6600,
+        7071,
+        11137,
+        11568,
+        34104
+      ]
+    },
+    {
+      "id": 580,
+      "query": "Can you pinpoint which genes or proteins interact with protein binding, are present in abdominal adipose tissue, and contribute to the Tight junction interactions pathway?",
+      "gold_ids": [
+        13925
+      ]
+    },
+    {
+      "id": 581,
+      "query": "Could you recommend suitable medications for postpartum depression and anxiety symptoms?",
+      "gold_ids": [
+        14735
+      ]
+    },
+    {
+      "id": 591,
+      "query": "What disease is associated with the CLDN1 gene, manifesting as an autosomal ichthyosis condition with notable hair defects?",
+      "gold_ids": [
+        29850
+      ]
+    },
+    {
+      "id": 595,
+      "query": "What is the name of a cerebrovascular disease marked by bleeding within the brain?",
+      "gold_ids": [
+        29399,
+        33598,
+        39065
+      ]
+    },
+    {
+      "id": 619,
+      "query": "Could you find a drug that targets the COL1A1 gene/protein and effectively inhibits the expression of both the collagen alpha-1(I) chain and MMP-2?",
+      "gold_ids": [
+        16024
+      ]
+    },
+    {
+      "id": 639,
+      "query": "What is the disease related to vulvar inverted follicular keratosis that also involves the FGFR3 gene or protein?",
+      "gold_ids": [
+        38031
+      ]
+    },
+    {
+      "id": 679,
+      "query": "What disease is classified under both 2-hydroxyglutaric aciduria and 3-methylglutaconic aciduria and is associated with brain-related symptoms?",
+      "gold_ids": [
+        35505,
+        35662,
+        38661
+      ]
+    },
+    {
+      "id": 683,
+      "query": "Please find genes and proteins interacting with the RAS pathway that also function as endopeptidases.",
+      "gold_ids": [
+        34103
+      ]
+    },
+    {
+      "id": 687,
+      "query": "Could you suggest some atrial fibrillation medications with low protein binding affinity for my patient's treatment plan?",
+      "gold_ids": [
+        15102,
+        15200
+      ]
+    },
+    {
+      "id": 688,
+      "query": "What are the known drugs that primarily target the HTR7 serotonin receptor?",
+      "gold_ids": [
+        17532
+      ]
+    },
+    {
+      "id": 710,
+      "query": "Which gene or protein, linked to sporadic porphyria cutanea tarda, carries the enzyme that catalyzes the transformation of coproporphyrinogen III to protoporphyrinogen IX in the heme synthesis pathway?",
+      "gold_ids": [
+        6532
+      ]
+    },
+    {
+      "id": 775,
+      "query": "What bone disease subgroup includes Mouth neoplasm as a phenotype?",
+      "gold_ids": [
+        32644
+      ]
+    },
+    {
+      "id": 777,
+      "query": "What condition falls under follicular dendritic cell sarcoma and often manifests with gastrointestinal symptoms like abdominal pain and diarrhea?",
+      "gold_ids": [
+        37674
+      ]
+    },
+    {
+      "id": 789,
+      "query": "Which genes or proteins are linked to primary cutaneous T-cell non-Hodgkin lymphoma?",
+      "gold_ids": [
+        127,
+        150,
+        236,
+        400,
+        1705,
+        1785,
+        1980,
+        2400,
+        2579,
+        3666
+      ]
+    },
+    {
+      "id": 798,
+      "query": "Could you recommend any medications effective for chronic thromboembolic pulmonary hypertension that can be safely combined with Josamycin to enhance treatment efficacy?",
+      "gold_ids": [
+        15709
+      ]
+    },
+    {
+      "id": 851,
+      "query": "Can you list any drugs in development that target the H2 histamine receptor and could help prevent ulcers related to ibuprofen consumption?",
+      "gold_ids": [
+        16338
+      ]
+    },
+    {
+      "id": 868,
+      "query": "What is the disease associated with toxic epidermal necrolysis that typically shows no early symptoms?",
+      "gold_ids": [
+        39146
+      ]
+    },
+    {
+      "id": 888,
+      "query": "What is the inherited sex-linked skin disorder characterized by widespread hyperkeratosis and increased scaling, classified as a Mendelian Disorder of Cornification, and associated with mutations in the STS gene?",
+      "gold_ids": [
+        29420
+      ]
+    },
+    {
+      "id": 893,
+      "query": "What is the name of the infectious neurological disorder that causes lockjaw?",
+      "gold_ids": [
+        32494
+      ]
+    },
+    {
+      "id": 930,
+      "query": "What ailment treated with Capsaicin involves specific nerve-related localized pain?",
+      "gold_ids": [
+        39261,
+        84192
+      ]
+    },
+    {
+      "id": 932,
+      "query": "What cellular pathway functions secondary to Inositol phosphate metabolism and is involved in transporting inositol phosphates between the cytoplasm and the endoplasmic reticulum?",
+      "gold_ids": [
+        127759,
+        127764
+      ]
+    },
+    {
+      "id": 935,
+      "query": "What drugs have been identified that target the PD-1 protein produced by the PDCD1 gene to block its inhibitory effect on T-cell activity?",
+      "gold_ids": [
+        19602,
+        19603,
+        19604,
+        19605
+      ]
+    },
+    {
+      "id": 966,
+      "query": "I'm looking for a gene or protein involved in Nicotinate metabolism associated with coronary artery disease that also functions as a transmembrane glycoprotein, facilitates cyclic ADP-ribose synthesis and hydrolysis, has potential as a prognostic marker, and contains an ADP-ribosyl cyclase domain within the ADP-ribosyl cyclase family.",
+      "gold_ids": [
+        764
+      ]
+    },
+    {
+      "id": 970,
+      "query": "What are the current experimental drugs being studied for their effects on the MIF gene/protein?",
+      "gold_ids": [
+        16163,
+        16960,
+        19135,
+        19136,
+        19137,
+        19138,
+        19139,
+        19140
+      ]
+    },
+    {
+      "id": 986,
+      "query": "What disease requires Nitisinone as a treatment but is also a reason not to use it?",
+      "gold_ids": [
+        27446
+      ]
+    },
+    {
+      "id": 1006,
+      "query": "Which condition is associated with the HOXA1 gene and characterized by seizures, culminating in profound bilateral sensorineural hearing impairment?",
+      "gold_ids": [
+        31478
+      ]
+    },
+    {
+      "id": 1011,
+      "query": "Which gene encodes a membrane-anchored glycoprotein found on natural killer cells, capable of binding to non-classical MHC molecules on melanoma cells, and participates in the DAP12 signaling cascade?",
+      "gold_ids": [
+        56563
+      ]
+    },
+    {
+      "id": 1039,
+      "query": "What potential medical diagnosis could explain my difficulty with learning, workplace challenges, relationship struggles, and low self-esteem, considering my family history of genetic disorders linked to an extra X chromosome?",
+      "gold_ids": [
+        32515
+      ]
+    },
+    {
+      "id": 1079,
+      "query": "Can you list pills or tablets that act on the NR1I3 gene/protein?",
+      "gold_ids": [
+        14072,
+        14224,
+        14281,
+        14297,
+        14623,
+        15125,
+        16377,
+        16397,
+        16459,
+        16490,
+        17138,
+        17742,
+        19909
+      ]
+    },
+    {
+      "id": 1104,
+      "query": "Which drugs interact with the CYP2E1 enzyme and affect the HTR1A receptor gene in their action?",
+      "gold_ids": [
+        15006
+      ]
+    },
+    {
+      "id": 1167,
+      "query": "What possible conditions could I have that are similar to spondylodysplastic dysplasia, characterized by short limbs, a short neck, a small chest, distinctive facial features, and are associated with a PAM16 gene mutation?",
+      "gold_ids": [
+        28144
+      ]
+    },
+    {
+      "id": 1213,
+      "query": "What conditions are associated with corneal ulcers, including hereditary aspects or related disorders?",
+      "gold_ids": [
+        84089
+      ]
+    },
+    {
+      "id": 1256,
+      "query": "Could you tell me about the disease that arises as a form of autosomal recessive axonal hereditary motor and sensory neuropathy, characterized by worsening axonal neuropathy, limb weakness, severe distal sensory loss in all limbs leading to tissue deformities, persistent non-healing painless ulcers, bone infections, joint stiffness, and disfiguring sores with eventual loss of the finger bones' tips?",
+      "gold_ids": [
+        98678
+      ]
+    },
+    {
+      "id": 1291,
+      "query": "What disease, often presenting with extra nipples, falls under or is associated with supernumerary breasts?",
+      "gold_ids": [
+        30638
+      ]
+    },
+    {
+      "id": 1316,
+      "query": "What heart conditions might cause a blockage of blood entering the right ventricle, given a family history of congenital tricuspid malformation, and manifest with excessive fatigue, leg swelling, and an enlarged liver?",
+      "gold_ids": [
+        27663,
+        32760
+      ]
+    },
+    {
+      "id": 1330,
+      "query": "What diseases are related to non-human animal illnesses and impact common rodent species?",
+      "gold_ids": [
+        39772
+      ]
+    },
+    {
+      "id": 1341,
+      "query": "Could you suggest some tablet or capsule medications that influence the PDXK gene/protein?",
+      "gold_ids": [
+        14132,
+        16037,
+        16048,
+        16049,
+        16050
+      ]
+    },
+    {
+      "id": 1349,
+      "query": "What is the biological pathway that serves as an offspring in cellular stress response and as an ancestor in HSF1 activation?",
+      "gold_ids": [
+        62641
+      ]
+    },
+    {
+      "id": 1350,
+      "query": "Which solid-state compounds target the gene/protein CPA1 pharmacologically?",
+      "gold_ids": [
+        19756,
+        19757,
+        19758,
+        19759,
+        19760,
+        19761,
+        19762,
+        19763,
+        19764,
+        19765,
+        19766,
+        19767,
+        19768
+      ]
+    },
+    {
+      "id": 1363,
+      "query": "What are the solid dosage drugs targeting the MMP11 gene primarily?",
+      "gold_ids": [
+        16194,
+        19728
+      ]
+    },
+    {
+      "id": 1393,
+      "query": "What is the name of the gynecological condition that arises due to blocked Bartholin's glands and involves cyst formation, falling under the broader category of women's reproductive health issues?",
+      "gold_ids": [
+        96874
+      ]
+    },
+    {
+      "id": 1414,
+      "query": "Could you assist in identifying potential diseases associated with familial myotonic dystrophy that affect my body's metabolism?",
+      "gold_ids": [
+        35487
+      ]
+    },
+    {
+      "id": 1420,
+      "query": "Could you assist in diagnosing a disorder associated with urothelial tumors that affects the lining of my urinary tract?",
+      "gold_ids": [
+        37096,
+        37262,
+        97418
+      ]
+    },
+    {
+      "id": 1447,
+      "query": "What gene is responsible for encoding the glycoprotein essential to the thyroid, involved in iodinating thyroglobulin's tyrosine and coupling iodotyrosines to produce the hormones thyroxine and triiodothyronine, and interacts with the Thyroxine biosynthesis pathway?",
+      "gold_ids": [
+        11727,
+        34594,
+        56637
+      ]
+    },
+    {
+      "id": 1494,
+      "query": "What diseases are associated with a tumor of the cranial nerve responsible for eye movement?",
+      "gold_ids": [
+        95747
+      ]
+    },
+    {
+      "id": 1497,
+      "query": "Can you give me a list of CNS-acting medications approved for treating epilepsy to help control seizures?",
+      "gold_ids": [
+        14141,
+        14153,
+        14192,
+        14330,
+        14505,
+        14522,
+        14956,
+        14993,
+        15311,
+        15434,
+        15453,
+        15475,
+        15835,
+        15837,
+        16475,
+        17065,
+        20341,
+        20354
+      ]
+    },
+    {
+      "id": 1504,
+      "query": "Which lysine methyltransferase gene or protein directly interacts with peptidyl-lysine trimethylation?",
+      "gold_ids": [
+        6357,
+        10713,
+        11678,
+        12513,
+        12867,
+        57014,
+        57164,
+        57633,
+        58771,
+        59890
+      ]
+    },
+    {
+      "id": 1555,
+      "query": "What disease is associated with xanthine dehydrogenase expression and presents symptoms similar to Rheumatoid arthritis?",
+      "gold_ids": [
+        33353
+      ]
+    },
+    {
+      "id": 1564,
+      "query": "What disease connects to extrahepatic bile duct adenoma as either a parent or descendant and is also associated with bile duct papillary neoplasm?",
+      "gold_ids": [
+        96650
+      ]
+    },
+    {
+      "id": 1593,
+      "query": "Could you assist in identifying potential health conditions associated with atypical body chemistry or balance, which resemble syndromic intellectual disabilities and include brief episodes of confusion or zoning out?",
+      "gold_ids": [
+        31526
+      ]
+    },
+    {
+      "id": 1614,
+      "query": "I need to uncover the specific gene or protein that catalyzes choline or ethanolamine phospholipid formation and is also involved in the 'Synthesis of PE' pathway. Could you help me find data on these molecular players?",
+      "gold_ids": [
+        2390,
+        6170,
+        7768,
+        9540,
+        9940,
+        11932,
+        13347,
+        33806,
+        35073
+      ]
+    },
+    {
+      "id": 1617,
+      "query": "What is the name of the condition related to multiple congenital anomalies/dysmorphic syndrome-variable intellectual disability syndrome marked by a range of gastrointestinal symptoms?",
+      "gold_ids": [
+        97925
+      ]
+    },
+    {
+      "id": 1620,
+      "query": "Identify the Y-linked gene associated with spermatogenic failure that's located in the Y chromosome's nonrecombining zone and exclusively expressed in testes.",
+      "gold_ids": [
+        375,
+        3271,
+        3762,
+        5435,
+        12137,
+        12530,
+        13088,
+        13662,
+        35176,
+        35178,
+        35179,
+        35180,
+        35181,
+        35182,
+        35183,
+        35184
+      ]
+    },
+    {
+      "id": 1670,
+      "query": "Please search our database for any solid-state drugs designed to target the MTAP gene or its associated protein.",
+      "gold_ids": [
+        15854,
+        18676,
+        18677,
+        18678,
+        18679
+      ]
+    },
+    {
+      "id": 1680,
+      "query": "What potential diseases are associated with uremic neuropathy affecting kidney waste elimination and electrolyte regulation?",
+      "gold_ids": [
+        36968
+      ]
+    },
+    {
+      "id": 1690,
+      "query": "I need to find genes and proteins in the frizzled receptor family that not only interact with Wnt ligands but also engage with the Class B/2 Secretin receptor pathway and have Wnt-binding as a molecular function.",
+      "gold_ids": [
+        1861,
+        2770,
+        5404,
+        6134,
+        7866,
+        7948,
+        10710,
+        11314,
+        12989,
+        12999
+      ]
+    },
+    {
+      "id": 1691,
+      "query": "What potential hereditary conditions, similar to cardiomyopathy, might progressively worsen without treatment that I could have inherited from my parents?",
+      "gold_ids": [
+        37524,
+        37688,
+        38039,
+        39105,
+        97020,
+        97060,
+        99214,
+        99367
+      ]
+    },
+    {
+      "id": 1692,
+      "query": "What hereditary diseases associated with the pancreas or small intestine can result in the development of neuroendocrine tumors, given a family history of such tumors in the small intestine?",
+      "gold_ids": [
+        35658
+      ]
+    },
+    {
+      "id": 1698,
+      "query": "Identify genes or proteins that are part of the RHOC GTPase interaction network and also linked to BCR-ABL1 positive chronic myeloid leukemia.",
+      "gold_ids": [
+        1530
+      ]
+    },
+    {
+      "id": 1762,
+      "query": "What disease is a subtype of ectodermal dysplasia linked to PEX26 gene involvement?",
+      "gold_ids": [
+        32330
+      ]
+    },
+    {
+      "id": 1768,
+      "query": "Please provide a list of genes and proteins linked to glycogen adherence molecular functions and involved in the RAC3 GTPase cycle via interactions.",
+      "gold_ids": [
+        7832
+      ]
+    },
+    {
+      "id": 1806,
+      "query": "What are the drugs known to target GLIPR1 gene/protein interactions?",
+      "gold_ids": [
+        19373
+      ]
+    },
+    {
+      "id": 1836,
+      "query": "Could you provide a list of medications that are commonly prescribed alongside Quetiapine to effectively manage anxiety, panic episodes, and insomnia?",
+      "gold_ids": [
+        14164,
+        14245,
+        14246,
+        15175,
+        15416,
+        15517,
+        15623,
+        15835,
+        17064,
+        20129,
+        20130
+      ]
+    },
+    {
+      "id": 1858,
+      "query": "What possible medical conditions could be causing my stunted growth along with constant hunger and thirst, and are there any potential links to a hereditary form of kidney-related diabetes?",
+      "gold_ids": [
+        29336,
+        30188
+      ]
+    },
+    {
+      "id": 1865,
+      "query": "What possible conditions could I have that involve urinary incontinence and are potentially linked to neurological or infectious diseases, considering my family history of similar symptoms?",
+      "gold_ids": [
+        32729
+      ]
+    },
+    {
+      "id": 1872,
+      "query": "What disease is classified under hyperalphalipoproteinemia and linked to the LIPC gene, characterized by elevated cholesterol and triglycerides, pronounced triglycerides in LDL and HDL, presence of beta-VLDLs in blood, and extremely low or absent postheparin hepatic lipase activity?",
+      "gold_ids": [
+        31492
+      ]
+    },
+    {
+      "id": 1875,
+      "query": "Could you tell me which disease falls in the shared category of nosological systems, connecting bile duct cancer and extrahepatic bile duct sarcoma?",
+      "gold_ids": [
+        39744
+      ]
+    },
+    {
+      "id": 1950,
+      "query": "Could you identify a hereditary syndrome linked to immune deficiency, thumb malformations, short stature, recurrent yeast infections, severe chickenpox, and limited elbow mobility? These symptoms are present in a patient seeking to understand if there's a unifying diagnosis.",
+      "gold_ids": [
+        30568
+      ]
+    },
+    {
+      "id": 1952,
+      "query": "Can you help me find drugs that target the IKBKG gene/protein, bind to nucleolin within cells and on cancer cell surfaces, and inhibit the IKK complex's kinase function to reduce I\u03baB\u03b1 phosphorylation after TNF-\u03b1 stimulation?",
+      "gold_ids": [
+        19309
+      ]
+    },
+    {
+      "id": 1984,
+      "query": "Identify a gene or protein linked to undifferentiated carcinoma, involved in G alpha (z) signaling pathways, and interacting with GTPase molecular functions.",
+      "gold_ids": [
+        2493
+      ]
+    },
+    {
+      "id": 2003,
+      "query": "Can you supply a compilation of genes and proteins known to interact with the TRESK pathway and regulate potassium ion leak channel activity?",
+      "gold_ids": [
+        35390
+      ]
+    },
+    {
+      "id": 2018,
+      "query": "What conditions with syndromic anorectal malformations are contraindicated for Naltrexone treatment?",
+      "gold_ids": [
+        29999
+      ]
+    },
+    {
+      "id": 2044,
+      "query": "Could you find a gene or protein involved in both the interaction with low-density lipoprotein receptors and the uptake of Amyloid Precursor Protein (APP)?",
+      "gold_ids": [
+        4378,
+        5068
+      ]
+    },
+    {
+      "id": 2066,
+      "query": "Could you find genes or proteins that functionally interact with K48-linked deubiquitination, have deubiquitinase activity specific to Lys48 linkages, and are expected to be involved in the regulation of this process?",
+      "gold_ids": [
+        2530,
+        4684,
+        7720,
+        7850,
+        8704,
+        10611,
+        12730,
+        59590,
+        59594
+      ]
+    },
+    {
+      "id": 2086,
+      "query": "What specific disorder, representing a subtype of corneal granular dystrophy, is linked to corneal opacities and scar tissue in a patient?",
+      "gold_ids": [
+        36234,
+        37587
+      ]
+    },
+    {
+      "id": 2126,
+      "query": "Can you give me a rundown of genes and proteins implicated in atopic dermatitis and also known to bind fibronectin?",
+      "gold_ids": [
+        34257
+      ]
+    },
+    {
+      "id": 2129,
+      "query": "What diseases could cause a blue-gray or gray-black discoloration of the skin, nails, or mouth, potentially due to poisoning?",
+      "gold_ids": [
+        95109
+      ]
+    },
+    {
+      "id": 2173,
+      "query": "What is the name of the gene linked to sideroblastic anemia that produces a vital mitochondrial protein for heme synthesis and, when mutated, causes autosomal congenital sideroblastic anemia?",
+      "gold_ids": [
+        4244,
+        12052
+      ]
+    },
+    {
+      "id": 2186,
+      "query": "What are the types of lung diseases associated with pulmonary tumors, tuberculosis, cystic abnormalities, and disorders of the lung parenchyma, chest wall, or pleura?",
+      "gold_ids": [
+        33377,
+        36173,
+        36812,
+        97551
+      ]
+    },
+    {
+      "id": 2188,
+      "query": "What are the known drugs that target the NNT gene/protein for their pharmacological effects?",
+      "gold_ids": [
+        15949
+      ]
+    },
+    {
+      "id": 2193,
+      "query": "What condition might underlie symptoms of mood fluctuation akin to anxiety, ranging from high emotional states to depressive lows, with a risk of developing into bipolar disorder if left untreated?",
+      "gold_ids": [
+        96867
+      ]
+    },
+    {
+      "id": 2224,
+      "query": "What potential health condition could be linked to both a fibroepithelial polyp and reactive cutaneous fibrous lesion?",
+      "gold_ids": [
+        94767
+      ]
+    },
+    {
+      "id": 2304,
+      "query": "Can you identify genes and proteins associated with metal ion binding that play a role in the disease involving left ventricular non-compaction, seizures, hypotonia, cataracts, and developmental delays?",
+      "gold_ids": [
+        1636
+      ]
+    },
+    {
+      "id": 2313,
+      "query": "What is the hereditary connective tissue disease characterized by notably short stature and primarily affects the lungs?",
+      "gold_ids": [
+        31813
+      ]
+    },
+    {
+      "id": 2338,
+      "query": "What signaling pathway interacts with the AMFR gene/protein and plays a role in protein folding?",
+      "gold_ids": [
+        62752,
+        129134
+      ]
+    },
+    {
+      "id": 2342,
+      "query": "Please find genes or proteins that interact with inhibiting gene expression, are involved in MAPK6 and MAPK4 signaling pathways, and can bind to double-stranded RNA.",
+      "gold_ids": [
+        10912
+      ]
+    },
+    {
+      "id": 2347,
+      "query": "Can you find genes or proteins linked to ADHD's inattentive subtype that code for proteins essential to skeletal and neuronal development?",
+      "gold_ids": [
+        3089,
+        5730
+      ]
+    },
+    {
+      "id": 2353,
+      "query": "What disease acts as both an offspring and ancestor of Chlamydia trachomatis infection and also shares a similar rank with Chlamydiaceae infections in the classification of diseases?",
+      "gold_ids": [
+        37820
+      ]
+    },
+    {
+      "id": 2359,
+      "query": "What condition is a variant of juvenile cataracts predominantly affecting the small intestine's functionality or anatomy?",
+      "gold_ids": [
+        99075
+      ]
+    },
+    {
+      "id": 2402,
+      "query": "Could you recommend a drug used to treat macular degeneration that works by blocking endothelial cell growth and cutting down on blood vessel formation and leakage?",
+      "gold_ids": [
+        16511,
+        16519
+      ]
+    },
+    {
+      "id": 2403,
+      "query": "Can you find a signaling pathway involving the SHH gene/protein that triggers a phosphorylation-induced structural change at the C-terminal, reducing internal bonds and increasing the affinity between tails in a SMO homodimer?",
+      "gold_ids": [
+        128718
+      ]
+    },
+    {
+      "id": 2442,
+      "query": "What medical conditions are related to encephalitis and characterized by fever, rash, joint pain, and red, swollen eyes?",
+      "gold_ids": [
+        98650
+      ]
+    },
+    {
+      "id": 2512,
+      "query": "What disease associated with a SLC22A5 gene mutation might a patient with symptoms of a hereditary amino acid metabolism disorder have?",
+      "gold_ids": [
+        27400
+      ]
+    },
+    {
+      "id": 2513,
+      "query": "What genes or proteins are associated with cleft lip/palate, involved in multicellular development, and encode a homeodomain-containing transcription factor that regulates development?",
+      "gold_ids": [
+        9299
+      ]
+    },
+    {
+      "id": 2521,
+      "query": "What are the interactions between the RAB13 gene/protein and the subpathways of Post-translational protein modification?",
+      "gold_ids": [
+        128797
+      ]
+    },
+    {
+      "id": 2532,
+      "query": "Could you help me find genes or proteins that play a role in DNA unwinding, interact with the GINS complex in yeast, and are essential for starting DNA replication?",
+      "gold_ids": [
+        818,
+        5636,
+        6746,
+        10583
+      ]
+    },
+    {
+      "id": 2552,
+      "query": "Please find genes and proteins involved in mast cell activation, linked to the second messenger production pathway, and capable of protein binding.",
+      "gold_ids": [
+        5632
+      ]
+    },
+    {
+      "id": 2633,
+      "query": "Could you assist in identifying a rare neurological syndrome with hereditary links, characterized by abnormal brain development? My family has a history of similar medical conditions.",
+      "gold_ids": [
+        28110,
+        28363,
+        28425,
+        28601,
+        28658,
+        28771,
+        29144,
+        29777,
+        30610,
+        30689,
+        31129,
+        31146,
+        31325,
+        32286,
+        32348,
+        32739,
+        33432,
+        33583,
+        39087,
+        98602
+      ]
+    },
+    {
+      "id": 2693,
+      "query": "What is a disease linked to the GALC gene mutation that falls under the category of Pierre Robin syndrome?",
+      "gold_ids": [
+        39475
+      ]
+    },
+    {
+      "id": 2701,
+      "query": "Which diseases should be considered in patients with developmental regression linked to mitochondrial DNA duplication affecting oxidative phosphorylation?",
+      "gold_ids": [
+        31917
+      ]
+    },
+    {
+      "id": 2716,
+      "query": "Could you find the signaling pathway that interacts with the POR protein and is part of or downstream from the main fatty acid metabolism pathway, affecting a broad spectrum of substrates including biochemicals, foreign chemicals, lipids, inflammatory mediators, micronutrients, and various complex compounds?",
+      "gold_ids": [
+        62586
+      ]
+    },
+    {
+      "id": 2738,
+      "query": "Could you assist me in identifying a possible genetic disease I may have, linked to Miller-Dieker lissencephaly syndrome, given my persistent fatigue, muscle pain and weakness, and similar family history?",
+      "gold_ids": [
+        38390
+      ]
+    },
+    {
+      "id": 2768,
+      "query": "Could you list medications that target both SOD1 and PREP genes for treating a particular medical condition?",
+      "gold_ids": [
+        19201
+      ]
+    },
+    {
+      "id": 2820,
+      "query": "What gene or protein is linked to myocardial ischemia and interacts with the FBXL7 pathway to reduce AURKA activity at the onset and early phases of mitosis?",
+      "gold_ids": [
+        615
+      ]
+    },
+    {
+      "id": 2845,
+      "query": "Could you suggest any diseases linked to the NUTM1 gene within genetic oncology that are categorized as undifferentiated carcinoma variants and share features with Oropharyngeal squamous cell carcinoma?",
+      "gold_ids": [
+        33035
+      ]
+    },
+    {
+      "id": 2850,
+      "query": "What hereditary biliary tract disorder might be associated with congenital lens opacities, early liver dysfunction, progressive jaundice, and developmental delays in patients?",
+      "gold_ids": [
+        99676
+      ]
+    },
+    {
+      "id": 2891,
+      "query": "Find me a gene or protein that interacts with oxysterol-binding activities, helps regulate cholesterol by blocking sterol regulatory element-binding protein maturation, and is linked with cell membranes where it targets hydroxylated cholesterol derivatives.",
+      "gold_ids": [
+        5613,
+        6755
+      ]
+    },
+    {
+      "id": 2895,
+      "query": "Could you suggest medications that complement Troleandomycin for managing rheumatoid arthritis symptoms?",
+      "gold_ids": [
+        14024,
+        14030,
+        14194,
+        14407,
+        15269,
+        15666
+      ]
+    },
+    {
+      "id": 2910,
+      "query": "What are the pathways that involve the TUBA3E gene/protein and are known to regulate different signaling cascades, according to their summary annotations?",
+      "gold_ids": [
+        62771,
+        128018
+      ]
+    },
+    {
+      "id": 2914,
+      "query": "Could you recommend long-acting bronchitis medications that provide relief for about 21 hours or more per dose?",
+      "gold_ids": [
+        15614
+      ]
+    },
+    {
+      "id": 2968,
+      "query": "Please find genes and proteins that form part of ribosome structure, associate with ribosomal complexes, and encode the 45S rRNA precursor.",
+      "gold_ids": [
+        59513,
+        59515,
+        59517,
+        59519,
+        59520,
+        59522
+      ]
+    },
+    {
+      "id": 3011,
+      "query": "Hello! I'm seeking a medication that enhances immune function, specifically to complement Erythropoietin and Clodronic acid. I'd like to boost my natural killer cells and macrophages to improve my resistance to infections. Can you recommend a drug suitable for this purpose?",
+      "gold_ids": [
+        15367,
+        21678
+      ]
+    },
+    {
+      "id": 3014,
+      "query": "What possible diagnosis correlates with symptoms of severe dehydration and low blood pressure in an infant, potentially linked to Primary adrenal insufficiency? Could this be a hereditary condition, akin to congenital adrenal hyperplasia that leads to excessive prenatal androgen exposure?",
+      "gold_ids": [
+        28999,
+        30111,
+        31078,
+        31352
+      ]
+    },
+    {
+      "id": 3021,
+      "query": "What is the metabolic pathway that links both the RPIA deficiency-related pathway, characterized by the faulty conversion of ribulose-5-phosphate to ribose-5-phosphate, and the TALDO1 deficiency pathway, marked by the impaired processing of sedoheptulose-7-phosphate and glyceraldehyde-3-phosphate into fructose-6-phosphate and erythrose-4-phosphate?",
+      "gold_ids": [
+        62832
+      ]
+    },
+    {
+      "id": 3039,
+      "query": "What cellular pathway interacts with the PLA2G4A gene/protein in the inner mitochondrial membranes and endoplasmic reticulum and includes deacylation and re-acylation sequences leading to unsaturated fatty acid-rich mature cardiolipin synthesis?",
+      "gold_ids": [
+        127738
+      ]
+    },
+    {
+      "id": 3060,
+      "query": "What potential diseases could I have that are similar to familial chylomicronemia syndrome, given that I'm experiencing widespread fatigue and soreness, with an understanding that there might not be a cure, only symptom-management options?",
+      "gold_ids": [
+        31259
+      ]
+    },
+    {
+      "id": 3061,
+      "query": "What genes or proteins interact with the Histamine receptors pathway and are linked to cribriform carcinoma?",
+      "gold_ids": [
+        22103
+      ]
+    },
+    {
+      "id": 3067,
+      "query": "Which gene or protein is linked to autosomal dominant optic atrophy and also interacts with the mitochondrial inner membrane, demonstrating purification in this context?",
+      "gold_ids": [
+        7862,
+        13304
+      ]
+    },
+    {
+      "id": 3071,
+      "query": "Which disease, associated with or a subtype of glossopharyngeal nerve dysfunction, results in reduced taste perception in the back of the tongue and throat?",
+      "gold_ids": [
+        96000
+      ]
+    },
+    {
+      "id": 3073,
+      "query": "Could you provide information on medications compatible with Flurazepam that are effective for managing symptoms of antisocial personality disorder?",
+      "gold_ids": [
+        20648
+      ]
+    },
+    {
+      "id": 3106,
+      "query": "Could you assist me in identifying a medical condition associated with eye muscle myopathy and tear gland dysfunction? It's a concern in my family history.",
+      "gold_ids": [
+        36408
+      ]
+    },
+    {
+      "id": 3148,
+      "query": "Can you give me a selection of drugs used for Prader-Willi syndrome that interact with oxytocin receptors to cause uterine contractions and have a half-life close to 40 minutes?",
+      "gold_ids": [
+        17881
+      ]
+    },
+    {
+      "id": 3158,
+      "query": "Which condition is a common subcategory or earlier stage of AGAT deficiency and amino acid metabolic disorders and involves impaired creatine synthesis?",
+      "gold_ids": [
+        39016
+      ]
+    },
+    {
+      "id": 3183,
+      "query": "What are the genes or proteins that engage in PPI with QDPR and also play a role in ubiquitin-dependent protein binding?",
+      "gold_ids": [
+        9996
+      ]
+    },
+    {
+      "id": 3190,
+      "query": "Please identify genes or proteins that interact with P4HA3 and also exhibit steroid-binding molecular function.",
+      "gold_ids": [
+        11306
+      ]
+    },
+    {
+      "id": 3194,
+      "query": "What are the potential diagnoses for conditions akin to brain cysts or malformations, such as central nervous system cystic malformations and intracranial arachnoid cysts?",
+      "gold_ids": [
+        38459
+      ]
+    },
+    {
+      "id": 3204,
+      "query": "Can you find which metabolic pathways interact with the UPP2 gene/protein and come after the nucleobase catabolism pathway?",
+      "gold_ids": [
+        129076
+      ]
+    },
+    {
+      "id": 3206,
+      "query": "Which genes encode GRX-domain proteins preferentially expressed in the fetal cochlea, interact with the outer hair cell auditory pathway, and are linked to non-syndromic hereditary deafness?",
+      "gold_ids": [
+        22034
+      ]
+    },
+    {
+      "id": 3212,
+      "query": "Could you find a signaling pathway that is hierarchically linked to L13a-driven translational inhibition of Ceruloplasmin as well as to the overall mechanism of protein synthesis?",
+      "gold_ids": [
+        62888
+      ]
+    },
+    {
+      "id": 3225,
+      "query": "Which gene or protein is linked to glycogen storage disease and encodes the liver-specific alpha subunit of phosphorylase kinase?",
+      "gold_ids": [
+        7074
+      ]
+    },
+    {
+      "id": 3247,
+      "query": "What diseases are related to cervical aortic arch disorders as precursors or offshoots, and are also linked to right aortic arch anomalies in terms of their development?",
+      "gold_ids": [
+        39592
+      ]
+    },
+    {
+      "id": 3255,
+      "query": "Please provide data on a type II classical cadherin from the cadherin superfamily associated with the Adherens Junctions pathway, which lacks the HAV cell adhesion recognition motif found in type I cadherins.",
+      "gold_ids": [
+        769,
+        3648,
+        6374,
+        8437,
+        10102,
+        11043,
+        13115,
+        13771
+      ]
+    },
+    {
+      "id": 3309,
+      "query": "What disease is hierarchically related to both MALT lymphoma and tonsillar cancer?",
+      "gold_ids": [
+        99921
+      ]
+    },
+    {
+      "id": 3313,
+      "query": "What possible diseases could I have with wart-like bumps on my skin, considering my family history includes urothelial papilloma?",
+      "gold_ids": [
+        37367,
+        37368
+      ]
+    },
+    {
+      "id": 3334,
+      "query": "Could you suggest some medications prescribed by physicians for managing photosensitivity?",
+      "gold_ids": [
+        20378
+      ]
+    },
+    {
+      "id": 3338,
+      "query": "What are the compounds that directly target the OPRM1 receptor, work synergistically with Ampicillin, and are used to treat opioid-induced constipation?",
+      "gold_ids": [
+        15880,
+        17508
+      ]
+    },
+    {
+      "id": 3349,
+      "query": "I need information on a highly contagious respiratory virus that typically causes cough, fever, and fatigue, and is linked to a variant or subtype of non-syndromic brachydactyly affecting the toes.",
+      "gold_ids": [
+        98321
+      ]
+    },
+    {
+      "id": 3363,
+      "query": "What are the treatment options for cutis verticis gyrata that work by targeting cannabinoid receptors in the endocannabinoid system?",
+      "gold_ids": [
+        14656
+      ]
+    },
+    {
+      "id": 3376,
+      "query": "What pathways involve SLC24A1 interactions, are linked to the development of congenital stationary night blindness 1D, and are essential for physiological light adaptation?",
+      "gold_ids": [
+        128672
+      ]
+    },
+    {
+      "id": 3381,
+      "query": "Identify genes or proteins that interact with the \"Processing of SMDT1\" pathway and are located in the mitochondria.",
+      "gold_ids": [
+        230,
+        1227,
+        3553,
+        3627,
+        4564,
+        6281,
+        6501,
+        7120,
+        7291,
+        8015,
+        10720,
+        11260,
+        12051,
+        12096,
+        58447
+      ]
+    },
+    {
+      "id": 3422,
+      "query": "Can you identify the gene or protein involved in the Termination of translesion DNA synthesis pathway, with single-stranded DNA helicase activity, that also encodes the smallest subunit of the five-part replication factor C complex and is crucial for forming a complex with the 38 and 40 kDa subunits with DNA-dependent ATPase activity?",
+      "gold_ids": [
+        4834,
+        6022
+      ]
+    },
+    {
+      "id": 3435,
+      "query": "What disease is associated with the IFT52 gene characterized by abnormal epiphyseal development?",
+      "gold_ids": [
+        28438
+      ]
+    },
+    {
+      "id": 3475,
+      "query": "What disease is a subtype of extrahepatic bile duct adenoma and arises specifically from the extrahepatic bile ducts?",
+      "gold_ids": [
+        35951,
+        37087,
+        96650,
+        96792
+      ]
+    },
+    {
+      "id": 3536,
+      "query": "What disease is associated with the MPL gene mutation and involves a rare, fast-growing tumor composed of small, pigment-forming cells, often with a bleak outlook?",
+      "gold_ids": [
+        94701
+      ]
+    },
+    {
+      "id": 3590,
+      "query": "What disease is associated with the PON1 gene and is a subset of coronary artery disease, involving sudden tightening of the artery's smooth muscle that narrows the passage and decreases blood flow to the heart?",
+      "gold_ids": [
+        37894
+      ]
+    },
+    {
+      "id": 3599,
+      "query": "What drugs target the SLC5A1 transporter and are used to treat Staphylococcus aureus pneumonia?",
+      "gold_ids": [
+        20289
+      ]
+    },
+    {
+      "id": 3647,
+      "query": "What genes or proteins are associated with Opitz G/BBB syndrome and also involved in the interferon-gamma signaling pathway?",
+      "gold_ids": [
+        8190
+      ]
+    },
+    {
+      "id": 3654,
+      "query": "What disease is associated with the EED gene/protein and usually develops in the skin or just beneath it on the arms, legs, torso, or head and neck areas?",
+      "gold_ids": [
+        94746
+      ]
+    },
+    {
+      "id": 3726,
+      "query": "I've been diagnosed with congestive heart failure and need a medication to eliminate excess salt and water from my body. What options are available for this purpose?",
+      "gold_ids": [
+        14133,
+        14152,
+        14217,
+        14233,
+        14240,
+        14276,
+        14668,
+        15295,
+        16788,
+        16793,
+        20613
+      ]
+    },
+    {
+      "id": 3763,
+      "query": "What is the disease associated with thiopurine metabolism involving the NUDT15 gene?",
+      "gold_ids": [
+        95115
+      ]
+    },
+    {
+      "id": 3816,
+      "query": "What is the name of the condition related to glycine encephalopathy that hinders developmental milestones?",
+      "gold_ids": [
+        98277,
+        98278
+      ]
+    },
+    {
+      "id": 3850,
+      "query": "Can you identify a gene or protein linked to prostate cancer that participates in the Glyoxylate and glycine degradation pathway, interacts directly with the SVCT1 transporter, and has enzymatic functions akin to hydroxypyruvate reductase, glyoxylate reductase, and D-glycerate dehydrogenase?",
+      "gold_ids": [
+        8224
+      ]
+    },
+    {
+      "id": 3855,
+      "query": "Could you provide details on any conditions associated with endometrial adenocarcinoma, particularly those with distinct symptoms that would be readily identifiable by physicians?",
+      "gold_ids": [
+        96603
+      ]
+    },
+    {
+      "id": 3860,
+      "query": "I'm experiencing redness, puffiness, and potential inflammation in my eyes, possibly papillary conjunctivitis, along with nasal congestion. I need a medication to treat these symptoms without exacerbating my existing urinary retention issue. Can you recommend a suitable drug?",
+      "gold_ids": [
+        14249,
+        14336,
+        14898,
+        17229
+      ]
+    },
+    {
+      "id": 3885,
+      "query": "Could you provide a list of medications suitable for treating both trichinosis and Schistosomiasis caused by Schistosoma mansoni?",
+      "gold_ids": [
+        14986,
+        15142,
+        20627
+      ]
+    },
+    {
+      "id": 3913,
+      "query": "Which disease is characterized by spinal cord tumors, linked to NF1 gene mutations, and typically progresses to renal failure?",
+      "gold_ids": [
+        31654
+      ]
+    },
+    {
+      "id": 3933,
+      "query": "Please identify the gene or protein that interacts with SAM-binding molecules, is involved in metabolizing SeMet, Sec, and MeSec into H2Se, and mediates the enzymatic conversion of SAM and glycine into SAH and sarcosine.",
+      "gold_ids": [
+        8523
+      ]
+    },
+    {
+      "id": 3951,
+      "query": "Can you help me find a pill or tablet that targets the HPGDS gene/protein for interaction?",
+      "gold_ids": [
+        14229,
+        14877,
+        15586,
+        17528,
+        18719,
+        18720,
+        18721,
+        18722,
+        18723,
+        18724,
+        18725,
+        18726
+      ]
+    },
+    {
+      "id": 3980,
+      "query": "What is the metabolic pathway linked to glycosylation-related disease biosynthesis that facilitates fatty acid breakdown through beta-oxidation to generate acetyl-CoA and plays a role in overall lipid degradation?",
+      "gold_ids": [
+        128618
+      ]
+    },
+    {
+      "id": 3992,
+      "query": "Looking for a molecule associated with male infertility, involved in sensing sweet, bitter, and umami tastes, and found in mouth epithelial and gastrointestinal tissues. Can you find a match in your database?",
+      "gold_ids": [
+        22073
+      ]
+    },
+    {
+      "id": 4059,
+      "query": "Can you supply a list of genes and proteins involved in the Stimuli-sensing channels pathway that also participate in protein dimerization and support the activity of intracellular calcium-activated chloride channels?",
+      "gold_ids": [
+        9216,
+        22010,
+        34654,
+        56685
+      ]
+    },
+    {
+      "id": 4094,
+      "query": "Could you recommend a medication that soothes itchiness and cools the skin, suitable for potential mite infestation and sunburn relief?",
+      "gold_ids": [
+        20528
+      ]
+    },
+    {
+      "id": 4103,
+      "query": "Can you find any membrane-associated genes or proteins that bind to phosphatidylinositol-4-phosphate and are involved in both membrane trafficking and lipid distribution?",
+      "gold_ids": [
+        13573
+      ]
+    },
+    {
+      "id": 4126,
+      "query": "Which diseases linked to the IL31RA gene/protein also have a hereditary connection with amyloidosis?",
+      "gold_ids": [
+        39051
+      ]
+    },
+    {
+      "id": 4212,
+      "query": "What genetic neurological disorder is linked to the NRXN1 gene/protein?",
+      "gold_ids": [
+        95073
+      ]
+    },
+    {
+      "id": 4245,
+      "query": "What are the solid-form pills that target the Immunoglobulin Kappa Constant (IGKC) gene and have known interactions?",
+      "gold_ids": [
+        19403,
+        19404,
+        19410,
+        19420,
+        19873,
+        19887,
+        19888,
+        19889,
+        19890,
+        19891,
+        19892,
+        19893,
+        19894,
+        19895
+      ]
+    },
+    {
+      "id": 4251,
+      "query": "What medical conditions associated with ataxia, which my relative experiences, could also impact my tactile sensations or equilibrium? I'm exploring the possibility of a connection with my own health concerns.",
+      "gold_ids": [
+        38964
+      ]
+    },
+    {
+      "id": 4273,
+      "query": "Hello, I have malignant granuloma cell tumor of the ovary and I'm searching for appropriate treatments. Could you provide information on drugs suited for this cancer and discuss any that may carry a risk of secondary cancers as a side effect?",
+      "gold_ids": [
+        14875,
+        20212
+      ]
+    },
+    {
+      "id": 4298,
+      "query": "Can you supply a compilation of genes responsible for coding cyclin-dependent kinase inhibitors which are involved in protein binding and also active in interactions linked to Cyclin D in the G1 phase?",
+      "gold_ids": [
+        236,
+        593,
+        1168,
+        1283,
+        2104,
+        3588,
+        4887
+      ]
+    },
+    {
+      "id": 4371,
+      "query": "Can you find genes or proteins involved in integrin signaling, part of protein complexes, and have lipid-binding functions?",
+      "gold_ids": [
+        10345
+      ]
+    },
+    {
+      "id": 4377,
+      "query": "Please find genes or proteins that interact with the RAC1 GTPase cycle, exhibit protein binding functionality, and have a documented protein-protein interaction with ZNF511.",
+      "gold_ids": [
+        6520
+      ]
+    },
+    {
+      "id": 4381,
+      "query": "Which gene or protein mediates intracellular oxygen transport, displays oxygen carrier activity, and assists in oxygen delivery from the cell membrane to the mitochondria?",
+      "gold_ids": [
+        12299
+      ]
+    },
+    {
+      "id": 4403,
+      "query": "Can you identify any medical conditions associated with liver issues such as steatosis, especially considering my symptoms of red and inflamed eyes? I'm also wondering if it could be linked to hereditary fatty liver disease.",
+      "gold_ids": [
+        29792
+      ]
+    },
+    {
+      "id": 4426,
+      "query": "What diseases are associated with the MSTO1 gene, and how does this connection manifest at both the molecular and clinical levels?",
+      "gold_ids": [
+        30636
+      ]
+    },
+    {
+      "id": 4442,
+      "query": "Which pathways are directly connected to the upstream or downstream processes of spike protein maturation?",
+      "gold_ids": [
+        63057
+      ]
+    },
+    {
+      "id": 4451,
+      "query": "Could you assist in identifying if frontorhiny and familial median cleft of the upper and lower lips are connected or belong to a related group of disorders?",
+      "gold_ids": [
+        35451
+      ]
+    },
+    {
+      "id": 4489,
+      "query": "What diseases are associated with congenital mitral valve defects such as malfunction or stenosis that could lead to reduced cardiac output?",
+      "gold_ids": [
+        94594,
+        98816
+      ]
+    },
+    {
+      "id": 4509,
+      "query": "What are the pathways involving GNG4 that, via Gbeta/gamma subunits, both interact with this gene/protein and inhibit voltage-gated calcium channels by regulating intracellular calcium?",
+      "gold_ids": [
+        128417,
+        129371
+      ]
+    },
+    {
+      "id": 4517,
+      "query": "What medical conditions are commonly associated with anxiety, hereditary, and have symptoms including persistent headaches, muscle soreness, and feeling excessively hot?",
+      "gold_ids": [
+        84204
+      ]
+    },
+    {
+      "id": 4534,
+      "query": "For a schizophrenia patient under my care, I need a list of medications targeting the ADRA1B and HRH1 genes. Can you help?",
+      "gold_ids": [
+        14140,
+        14161,
+        14178,
+        14223,
+        14323,
+        14485,
+        14999,
+        15001,
+        15093,
+        15165,
+        15223,
+        16011,
+        16849
+      ]
+    },
+    {
+      "id": 4563,
+      "query": "What signaling pathway is hierarchically related to the 'Drug resistance of KIT mutants' and plays a role in cancer development via KIT signal involvement under disease states?",
+      "gold_ids": [
+        63035,
+        129279,
+        129280,
+        129281,
+        129282,
+        129283,
+        129284,
+        129285
+      ]
+    },
+    {
+      "id": 4608,
+      "query": "What is the biosynthetic pathway that falls under 'Creation of C4 and C2 activators' and also involves the MASP1 gene or its protein product?",
+      "gold_ids": [
+        62476
+      ]
+    },
+    {
+      "id": 4639,
+      "query": "What disease is associated with weak, underdeveloped tooth enamel, familial learning disabilities due to a syndrome, and a genetic mutation in the COG6 gene on chromosome 13?",
+      "gold_ids": [
+        27790
+      ]
+    },
+    {
+      "id": 4647,
+      "query": "Could you supply the latest experimental drugs targeting the METAP2 gene/protein?",
+      "gold_ids": [
+        17143,
+        18931,
+        18932,
+        18933,
+        18934,
+        18935,
+        18936,
+        18937,
+        18938,
+        18939,
+        18940,
+        18941,
+        18942,
+        18943,
+        18944,
+        18945,
+        18946
+      ]
+    },
+    {
+      "id": 4664,
+      "query": "Can you identify any disorders associated with the ATP8 gene that increase the risk of serious heart issues such as heart failure, blood clots, valve diseases, cardiopulmonary arrest, or sudden death?",
+      "gold_ids": [
+        94978
+      ]
+    },
+    {
+      "id": 4701,
+      "query": "Could you find genes or proteins linked to intellectual disability with connections to DNA damage recognition in GG-NER, which also regulate gene expression through widespread promoter modulation and epigenetic changes?",
+      "gold_ids": [
+        531,
+        568
+      ]
+    },
+    {
+      "id": 4703,
+      "query": "What are the downstream biological pathways that interact with NOTCH3 protein following NOTCH3 Activation and Signal Transmission into the nucleus?",
+      "gold_ids": [
+        129154
+      ]
+    },
+    {
+      "id": 4711,
+      "query": "What is the name of the enzyme responsible for fucosylation within the Golgi complex, playing a role in Lewis blood group antigen formation?",
+      "gold_ids": [
+        4383,
+        5989,
+        9085,
+        9290,
+        10191,
+        11816,
+        13311,
+        13816,
+        59672
+      ]
+    },
+    {
+      "id": 4715,
+      "query": "Could you list medications that may cause dizziness, imbalance, or joint pain as side effects, considering I might have vertigo and arthritis?",
+      "gold_ids": [
+        14545
+      ]
+    },
+    {
+      "id": 4725,
+      "query": "Which condition related to familial myoclonic epilepsy presents with early symptoms of rising stomach discomfort and emotional disturbances?",
+      "gold_ids": [
+        98864
+      ]
+    },
+    {
+      "id": 4748,
+      "query": "What are the potential diseases associated with a family history of hypopituitarism, particularly those that could develop post-brain or pituitary surgery, from brain tumors, circulatory issues such as strokes or hemorrhages, or other illnesses impacting the pituitary gland?",
+      "gold_ids": [
+        38085
+      ]
+    },
+    {
+      "id": 4752,
+      "query": "What disease, linked to IgG4-related conditions, manifests with tubular and interstitial inflammation in the kidneys?",
+      "gold_ids": [
+        98562
+      ]
+    },
+    {
+      "id": 4780,
+      "query": "Could you recommend an adjunct medication that enhances Albendazole's efficacy for treating ascaridiasis, and also has broad-spectrum activity against parasitic, viral, and bacterial infections?",
+      "gold_ids": [
+        18028
+      ]
+    },
+    {
+      "id": 4819,
+      "query": "What hereditary skin disease associated with hypopigmentation is genetically linked and contraindicated for Methoxsalen treatment?",
+      "gold_ids": [
+        38580
+      ]
+    },
+    {
+      "id": 4834,
+      "query": "What are the solid-state drugs that target the interleukin-2 gene or its protein product?",
+      "gold_ids": [
+        14249,
+        14332,
+        18100,
+        18383,
+        18384,
+        18385,
+        18386,
+        18387,
+        18388,
+        18389,
+        18391,
+        18392
+      ]
+    },
+    {
+      "id": 4869,
+      "query": "Which genes and proteins are expressed in the skin's dermal layer, interact with molecules that affect extracellular matrix elasticity, and play a role in the pathway regulating elastic fiber associations?",
+      "gold_ids": [
+        13128
+      ]
+    },
+    {
+      "id": 4970,
+      "query": "What type of breast pathology, related to breast sarcoma in a 'parent-child' fashion, shows up with noticeable skin changes that may or may not be painful to the touch?",
+      "gold_ids": [
+        36691,
+        96025,
+        96087,
+        96217,
+        96301,
+        96367,
+        96722,
+        97229
+      ]
+    },
+    {
+      "id": 4972,
+      "query": "What are the genes or proteins linked to colobomatous macrophthalmia-microcornea syndrome?",
+      "gold_ids": [
+        35310
+      ]
+    },
+    {
+      "id": 5004,
+      "query": "Could you assist me in identifying a condition that involves lung issues and is also associated with respiratory viral infections, similar to the common cold or influenza?",
+      "gold_ids": [
+        98398
+      ]
+    },
+    {
+      "id": 5030,
+      "query": "What are the pathways involving NR1H3 protein that regulate gene expression for triglyceride catabolism in adipose tissue, focusing on PLIN1 gene binding and expression control?",
+      "gold_ids": [
+        129171
+      ]
+    },
+    {
+      "id": 5054,
+      "query": "Please supply detailed data on the uncommon benign sweat gland tumor exhibiting clear cell pathology that's classified as a subtype of clear cell adenoma.",
+      "gold_ids": [
+        96244
+      ]
+    },
+    {
+      "id": 5080,
+      "query": "Could you suggest any tablet or capsule medications that act on the METAP2 gene or its associated protein?",
+      "gold_ids": [
+        14645,
+        17143,
+        18931,
+        18932,
+        18933,
+        18934,
+        18935,
+        18936,
+        18937,
+        18938,
+        18939,
+        18940,
+        18941,
+        18942,
+        18943,
+        18944,
+        18945,
+        18946
+      ]
+    },
+    {
+      "id": 5082,
+      "query": "Would you please find genes or proteins that directly bind to other proteins, participate in the antimicrobial peptide pathway, and are specifically expressed in human tear gland epithelial cells?",
+      "gold_ids": [
+        12613
+      ]
+    },
+    {
+      "id": 5093,
+      "query": "Could you suggest any effective treatments for dry eye syndrome that provide fast relief and protect the eyes?",
+      "gold_ids": [
+        15798
+      ]
+    },
+    {
+      "id": 5121,
+      "query": "Can you help me find an anabolic steroid used to treat male hypogonadism that targets ESR1, binds to SHBG, and has a half-life around 9.2 hours?",
+      "gold_ids": [
+        14527
+      ]
+    },
+    {
+      "id": 5164,
+      "query": "Which signaling pathway is regulated by cobalamin (B12) metabolism defects and plays a direct role in insulin secretion and pancreatic beta cell function?",
+      "gold_ids": [
+        128235
+      ]
+    },
+    {
+      "id": 5201,
+      "query": "I'm in need of a solid-form medication that specifically targets the FDPS enzyme for my patient's treatment. Could you list the available drugs that have a known binding affinity for FDPS?",
+      "gold_ids": [
+        14667,
+        17727,
+        17728,
+        17729,
+        17730,
+        17731,
+        17732,
+        17733,
+        17734,
+        17735,
+        17736,
+        17737,
+        17738
+      ]
+    },
+    {
+      "id": 5205,
+      "query": "What medical conditions could be linked to symptoms of gradual loss of peripheral and central vision, similar to glaucoma?",
+      "gold_ids": [
+        33472,
+        36026,
+        36398,
+        37642,
+        38293,
+        95360,
+        95438,
+        95618
+      ]
+    },
+    {
+      "id": 5233,
+      "query": "Could you provide a list of medications associated with inducing bone necrosis as a side effect and those that metabolize into amprenavir?",
+      "gold_ids": [
+        15503
+      ]
+    },
+    {
+      "id": 5235,
+      "query": "Which genes or proteins are directly linked to open-angle glaucoma and also engage with rRNA modification processes in the nucleus and cytosol?",
+      "gold_ids": [
+        34747
+      ]
+    },
+    {
+      "id": 5245,
+      "query": "Could you assist in identifying a potential illness I have? My family has a history of genetic peripheral neuropathy, and I've observed atrophy in my thumb muscles along with weakness. I'm also feeling numbness and tingling, primarily in my thumb, index, and middle fingers, which is progressively getting weaker. What might be the underlying condition?",
+      "gold_ids": [
+        28831
+      ]
+    },
+    {
+      "id": 5306,
+      "query": "Please identify the genes and proteins that are involved in the Polymerase switching mechanism at the telomeric C-strand and play a role in the recruitment of PCNA during DNA replication.",
+      "gold_ids": [
+        4065,
+        4834,
+        6022,
+        6300,
+        7442,
+        8460,
+        8969,
+        10490,
+        13561,
+        56704
+      ]
+    },
+    {
+      "id": 5312,
+      "query": "Could you provide information on familial cases of diazoxide-resistant hyperinsulinism, particularly a disease that causes persistent hypoglycemia in newborns unresponsive to treatment and has potential progression to hyperglycemia or type 1 diabetes?",
+      "gold_ids": [
+        98642,
+        98643
+      ]
+    },
+    {
+      "id": 5368,
+      "query": "Can you find the signaling pathway under \"Metabolism of water-soluble vitamins and cofactors\" that works in a 'parent-child' hierarchy and interacts with the FASN gene or its protein?",
+      "gold_ids": [
+        62564
+      ]
+    },
+    {
+      "id": 5406,
+      "query": "Which specific gene or protein is involved in squamous cell carcinoma development and also plays a role in the Termination of translesion DNA synthesis pathway interaction?",
+      "gold_ids": [
+        9493
+      ]
+    },
+    {
+      "id": 5415,
+      "query": "What specific subtype of Langerhans cell histiocytosis is marked by skin lesions that vary in color from yellow to orange-brown and take on a papular or papulonodular appearance?",
+      "gold_ids": [
+        32952,
+        33506,
+        33508,
+        33509,
+        33521,
+        97987
+      ]
+    },
+    {
+      "id": 5456,
+      "query": "What protein, part of the cytidine deaminase enzyme family and known to interact with HAGH, acts as a defense mechanism against the spread of foreign DNA such as viruses?",
+      "gold_ids": [
+        63094
+      ]
+    },
+    {
+      "id": 5460,
+      "query": "Can you help me find information about a progressive neurological disorder linked to monogenic epilepsy, as it runs in my family?",
+      "gold_ids": [
+        38842
+      ]
+    },
+    {
+      "id": 5469,
+      "query": "What possible conditions might I have if I have symptoms associated with invasive ductal breast carcinoma including its impact on surrounding lymph nodes and tissues?",
+      "gold_ids": [
+        36772,
+        37132
+      ]
+    },
+    {
+      "id": 5480,
+      "query": "Can you recommend a drug that targets the ESR1 gene by binding to estrogen receptors, suitable for a patient with conditions not recommended for breast cancer?",
+      "gold_ids": [
+        14058,
+        14211,
+        14235,
+        14481,
+        14483,
+        14814,
+        15507,
+        16376
+      ]
+    },
+    {
+      "id": 5492,
+      "query": "Which diseases are subclasses of specific developmental disorders and associated with the CLN6 gene?",
+      "gold_ids": [
+        94883
+      ]
+    },
+    {
+      "id": 5502,
+      "query": "What diseases could be linked to an immature extragonadal teratoma, characterized by the presence of tissue resembling that of a developing fetus?",
+      "gold_ids": [
+        37358
+      ]
+    },
+    {
+      "id": 5525,
+      "query": "Which genes or proteins are associated with IL-6-type cytokine receptor signaling and also linked to osteoarthritis development or progression?",
+      "gold_ids": [
+        5610
+      ]
+    },
+    {
+      "id": 5533,
+      "query": "What secondary illness associated with chronic diarrhea might be indicative of an underlying AIDS-related complication?",
+      "gold_ids": [
+        97160
+      ]
+    },
+    {
+      "id": 5552,
+      "query": "What Merckle GmbH-created drug modulates CYP2C8 enzymes and also targets the PLA2G2E gene as an antagonist or agonist?",
+      "gold_ids": [
+        15788
+      ]
+    },
+    {
+      "id": 5564,
+      "query": "Could you retrieve information on genes or proteins that interact with cytoplasmic elements, engage in protein-protein interactions with SRGAP2, and counteract SLIT-ROBO Rho GTPase activating proteins, influencing cortical neuron maturation?",
+      "gold_ids": [
+        58291
+      ]
+    },
+    {
+      "id": 5634,
+      "query": "What's the name of the chromosomal disorder that presents a range of symptoms including atypical growth, cognitive impairments, and various cranial, neural, and bodily abnormalities?",
+      "gold_ids": [
+        30376,
+        31629,
+        33271,
+        38231,
+        38463,
+        94839,
+        99105,
+        99106,
+        99107,
+        99108,
+        99109,
+        99241,
+        99242,
+        99246,
+        99247,
+        99248,
+        99406
+      ]
+    },
+    {
+      "id": 5638,
+      "query": "Could you find a gene or protein that aids in protein binding, interacts with regulatory pathways of Ovarian tumor domain proteases, and modulates the activation of NF-\u03baB?",
+      "gold_ids": [
+        294,
+        398,
+        429,
+        2638,
+        3478,
+        3647,
+        3672,
+        3748,
+        4731,
+        6229,
+        7091,
+        8704,
+        8948,
+        11918,
+        12022
+      ]
+    },
+    {
+      "id": 5639,
+      "query": "Hello, I'm struggling with concentration and staying alert during work or study, which may be related to ADD as suggested by my doctor. I need a medication that aids in focus but is also gentle on the stomach. Can you recommend suitable options?",
+      "gold_ids": [
+        14148,
+        15074,
+        15173,
+        15174,
+        16855,
+        17315
+      ]
+    },
+    {
+      "id": 5646,
+      "query": "What disease falls under syndromic urogenital deformities, features hydronephrosis symptoms, and involves abnormal urinary tract and kidney development, including reduced renal pelvis and calyces and small calyceal diverticula?",
+      "gold_ids": [
+        32430
+      ]
+    },
+    {
+      "id": 5680,
+      "query": "Can you list oral medications that have interactions with the MAPK9 gene or its protein product?",
+      "gold_ids": [
+        15914,
+        19846
+      ]
+    },
+    {
+      "id": 5696,
+      "query": "Identify the biological pathway that enables FGFR4 and PLCG1 to engage and subsequently activates phospholipase C.",
+      "gold_ids": [
+        62798,
+        128744
+      ]
+    },
+    {
+      "id": 5700,
+      "query": "What autoimmune gastrointestinal disease could cause chronic and severe diarrhea in a patient?",
+      "gold_ids": [
+        30048,
+        38832
+      ]
+    },
+    {
+      "id": 5702,
+      "query": "Which diseases are typically associated with FBN1 gene mutations and follow or stem from isolated ectopia lentis 1 as a complication or subtype?",
+      "gold_ids": [
+        32936
+      ]
+    },
+    {
+      "id": 5716,
+      "query": "What pathways are linked to 'Sensory processing of sound by outer hair cells of the cochlea' within the sensory perception hierarchy?",
+      "gold_ids": [
+        63021
+      ]
+    },
+    {
+      "id": 5756,
+      "query": "Which medication is effective against simple Plasmodium falciparum infections and functions by engaging with genes or proteins that interact with the minor groove of DNA rich in adenine and thymine?",
+      "gold_ids": [
+        15242
+      ]
+    },
+    {
+      "id": 5766,
+      "query": "Identify the common gene targets for the interaction of (2S)-3-[(9H-fluoren-9-ylideneamino)oxy]-2-methylpropanoic acid and N-(3,5-dibromo-4-hydroxyphenyl)benzamide.",
+      "gold_ids": [
+        111
+      ]
+    },
+    {
+      "id": 5801,
+      "query": "Which cellular structures engage with genes or proteins that are affected by the administration of Bepotastine?",
+      "gold_ids": [
+        55754,
+        55842,
+        55925,
+        56263,
+        56436
+      ]
+    },
+    {
+      "id": 5810,
+      "query": "Which disease, characterized by tissue-invading nematodes and spread by insect vectors such as mosquitoes or flies, leads to contaminated drinking water and is known to be a contraindication for medications prescribed for onchocerciasis?",
+      "gold_ids": [
+        37835,
+        83948
+      ]
+    },
+    {
+      "id": 5826,
+      "query": "Which genes or proteins engage in interaction with BUB1B, or its associated interaction partners, in the context of spindle checkpoint regulation during the stages of Mitotic Telophase and Cytokinesis?",
+      "gold_ids": [
+        1648
+      ]
+    },
+    {
+      "id": 5841,
+      "query": "In what manner does \u03b2-catenin (CTNNB1) engage with molecular participants in the synthesis of peptide hormones?",
+      "gold_ids": [
+        769
+      ]
+    },
+    {
+      "id": 5860,
+      "query": "Which phenotypic manifestations or effects are associated with specific subtypes of sebaceous gland disorders?",
+      "gold_ids": [
+        22539,
+        94243,
+        94244,
+        94372
+      ]
+    },
+    {
+      "id": 5913,
+      "query": "What are the effects or phenotypes associated with specific subtypes of tongue diseases?",
+      "gold_ids": [
+        22759,
+        23205,
+        24157,
+        88197,
+        89915
+      ]
+    },
+    {
+      "id": 5968,
+      "query": "Which gene or protein responsible for the exchange of organic anions and dicarboxylates in kidney transport systems also mediates the transport of drugs that exhibit synergistic effects when used in combination with Epicaptopril?",
+      "gold_ids": [
+        3070,
+        3901,
+        5573,
+        13098,
+        33918,
+        34016,
+        56673,
+        57879
+      ]
+    },
+    {
+      "id": 5970,
+      "query": "Which anatomical structures lack the genetic and proteomic expression associated with the interaction in chondrocyte development necessary for the process of endochondral ossification?",
+      "gold_ids": [
+        63180,
+        63235,
+        63826
+      ]
+    },
+    {
+      "id": 5986,
+      "query": "Which pharmacological agents, known to exhibit synergistic effects when used in combination with Calcium chloride for treating specific conditions, also enhance the uptake of calcium and phosphorus in the gut, aiding in the absorption of these essential minerals within the small intestine?",
+      "gold_ids": [
+        14559,
+        14560,
+        14561,
+        14704,
+        17739
+      ]
+    },
+    {
+      "id": 6009,
+      "query": "Which conditions related to TNFAIP3, that should not be treated with Deserpidine, share characteristics with systemic lupus erythematosus, including a spectrum of systemic disturbances, raised erythrocyte sedimentation levels, and the presence of lupus erythematosus cells in blood or bone marrow?",
+      "gold_ids": [
+        29182,
+        33534
+      ]
+    },
+    {
+      "id": 6016,
+      "query": "Identify genes or proteins that have an interactive relationship with SESN2 and are linked to a similar effect or phenotype.",
+      "gold_ids": [
+        1072
+      ]
+    },
+    {
+      "id": 6024,
+      "query": "Identify the common transporter protein that is synthesized from certain genes and facilitates both Beta-carotene and Vitamin A movement, particularly in the transfer of retinol from hepatic storage to various body tissues.",
+      "gold_ids": [
+        1155,
+        8094,
+        56784,
+        58349
+      ]
+    },
+    {
+      "id": 6042,
+      "query": "Which cellular structures engage with the molecular targets, such as genes or proteins, of 1-O-Octyl-2-Heptylphosphonyl-Sn-Glycero-3-Phosphoethanolamine?",
+      "gold_ids": [
+        55981,
+        56174,
+        124245,
+        124479
+      ]
+    },
+    {
+      "id": 6045,
+      "query": "Which anatomical structures do not exhibit gene or protein expression linked to gestational diabetes?",
+      "gold_ids": [
+        63824,
+        63921,
+        64512,
+        66747,
+        67302
+      ]
+    },
+    {
+      "id": 6057,
+      "query": "Which gene or protein is involved in interactions with the gene or protein responsible for mediating electron transfer from NADPH to ferredoxin and also produces an enzyme that functions as a glutamine-fructose-6-phosphate transaminase?",
+      "gold_ids": [
+        11777
+      ]
+    },
+    {
+      "id": 6087,
+      "query": "Which proteins or genes are consistently not expressed in the vermiform appendix and the primary visual cortex?",
+      "gold_ids": [
+        58420
+      ]
+    },
+    {
+      "id": 6099,
+      "query": "Which anatomical structures lack the expression of genes or proteins that are involved in the enhancement of cyclic nucleotide-gated ion channel activity?",
+      "gold_ids": [
+        63826,
+        64876
+      ]
+    },
+    {
+      "id": 6108,
+      "query": "Which gene or protein facilitates interaction with the entity responsible for MeSeH methylation during excretion, and additionally acts as an adaptor to enhance substrate ubiquitination within the Cullin-3 ubiquitin ligase complex?",
+      "gold_ids": [
+        4612,
+        9270
+      ]
+    },
+    {
+      "id": 6122,
+      "query": "Identify the common gene targets for the interaction of both 3-sulfino-L-alanine and 9-benzyl-2,3,4,9-tetrahydro-1H-carbazole-8-carboxylic acid.",
+      "gold_ids": [
+        6178
+      ]
+    },
+    {
+      "id": 6124,
+      "query": "Identify proteins or genes that interact with GAS1 and are concurrently implicated in a mutual pathological condition.",
+      "gold_ids": [
+        9005
+      ]
+    },
+    {
+      "id": 6145,
+      "query": "Identify genes or proteins that have an interaction with CABIN1 and are linked to a similar phenotype or biological effect.",
+      "gold_ids": [
+        587
+      ]
+    },
+    {
+      "id": 6157,
+      "query": "Which anatomical parts lack the expression of genes or proteins related to central obesity?",
+      "gold_ids": [
+        64799,
+        67302
+      ]
+    },
+    {
+      "id": 6170,
+      "query": "Which illness is defined by the presence of an abscess in the ureter, and would also serve as a contraindication for medications commonly prescribed to treat hyperinsulinemic hypoglycemia?",
+      "gold_ids": [
+        83762
+      ]
+    },
+    {
+      "id": 6192,
+      "query": "Which biological mechanisms are involved in the interaction with genes or proteins linked to the manifestation of gait ataxia?",
+      "gold_ids": [
+        40406,
+        41376,
+        42987,
+        47064,
+        49645,
+        52699
+      ]
+    },
+    {
+      "id": 6199,
+      "query": "Which biological processes share a similar interaction pattern with genes or proteins as observed in the phytanic acid metabolism?",
+      "gold_ids": [
+        40124,
+        41211,
+        45987,
+        51498,
+        110945,
+        111258
+      ]
+    },
+    {
+      "id": 6222,
+      "query": "Which medication interacts with genes or proteins present in the pineal gland, and plays a key role in controlling the synthesis of melatonin, managing the body's circadian rhythms, and governing the sleep-wake patterns in individuals?",
+      "gold_ids": [
+        14679,
+        14680
+      ]
+    },
+    {
+      "id": 6233,
+      "query": "Identify proteins or genes that interact with DEGS1 and are linked to a similar effect or phenotype.",
+      "gold_ids": [
+        532
+      ]
+    },
+    {
+      "id": 6253,
+      "query": "Which anatomical structures lack expression of genes or proteins linked to abnormal growth?",
+      "gold_ids": [
+        63680
+      ]
+    },
+    {
+      "id": 6277,
+      "query": "Which medications not only act as inhibitors of phosphodiesterase type 5 (PDE5) but also exhibit synergistic effects when used in combination with Vardenafil, and are prescribed for the same condition that Vardenafil is used to treat?",
+      "gold_ids": [
+        14937,
+        14971,
+        15011,
+        15561,
+        15895
+      ]
+    },
+    {
+      "id": 6286,
+      "query": "Which gene or protein, known for producing isoforms exclusive to certain developmental stages that control tissue differentiation, is not expressed in the lymph nodes as well as the cerebellar vermis?",
+      "gold_ids": [
+        1166
+      ]
+    },
+    {
+      "id": 6342,
+      "query": "Which biological processes are linked to the gene or protein implicated in the development of radial bowing?",
+      "gold_ids": [
+        41325,
+        45193,
+        50960
+      ]
+    },
+    {
+      "id": 6357,
+      "query": "Which medications exhibit a synergistic effect with Adenosine in treating the same condition and concurrently inhibit calcium entry via L-type calcium channels?",
+      "gold_ids": [
+        14163,
+        14212
+      ]
+    },
+    {
+      "id": 6373,
+      "query": "Which gene or protein is known to interact with counterparts associated with the regulation of lipid particle organization, and which also codes for a protein that plays a role in the initiation of cysteine-type endopeptidase activity, promotes cellular apoptosis, and is involved in the discharge of cytochrome c from the mitochondria?",
+      "gold_ids": [
+        1225,
+        2878,
+        4636,
+        5106,
+        12669
+      ]
+    },
+    {
+      "id": 6378,
+      "query": "Search for disorders not treatable by any current drugs that are linked to elevated basal metabolic rates.",
+      "gold_ids": [
+        27826
+      ]
+    },
+    {
+      "id": 6382,
+      "query": "Which common genes do the medications CRx-119 and Betamethasone both act upon as transporters?",
+      "gold_ids": [
+        1424
+      ]
+    },
+    {
+      "id": 6421,
+      "query": "Which biological processes share a similar interaction pattern with genes or proteins as observed in the allantoin degradation pathway?",
+      "gold_ids": [
+        53476
+      ]
+    },
+    {
+      "id": 6427,
+      "query": "Identify pharmaceuticals that exhibit synergistic effects when used in combination with Clofazimine and are also approved for the treatment of the same medical condition.",
+      "gold_ids": [
+        14597
+      ]
+    },
+    {
+      "id": 6433,
+      "query": "Which medication acts by targeting estrogen receptors within protein complexes and has its transport mediated by specific genes or proteins?",
+      "gold_ids": [
+        14147,
+        14179,
+        14211,
+        14213,
+        14235,
+        14270,
+        14342,
+        14363,
+        14479,
+        14480,
+        14481,
+        14482,
+        14483,
+        14501
+      ]
+    },
+    {
+      "id": 6445,
+      "query": "Which anatomical structures lack the expression of genes or proteins commonly linked to Lymphadenopathy?",
+      "gold_ids": [
+        63826,
+        66747
+      ]
+    },
+    {
+      "id": 6471,
+      "query": "Which illness characterized by elevated calcium levels in the bloodstream might also render medications used to treat Brill-Zinsser disease inadvisable?",
+      "gold_ids": [
+        33656,
+        38682
+      ]
+    },
+    {
+      "id": 6472,
+      "query": "Which medications containing ferric cations are associated with genes or proteins that facilitate interactions with cortical granules?",
+      "gold_ids": [
+        14119,
+        14120
+      ]
+    },
+    {
+      "id": 6482,
+      "query": "Identify proteins or genes demonstrating interaction with SORL1 and exhibiting shared association with an identical effect or phenotype.",
+      "gold_ids": [
+        611
+      ]
+    },
+    {
+      "id": 6488,
+      "query": "Which anticoagulant medication, known for impeding the activity of both factor Xa and factor IIa, has an affinity for genes or proteins associated with the binding of oligosaccharides?",
+      "gold_ids": [
+        14510,
+        14768,
+        16830
+      ]
+    },
+    {
+      "id": 6514,
+      "query": "Which genes or proteins show expression in the gall bladder but are not found in the mammalian vulva?",
+      "gold_ids": [
+        8682
+      ]
+    },
+    {
+      "id": 6534,
+      "query": "Which anatomical structures lack the expression of genes or proteins that play a role in vesicle localization?",
+      "gold_ids": [
+        63824,
+        63826,
+        63952,
+        64313,
+        64338,
+        64799,
+        64902,
+        65509,
+        66747,
+        67302
+      ]
+    },
+    {
+      "id": 6538,
+      "query": "Which gene or protein that associates with the gene/protein implicated in defective ALG12, leading to ALG12-CDG (CDG-1g), also plays a role in the regulation of E-cadherin and MUC1 levels in epithelial cells?",
+      "gold_ids": [
+        449
+      ]
+    },
+    {
+      "id": 6540,
+      "query": "Identify the common gene targets that interact with both 3',5'-Dinitro-N-Acetyl-L-Thyronine and 2-Hydroxy-3,5-diiodobenzoic acid.",
+      "gold_ids": [
+        111
+      ]
+    },
+    {
+      "id": 6551,
+      "query": "Which biological mechanisms are involved in the interaction with genes or proteins that cause accelerated bone growth and development?",
+      "gold_ids": [
+        40996,
+        42179,
+        42658,
+        43153,
+        44487,
+        102209,
+        102685,
+        108601,
+        109498,
+        113614
+      ]
+    },
+    {
+      "id": 6566,
+      "query": "I am looking for pharmaceutical agents that function as BCR-ABL tyrosine kinase inhibitors and exhibit a synergistic effect when used in combination with Nilotinib. Additionally, these agents should be approved for the treatment of the same condition for which Nilotinib is indicated. Can you provide a list of such medications?",
+      "gold_ids": [
+        14207,
+        14794,
+        15030
+      ]
+    },
+    {
+      "id": 6587,
+      "query": "Which bodily structures lack the expression of genes or proteins commonly linked to lethargy?",
+      "gold_ids": [
+        63824,
+        63826,
+        63921,
+        64512,
+        64799,
+        66747
+      ]
+    },
+    {
+      "id": 6618,
+      "query": "Which body structures lack the gene or protein expression linked to the presence of Rhonchi?",
+      "gold_ids": [
+        63824,
+        66747
+      ]
+    },
+    {
+      "id": 6623,
+      "query": "Which medication that targets regions of abnormal bone formation exhibits a synergistic effect when combined with a medication that frequently induces Metaphyseal dysplasia as a side effect?",
+      "gold_ids": [
+        14416
+      ]
+    },
+    {
+      "id": 6657,
+      "query": "Which phenotypic manifestations or effects are associated with Dedifferentiated Liposarcoma subtypes?",
+      "gold_ids": [
+        22977,
+        23158,
+        23736,
+        24359,
+        24575,
+        24952,
+        25620,
+        25644,
+        33739
+      ]
+    },
+    {
+      "id": 6671,
+      "query": "Identify genes or proteins that interact with TJP2 and are associated with a common disease.",
+      "gold_ids": [
+        209
+      ]
+    },
+    {
+      "id": 6687,
+      "query": "Identify common genetic targets modulated by both Danazol and Estradiol acetate.",
+      "gold_ids": [
+        2387
+      ]
+    },
+    {
+      "id": 6695,
+      "query": "Which cellular structures interact with genes or proteins that are the targets of Aminodi(ethyloxy)ethylaminocarbonylbenzenesulfonamide?",
+      "gold_ids": [
+        55662,
+        55831,
+        56241,
+        56263,
+        56436,
+        124474,
+        125963,
+        126196
+      ]
+    },
+    {
+      "id": 6718,
+      "query": "What are the observed effects or phenotypes associated with different subtypes of endarteritis?",
+      "gold_ids": [
+        22404,
+        86759,
+        87255
+      ]
+    },
+    {
+      "id": 6731,
+      "query": "Which gene or protein is not expressed in both pulmonary tissue and renal tubular cells?",
+      "gold_ids": [
+        9976
+      ]
+    },
+    {
+      "id": 6739,
+      "query": "Which anatomical structures lack expression of genes or proteins linked to vision impairment?",
+      "gold_ids": [
+        64778,
+        65509
+      ]
+    },
+    {
+      "id": 6753,
+      "query": "Which medication acts on genes or proteins associated with carbohydrate metabolism and serves as a treatment for iron-deficiency anemia?",
+      "gold_ids": [
+        16341,
+        16344,
+        16345,
+        16346,
+        16347,
+        16348
+      ]
+    },
+    {
+      "id": 6763,
+      "query": "Identify genes or proteins that interact with TREM1 and share an associated effect or phenotype.",
+      "gold_ids": [
+        5834
+      ]
+    },
+    {
+      "id": 6770,
+      "query": "Could you provide me with a list of medicinal compounds which exhibit a synergistic effect when used in conjunction with Cycrimine for treating the same condition, and also target and activate dopamine receptors within the central nervous system to produce their therapeutic actions? I am specifically looking for drugs that complement Cycrimine's efficacy and have a central dopaminergic mechanism of action.",
+      "gold_ids": [
+        14139,
+        14220,
+        14321,
+        14830,
+        14904,
+        15138,
+        15193,
+        15291,
+        15333,
+        15490,
+        15493,
+        15772
+      ]
+    },
+    {
+      "id": 6772,
+      "query": "Which gene or protein engages with DLL1, facilitates Notch pathway activation through the ubiquitination of Notch receptors, and is linked to a biological outcome akin to that of DLL1?",
+      "gold_ids": [
+        4749
+      ]
+    },
+    {
+      "id": 6779,
+      "query": "Which pathways share interactions with genes or proteins involved in the Insulin receptor signaling cascade and possess the capability to activate IRS (Insulin Receptor Substrate) proteins?",
+      "gold_ids": [
+        62910,
+        128967
+      ]
+    },
+    {
+      "id": 6799,
+      "query": "What are the effects or phenotypes associated with eosinophilic esophagitis?",
+      "gold_ids": [
+        22262,
+        22978,
+        22988,
+        22989,
+        22999,
+        26336,
+        84456,
+        85042,
+        86154,
+        86179
+      ]
+    },
+    {
+      "id": 6815,
+      "query": "What are the common genetic targets of Asparaginase Erwinia chrysanthemi and 5-fluorouridine?",
+      "gold_ids": [
+        8503
+      ]
+    },
+    {
+      "id": 6869,
+      "query": "Which cellular structures engage with genes or proteins that the compound 2-(6-methylpyridin-2-yl)-N-pyridin-4-ylquinazolin-4-amine impacts?",
+      "gold_ids": [
+        55573,
+        55773,
+        55851,
+        56073,
+        56161,
+        56263,
+        124479,
+        124619
+      ]
+    },
+    {
+      "id": 6936,
+      "query": "Which cell structures engage with the genetic elements or molecular proteins influenced by the compound Ginsenoside Rg1?",
+      "gold_ids": [
+        55842,
+        56263,
+        125963
+      ]
+    },
+    {
+      "id": 6967,
+      "query": "Which cellular structures associate with the genes or proteins that the compound LY2181308 acts upon?",
+      "gold_ids": [
+        55858,
+        56040,
+        56073,
+        56241,
+        56436,
+        56475,
+        124249,
+        124455,
+        125994,
+        126747
+      ]
+    },
+    {
+      "id": 7013,
+      "query": "Which genes or proteins that are part of amyloid-beta precursor protein processing have the capability to engage with SAMHD1, and share similar functional outcomes or phenotypic expressions with it?",
+      "gold_ids": [
+        611
+      ]
+    },
+    {
+      "id": 7015,
+      "query": "Find medical conditions related to the AHR pathway that should not be treated with Lapatinib.",
+      "gold_ids": [
+        36544
+      ]
+    },
+    {
+      "id": 7028,
+      "query": "What are the observed effects or phenotypes associated with different subtypes of scleral diseases?",
+      "gold_ids": [
+        22335,
+        22388,
+        94254,
+        94483
+      ]
+    },
+    {
+      "id": 7065,
+      "query": "Which genes serve as common targets for both Calcitriol and Alfacalcidol?",
+      "gold_ids": [
+        8579
+      ]
+    },
+    {
+      "id": 7078,
+      "query": "Which side effects or phenotypes are associated with drugs transported by the SLC39A9 protein?",
+      "gold_ids": [
+        89055
+      ]
+    },
+    {
+      "id": 7205,
+      "query": "Identify diseases that have no drugs indicated for treatment and are linked to Nephrocalcinosis.",
+      "gold_ids": [
+        27830
+      ]
+    },
+    {
+      "id": 7213,
+      "query": "Which liver condition serves as a contraindication, barring the administration of typical medications prescribed for bladder cancer?",
+      "gold_ids": [
+        35565
+      ]
+    },
+    {
+      "id": 7226,
+      "query": "Which biological processes share a similar interaction pattern with genes or proteins as observed in the maintenance of paranodal junctions?",
+      "gold_ids": [
+        40379,
+        43640,
+        45262,
+        49382,
+        53372,
+        102604,
+        103289,
+        109207,
+        111174,
+        111819
+      ]
+    },
+    {
+      "id": 7253,
+      "query": "Which gene or protein, associated with ribosomal RNA processing and the assembly of the ribosomal large subunit, engages in interaction with the gene or protein implicated in the mitigation of Regorafenib resistance within PDGFR mutants?",
+      "gold_ids": [
+        11095,
+        11169
+      ]
+    },
+    {
+      "id": 7260,
+      "query": "Which pharmaceutical compound shares a gene or protein transporter with Estradiol cypionate and also possesses antiviral activity against hepatitis C virus replication?",
+      "gold_ids": [
+        14375,
+        14382,
+        14443
+      ]
+    },
+    {
+      "id": 7265,
+      "query": "Could you provide a list of medications that synergize with Solifenacin for the management of disorders characterized by overactive bladder contractions, share its antimuscarinic mode of action, and are prescribed for the same conditions as Solifenacin?",
+      "gold_ids": [
+        14292,
+        14425,
+        15103,
+        15137,
+        15212
+      ]
+    },
+    {
+      "id": 7268,
+      "query": "Search for diseases not currently treatable with any drugs that are linked to Necrolytic migratory erythema.",
+      "gold_ids": [
+        27646
+      ]
+    },
+    {
+      "id": 7292,
+      "query": "Which pharmacological agent, like Thioproperazine, utilizes the same gene or protein for transport, possesses anti-inflammatory properties, and functions dually as an antacid and a gentle antimicrobial?",
+      "gold_ids": [
+        14115,
+        14262
+      ]
+    },
+    {
+      "id": 7294,
+      "query": "Which anatomical structures lack the expression of genes or proteins implicated in heightened startle reflex?",
+      "gold_ids": [
+        64876
+      ]
+    },
+    {
+      "id": 7332,
+      "query": "Which medication that targets genes or proteins associated with ATP:ADP exchange to inhibit the function of osteoclasts is effective in preventing bone loss?",
+      "gold_ids": [
+        14665,
+        17428
+      ]
+    },
+    {
+      "id": 7333,
+      "query": "Could you identify common gene targets through which Hydrocortisone aceponate and Hydrocortisone exert their effects via binding to steroid ligands, resulting in unique protein conformational alterations?",
+      "gold_ids": [
+        1424,
+        2387
+      ]
+    },
+    {
+      "id": 7355,
+      "query": "Search for pathways associated with the inhibition of ERBB2 signaling via drug action and that also interact with genes or proteins shared by ERBB2.",
+      "gold_ids": [
+        62378
+      ]
+    },
+    {
+      "id": 7357,
+      "query": "Which condition, characterized by heightened skin sensitivity to light and UV radiation, should be considered a contraindication when prescribing medications used to treat epidermodysplasia verruciformis?",
+      "gold_ids": [
+        28756,
+        37762,
+        83759
+      ]
+    },
+    {
+      "id": 7387,
+      "query": "Search for diseases that lack associated treatment medications and are linked to Hematochezia.",
+      "gold_ids": [
+        27660
+      ]
+    },
+    {
+      "id": 7424,
+      "query": "Which proteins or genes have the capacity to engage with Phospholipase D2 (PLD2) in low oxygen environments and also play a role in modulating Hypoxia-Inducible Factor 1-alpha (HIF-1\u03b1) along with its subsequent impact on cellular processes?",
+      "gold_ids": [
+        497
+      ]
+    },
+    {
+      "id": 7440,
+      "query": "Which anatomical structures lack the expression of genes or proteins that interact with acetylation at lysine 4 on histone H3?",
+      "gold_ids": [
+        66747
+      ]
+    },
+    {
+      "id": 7449,
+      "query": "Search for a metabolic pathway involved in the breakdown of cysteine and homocysteine where both substrates interact with a common gene or protein.",
+      "gold_ids": [
+        127811
+      ]
+    },
+    {
+      "id": 7460,
+      "query": "Which anatomical structures lack the expression of genes or proteins that are involved in inhibiting the signaling pathway of transmembrane receptor protein serine/threonine kinases?",
+      "gold_ids": [
+        63680,
+        63826,
+        64338,
+        64799,
+        64902,
+        65509,
+        66747,
+        67302
+      ]
+    },
+    {
+      "id": 7514,
+      "query": "Which pharmaceutical compounds are associated with genes or proteins that have interactions within the mitochondrial intermembrane space?",
+      "gold_ids": [
+        14012
+      ]
+    },
+    {
+      "id": 7536,
+      "query": "Which anatomical structures lack the expression of genes or proteins that are involved in the interaction with the lipoprotein degradation pathway?",
+      "gold_ids": [
+        63359,
+        63826
+      ]
+    },
+    {
+      "id": 7553,
+      "query": "Which illness involving cerebral infarction must be avoided when prescribing medication for non-small cell lung cancer due to its non-compatibility as a contraindication?",
+      "gold_ids": [
+        30382,
+        33598,
+        35909,
+        38040
+      ]
+    },
+    {
+      "id": 7556,
+      "query": "Which anatomical structures lack the expression of genes or proteins associated with chromatin silencing activities at telomeres?",
+      "gold_ids": [
+        63824,
+        64876,
+        66747
+      ]
+    },
+    {
+      "id": 7563,
+      "query": "Is the gene/protein which engages in interaction with the entity associated with ALG14-CMS involved in the modulation of tissue-specific alternative splicing events, either by enhancement or suppression?",
+      "gold_ids": [
+        4955,
+        7932
+      ]
+    },
+    {
+      "id": 7572,
+      "query": "Which anatomical structures lack the expression of genes or proteins associated with the facilitation of the regulated secretory pathway?",
+      "gold_ids": [
+        63180,
+        66747
+      ]
+    },
+    {
+      "id": 7584,
+      "query": "Could you provide me with a gene or protein capable of interacting with TIMP2, sharing similar functions or phenotypes, and also known by any of the following aliases: MMP-15, MT2-MMP, MT2MMP, MTMMP2, or SMCP-2?",
+      "gold_ids": [
+        11514
+      ]
+    },
+    {
+      "id": 7609,
+      "query": "Which medication shares a gene or protein transporter with Cocaine and specifically blocks the reabsorption of norepinephrine to manage symptoms of ADHD?",
+      "gold_ids": [
+        14148,
+        14543
+      ]
+    },
+    {
+      "id": 7610,
+      "query": "Which pharmacological agents are linked to genes or proteins associated with Weibel-Palade bodies and exhibit an average plasma half-life of approximately 19 hours?",
+      "gold_ids": [
+        14557
+      ]
+    },
+    {
+      "id": 7615,
+      "query": "Which anatomical structures lack the expression of genes or proteins that interact with the serine phosphorylation process of STAT proteins?",
+      "gold_ids": [
+        64876,
+        65509
+      ]
+    },
+    {
+      "id": 7617,
+      "query": "Which type of porphyria, associated with symptoms such as enlarged spleen, anemia, sensitivity to light, skin lesions, buildup of hydroxymethylbilane, and high levels of uroporphyrins and coproporphyrins in the excretion, should be avoided when prescribing medications used to treat pityriasis simplex?",
+      "gold_ids": [
+        32977
+      ]
+    },
+    {
+      "id": 7628,
+      "query": "What are the effects or phenotypes associated with a specific subtype of nerve compression syndrome?",
+      "gold_ids": [
+        22457,
+        22759,
+        26092,
+        85478,
+        87376,
+        89177,
+        89234
+      ]
+    },
+    {
+      "id": 7629,
+      "query": "Which gene/protein engages in interaction with the one associated with Essential fructosuria and possesses the ability to control various facets of transcriptional regulation via its bonds with different DNA sequences and protein partners?",
+      "gold_ids": [
+        71,
+        1314,
+        8160
+      ]
+    },
+    {
+      "id": 7636,
+      "query": "Could you identify a pharmaceutical agent that, like Morphine, interacts with a shared gene or protein transporter, and additionally inhibits both types of the 5\u03b1-reductase enzyme responsible for converting testosterone to dihydrotestosterone?",
+      "gold_ids": [
+        14305
+      ]
+    },
+    {
+      "id": 7647,
+      "query": "Which anatomical structures lack expression of genes or proteins that are involved in the modulation of pathway-specific SMAD protein phosphorylation?",
+      "gold_ids": [
+        63921,
+        63952,
+        64512,
+        67302
+      ]
+    },
+    {
+      "id": 7654,
+      "query": "Search for disorders unassociated with any approved treatments that also present with visual field impairments.",
+      "gold_ids": [
+        27726
+      ]
+    },
+    {
+      "id": 7704,
+      "query": "Identify genes or proteins that demonstrate interaction with MIER2 and share a link with a mutual disease.",
+      "gold_ids": [
+        5356
+      ]
+    },
+    {
+      "id": 7715,
+      "query": "Which pharmacological agents, mediated by gene or protein interactions in dendritic structures, are formulated to neutralize stomach acid, thereby increasing post-digestive pH levels?",
+      "gold_ids": [
+        14441,
+        14486
+      ]
+    },
+    {
+      "id": 7729,
+      "query": "Identify the cell structures that interact with genes or proteins that are the focus of 4-Carbamoyl-4-{[6-(Difluoro-Phosphono-Methyl)-Naphthalene-2-Carbonyl]-Amino}-Butyric Acid's mechanism of action.",
+      "gold_ids": [
+        55635,
+        56032,
+        56263,
+        56319,
+        56363,
+        56436,
+        124413,
+        125776,
+        126077
+      ]
+    },
+    {
+      "id": 7740,
+      "query": "Identify genes or proteins capable of interacting with CSNK2A1, sharing associated phenotypes/effects, and involved in the regulation of neural development.",
+      "gold_ids": [
+        470,
+        611,
+        799
+      ]
+    },
+    {
+      "id": 7747,
+      "query": "Search for conditions lacking any approved treatments that correlate with elevated or decreased alpha-fetoprotein concentrations.",
+      "gold_ids": [
+        27699
+      ]
+    },
+    {
+      "id": 7753,
+      "query": "Find health conditions linked to the HRH1 gene that should not be treated with Reserpine.",
+      "gold_ids": [
+        33605
+      ]
+    },
+    {
+      "id": 7763,
+      "query": "Which anatomical structures lack the expression of genes or proteins linked to cardiogenic shock?",
+      "gold_ids": [
+        63180,
+        63680,
+        64799,
+        64902,
+        65138,
+        66747,
+        66760,
+        67302,
+        68030
+      ]
+    },
+    {
+      "id": 7773,
+      "query": "Search for diseases not treatable with any current medications that are linked to urinary incontinence.",
+      "gold_ids": [
+        27630
+      ]
+    },
+    {
+      "id": 7775,
+      "query": "Which pharmacological agent not only hinders glycolytic processes through the suppression of hexokinase activity but also exerts its effect on genes or proteins associated with the function of glucosamine kinase?",
+      "gold_ids": [
+        18611
+      ]
+    },
+    {
+      "id": 7792,
+      "query": "Identify the common gene targets for both 3',5'-Dinitro-N-Acetyl-L-Thyronine and 2,6-dibromo-4-[(E)-2-phenylethenyl]phenol.",
+      "gold_ids": [
+        111
+      ]
+    },
+    {
+      "id": 7797,
+      "query": "Can you name medications that not only exhibit a synergistic effect alongside Meropenem in treating the conditions Meropenem is prescribed for but also impede the synthesis of bacterial cell walls?",
+      "gold_ids": [
+        14167,
+        14318,
+        17376,
+        20203,
+        20208,
+        20235,
+        20249,
+        20250,
+        20398,
+        20414
+      ]
+    },
+    {
+      "id": 7845,
+      "query": "Which medications act upon the genetic or proteomic elements involved with the function of phosphoribosylformylglycinamidine (FGAM) synthase?",
+      "gold_ids": [
+        15908
+      ]
+    },
+    {
+      "id": 7875,
+      "query": "Which gene is responsible for producing a type II sodium-phosphate cotransporter that facilitates the transport of pharmaceuticals that exhibit synergistic effects when combined with Dantron?",
+      "gold_ids": [
+        1983,
+        3337,
+        6239,
+        8092,
+        11665
+      ]
+    },
+    {
+      "id": 7877,
+      "query": "Which gene or protein is not expressed in either the salivary gland or the deltoid muscle?",
+      "gold_ids": [
+        57463
+      ]
+    },
+    {
+      "id": 7889,
+      "query": "Which phenotype or side effect can be attributed to a medication that is transported by the gene product of SLC30A5?",
+      "gold_ids": [
+        89055
+      ]
+    },
+    {
+      "id": 7934,
+      "query": "Which anatomical structures lack expression of genes or proteins involved in the modulation of isotype switching?",
+      "gold_ids": [
+        63824,
+        66747
+      ]
+    },
+    {
+      "id": 7978,
+      "query": "Which genetic entity or associated protein, known to interact with and regulate activin A, exhibits expression within neural tissue yet remains unexpressed in tracheal cells?",
+      "gold_ids": [
+        56582
+      ]
+    },
+    {
+      "id": 7986,
+      "query": "Which pharmacological agent shares a gene or protein transporter with Promethazine and also exhibits both antibacterial and antifungal characteristics?",
+      "gold_ids": [
+        14253,
+        14262,
+        14300,
+        14431,
+        14444
+      ]
+    },
+    {
+      "id": 8001,
+      "query": "Could you provide the name of an over-the-counter medication that shares a gene or protein transporter with Medrysone and is frequently used to alleviate symptoms such as runny nose, nasal congestion, postnasal drip, sneezing, and throat itchiness?",
+      "gold_ids": [
+        14014,
+        14018,
+        14020,
+        14030,
+        14036,
+        14038,
+        14040
+      ]
+    },
+    {
+      "id": 8033,
+      "query": "Which proteins or genes engage in interaction with the ABC subfamily C member 2, or are associated with the toxicity of the botulinum toxin type D gene/protein?",
+      "gold_ids": [
+        3181
+      ]
+    },
+    {
+      "id": 8050,
+      "query": "Which compound shares a gene or protein transporter with Lumacaftor and also serves as an inhibitor of the enzyme quinone reductase 2, which is the same enzyme targeted by another medication?",
+      "gold_ids": [
+        14359
+      ]
+    },
+    {
+      "id": 8057,
+      "query": "Could you provide me with a list of effective alpha-blocking agents with sympatholytic properties that can work in conjunction with Prazosin to enhance its effects, particularly those approved for conditions treated by Prazosin?",
+      "gold_ids": [
+        14202,
+        14809,
+        15108,
+        16303,
+        17304,
+        20310,
+        20596
+      ]
+    },
+    {
+      "id": 8075,
+      "query": "Could you provide a list of medications that interact synergistically with Obinutuzumab for the treatment of its indicated conditions, possess a fast plasma clearance rate with a half-life ranging from 30 minutes to 3 hours, and enhance the therapeutic efficacy of Obinutuzumab?",
+      "gold_ids": [
+        14919
+      ]
+    },
+    {
+      "id": 8086,
+      "query": "Identify genes or proteins that demonstrate interaction with Junctophilin-2 (JPH2) and share an association with a common disease.",
+      "gold_ids": [
+        3967
+      ]
+    },
+    {
+      "id": 8105,
+      "query": "Search for medical conditions lacking approved pharmacological treatments that are linked to lower limb muscular abnormalities.",
+      "gold_ids": [
+        27808
+      ]
+    },
+    {
+      "id": 8127,
+      "query": "Identify common gene targets modulated by both Niacin and Dantrolene.",
+      "gold_ids": [
+        8503
+      ]
+    },
+    {
+      "id": 8179,
+      "query": "Find health conditions linked to TDO2 enzyme dysfunction that should not be treated with Valproic acid.",
+      "gold_ids": [
+        27933
+      ]
+    },
+    {
+      "id": 8183,
+      "query": "Could you provide information on any medications that interact synergistically with Edetic Acid in the treatment of a particular condition, also possess stomach acid neutralizing properties, and are prescribed for the management of ulcers or acid reflux?",
+      "gold_ids": [
+        20503
+      ]
+    },
+    {
+      "id": 8195,
+      "query": "Search for diseases that have no drugs indicated for treatment and are linked to Erythema.",
+      "gold_ids": [
+        27214
+      ]
+    },
+    {
+      "id": 8201,
+      "query": "Which cellular structures engage in interactions with genes or proteins that are the focus of [3-(1-Benzyl-3-Carbamoylmethyl-2-Methyl-1h-Indol-5-Yloxy)-Propyl-]-Phosphonic Acid?",
+      "gold_ids": [
+        55767,
+        56032,
+        56174,
+        56263,
+        124245,
+        126093,
+        126196
+      ]
+    },
+    {
+      "id": 8218,
+      "query": "Which medications interact synergistically with Octreotide and are approved for treating acromegaly through inhibition of growth hormone receptors similar to the mechanism of Octreotide?",
+      "gold_ids": [
+        14695,
+        15584
+      ]
+    },
+    {
+      "id": 8229,
+      "query": "Which cellular structures or organelles are associated with the interaction of genes or proteins modulated by Pregnenolone?",
+      "gold_ids": [
+        55538,
+        55956,
+        56032,
+        56073,
+        56173,
+        56207,
+        56241,
+        56436,
+        124249,
+        126196
+      ]
+    },
+    {
+      "id": 8267,
+      "query": "Which biological processes share a common interaction pattern with genes or proteins involved in the positive regulation of complement-dependent cytotoxicity?",
+      "gold_ids": [
+        39920,
+        39999,
+        40052,
+        42939,
+        48674,
+        51361,
+        106711,
+        110735
+      ]
+    },
+    {
+      "id": 8284,
+      "query": "Which gene or protein harbors an EF-hand motif, modulates mitochondrial structure and calcium trafficking, is capable of interaction with the protein encoded by gene C12orf57, and is implicated in the same medical condition as C12orf57?",
+      "gold_ids": [
+        6610
+      ]
+    },
+    {
+      "id": 8293,
+      "query": "Which pharmacological agent, acting on glutamatergic synapses, helps regulate phosphorus concentrations in the serum of adult chronic kidney disease patients on dialysis, and is associated with specific genes or proteins?",
+      "gold_ids": [
+        14119,
+        14120
+      ]
+    },
+    {
+      "id": 8314,
+      "query": "Which cellular structures are engaged in interactions with genes or proteins that are the targets of Biopterin?",
+      "gold_ids": [
+        56241,
+        56436,
+        124249,
+        125013,
+        126196
+      ]
+    },
+    {
+      "id": 8348,
+      "query": "Which gene or protein, involved in the heat shock response and found in neurons, is not expressed in the metanephric glomerulus but is responsible for encoding a molecule that is implicated in the facilitation of smooth muscle relaxation?",
+      "gold_ids": [
+        6131
+      ]
+    },
+    {
+      "id": 8392,
+      "query": "Could you specify the particular phenotype or effect associated with a subtype of articulation disorder?",
+      "gold_ids": [
+        22671,
+        22715,
+        94402
+      ]
+    },
+    {
+      "id": 8395,
+      "query": "Find health conditions linked to the protein IGFBP5 that should not be treated with Medroxyprogesterone acetate.",
+      "gold_ids": [
+        32617
+      ]
+    },
+    {
+      "id": 8415,
+      "query": "Identify conditions lacking pharmacological treatments that are linked to brain tumors.",
+      "gold_ids": [
+        27776
+      ]
+    },
+    {
+      "id": 8425,
+      "query": "Which conditions are marked by intense osteoporosis and premature spontaneous fractures, lack approved pharmacological treatments, and show atypical results in the isoelectric focusing of serum transferrin tests?",
+      "gold_ids": [
+        27611
+      ]
+    },
+    {
+      "id": 8464,
+      "query": "Which medications act upon the genes or proteins associated with the enzymatic function of omega-hydroxylating long-chain fatty acids?",
+      "gold_ids": [
+        14586
+      ]
+    },
+    {
+      "id": 8534,
+      "query": "Which gene or protein, predominantly active in the liver, kidneys, and intestines, facilitates the transport of pharmacological agents that exhibit synergistic effects when combined with Tegafur-uracil?",
+      "gold_ids": [
+        1432,
+        3181,
+        3484,
+        3901,
+        4152,
+        5385,
+        6964,
+        8458,
+        10133,
+        11017,
+        11881,
+        12713,
+        13098,
+        13259,
+        33894,
+        34107
+      ]
+    },
+    {
+      "id": 8554,
+      "query": "Which ocular infection-causing conditions would render the pharmacological treatment for exudative vitreoretinopathy unsuitable?",
+      "gold_ids": [
+        33581,
+        37641
+      ]
+    },
+    {
+      "id": 8576,
+      "query": "Search for conditions with no approved treatments linked to liver scarring (Hepatic fibrosis).",
+      "gold_ids": [
+        27772
+      ]
+    },
+    {
+      "id": 8583,
+      "query": "Which gene or protein is consistently not expressed in both the fallopian tube and the Brodmann area 46 as identified in 1909?",
+      "gold_ids": [
+        9652
+      ]
+    },
+    {
+      "id": 8595,
+      "query": "Which gene or protein is not expressed in the frontal cortex as well as the cerebellum?",
+      "gold_ids": [
+        78586
+      ]
+    },
+    {
+      "id": 8617,
+      "query": "What are the genes or proteins that engage with those associated with Lipoxin (LX) synthesis and exert regulatory effects on protein kinase inhibitor activity?",
+      "gold_ids": [
+        1827
+      ]
+    },
+    {
+      "id": 8630,
+      "query": "Search for pathways involving chemokine receptors that bind to chemokines, where both elements interact with a common gene or protein.",
+      "gold_ids": [
+        62657
+      ]
+    },
+    {
+      "id": 8644,
+      "query": "Could you tell me which medication shares a genetic or protein transporter with Flurbiprofen and also acts to lower tissue viscosity briefly by a similar process?",
+      "gold_ids": [
+        14030,
+        14050,
+        14126,
+        14228,
+        14262,
+        14269,
+        14312,
+        14315,
+        14322,
+        14489
+      ]
+    },
+    {
+      "id": 8656,
+      "query": "Which biological mechanisms are engaged by the gene or protein linked to reduced fetal activity?",
+      "gold_ids": [
+        41047,
+        43796,
+        44199,
+        44265,
+        45481,
+        45982,
+        46381,
+        46420,
+        47745,
+        49125
+      ]
+    },
+    {
+      "id": 8688,
+      "query": "Which biological processes share interaction patterns similar to those found in the metabolism of fructosamine involving genes or proteins?",
+      "gold_ids": [
+        40469,
+        40784,
+        41751,
+        43108,
+        43727,
+        45099,
+        51679
+      ]
+    },
+    {
+      "id": 8761,
+      "query": "Which anatomical structures fail to exhibit the expression of genes or proteins involved in the interaction with axial mesodermal cell fate determination?",
+      "gold_ids": [
+        63180,
+        66747,
+        67302
+      ]
+    },
+    {
+      "id": 8828,
+      "query": "Which biological processes share the characteristic interaction patterns seen in the regulation of postsynaptic specialization assembly involving genes or proteins?",
+      "gold_ids": [
+        40454,
+        43630,
+        44971,
+        44979,
+        46645,
+        49878,
+        50273,
+        51073,
+        53315,
+        103428
+      ]
+    },
+    {
+      "id": 8841,
+      "query": "Identify a gene or protein that interacts with SLC4A10 and is linked to a similar effect or phenotype.",
+      "gold_ids": [
+        22
+      ]
+    },
+    {
+      "id": 8907,
+      "query": "Identify diseases that have no drugs indicated for treatment and are linked to diminished eyesight clarity.",
+      "gold_ids": [
+        27793
+      ]
+    },
+    {
+      "id": 8909,
+      "query": "Which illness, characterized by blockage of the pulmonary artery or its subdivisions due to an embolus, renders medications typically prescribed for respiratory failure inadvisable?",
+      "gold_ids": [
+        33699
+      ]
+    },
+    {
+      "id": 8910,
+      "query": "Which medications not only exhibit a synergistic effect alongside Adalimumab in the management of identical conditions but also engage with the intracellular glucocorticoid receptor to produce their therapeutic outcomes?",
+      "gold_ids": [
+        14019,
+        14023,
+        14024,
+        14028,
+        14030,
+        14034,
+        14042,
+        14269,
+        14320,
+        15003
+      ]
+    },
+    {
+      "id": 8922,
+      "query": "Are there any compounds, chaperoned by genes or proteins that interface with lysosomal function, that exhibit antioxidant properties within mitochondrial structures and cell membranes?",
+      "gold_ids": [
+        14108,
+        14109,
+        14110
+      ]
+    },
+    {
+      "id": 8971,
+      "query": "Identify the common gene targets implicated in the action of both Heparin and Dantrolene.",
+      "gold_ids": [
+        8503
+      ]
+    },
+    {
+      "id": 9039,
+      "query": "Is there a shared gene or protein transporter involved in the pharmacodynamics or pharmacokinetics of Phenytoin and Synthetic Conjugated Estrogens, given that Phenytoin is frequently used in the treatment of epilepsy?",
+      "gold_ids": [
+        14141,
+        14330,
+        14505,
+        14508,
+        14522
+      ]
+    },
+    {
+      "id": 9068,
+      "query": "Which renal condition is typically considered a contraindication for medications commonly used to treat sickle cell anemia?",
+      "gold_ids": [
+        35764
+      ]
+    },
+    {
+      "id": 9078,
+      "query": "Identify common gene targets associated with both E. coli Asparaginase and Synthetic Conjugated Estrogens Type B.",
+      "gold_ids": [
+        8503
+      ]
+    },
+    {
+      "id": 9099,
+      "query": "Which pharmaceutical agent acts on genes or proteins associated with diiodophenylpyruvate reductase to manage simple cases of Plasmodium falciparum infection?",
+      "gold_ids": [
+        15242
+      ]
+    },
+    {
+      "id": 9162,
+      "query": "Which gene or protein is not expressed in either the lymph node or the metanephros?",
+      "gold_ids": [
+        9748
+      ]
+    },
+    {
+      "id": 9195,
+      "query": "Identify pathways associated with RIP-induced NFkB activation involving ZBP1 interaction, where both elements are connected to a common gene or protein.",
+      "gold_ids": [
+        62432
+      ]
+    },
+    {
+      "id": 9227,
+      "query": "Do drugs associated with genes or proteins involved in the endoplasmic reticulum's quality control compartment incorporate iron in the form of ferric ions?",
+      "gold_ids": [
+        14119,
+        14120
+      ]
+    },
+    {
+      "id": 9261,
+      "query": "Which gene or protein is consistently not present in the nucleus accumbens of the brain?",
+      "gold_ids": [
+        58939
+      ]
+    },
+    {
+      "id": 9265,
+      "query": "Identify genes or proteins that are expressed in the gall bladder but not present in the deltoid muscle.",
+      "gold_ids": [
+        8682
+      ]
+    },
+    {
+      "id": 9294,
+      "query": "Which pharmaceutical agent exhibits a synergistic effect when paired with a medication known for causing Coarctation of the aorta as an adverse reaction, also characterized by an exceptionally prolonged half-life approximately 70 hours in duration, thereby extending its presence and influence within the human system?",
+      "gold_ids": [
+        14302,
+        14452,
+        14458,
+        14460,
+        15238,
+        15575,
+        19030
+      ]
+    },
+    {
+      "id": 9296,
+      "query": "Which organic cation transporter gene or protein facilitates the movement of pharmaceuticals that exhibit synergistic effects when combined with Benzylpenicilloyl polylysine?",
+      "gold_ids": [
+        1311,
+        3484,
+        5385,
+        5481,
+        9487,
+        11017,
+        11624,
+        11881,
+        12713,
+        34478,
+        59380
+      ]
+    },
+    {
+      "id": 9412,
+      "query": "Which protein or gene is consistently unexpressed in the epithelial tissue of the nasal cavity and kidneys in adult mammals?",
+      "gold_ids": [
+        10542
+      ]
+    },
+    {
+      "id": 9426,
+      "query": "Which cellular structures are involved in the interaction with genes or proteins that are affected by the compound N-(3-cyano-4,5,6,7-tetrahydro-1-benzothien-2-yl)-2-fluorobenzamide?",
+      "gold_ids": [
+        55757,
+        55898,
+        56073,
+        56241,
+        56263,
+        56436,
+        124249,
+        124518,
+        125013
+      ]
+    },
+    {
+      "id": 9465,
+      "query": "Which gene or protein is not expressed in either the small intestine or the thymus?",
+      "gold_ids": [
+        1996
+      ]
+    },
+    {
+      "id": 9469,
+      "query": "Which illnesses linked to GSK3A expression trigger symptoms like anxiety, compulsions, obsessions, or phobias, and also caution against the use of Zopiclone?",
+      "gold_ids": [
+        27933,
+        37703
+      ]
+    },
+    {
+      "id": 9476,
+      "query": "Which gene or protein is not expressed in either the cerebral cortex or the vastus lateralis muscle?",
+      "gold_ids": [
+        7380
+      ]
+    },
+    {
+      "id": 9485,
+      "query": "Which pharmaceutical compounds are associated with genes or proteins that have interactions with the cortical actin cytoskeleton?",
+      "gold_ids": [
+        14558
+      ]
+    },
+    {
+      "id": 9518,
+      "query": "Which anatomical structures lack the expression of genes or proteins that engage with the hormone-driven apoptotic signaling pathway?",
+      "gold_ids": [
+        63680,
+        63824,
+        63921,
+        63952,
+        64253,
+        64470,
+        66747,
+        67302
+      ]
+    },
+    {
+      "id": 9548,
+      "query": "Which phenotypic outcome or side effect is associated with a drug that is conveyed by the SEC14L4 transporter protein?",
+      "gold_ids": [
+        22539,
+        23002,
+        23073,
+        23158,
+        23799,
+        24337,
+        24461,
+        25945
+      ]
+    },
+    {
+      "id": 9556,
+      "query": "Which gene or protein engages in interaction with the one that, being responsible for coding a gap junction protein and forming channels that enable the passage of small molecules between cells, is associated with the assembly of connexins into hexameric structures known as connexons?",
+      "gold_ids": [
+        642,
+        2943,
+        5550,
+        8347,
+        10379
+      ]
+    },
+    {
+      "id": 9630,
+      "query": "Which investigational compounds in solid form bind to or otherwise modulate genes or proteins associated with phosphatidylinositol transfer activity?",
+      "gold_ids": [
+        18923,
+        18924
+      ]
+    },
+    {
+      "id": 9677,
+      "query": "Which anatomical structures lack the expression of genes or proteins that facilitate the enhancement of endothelial cell movement toward fibroblast growth factor due to positive regulatory interactions?",
+      "gold_ids": [
+        63921,
+        63952,
+        66747
+      ]
+    },
+    {
+      "id": 9678,
+      "query": "Which genes or proteins that engage with those associated with Morquio Syndrome A (MPS IV) also function to initiate transcription by binding to pyrimidine-rich initiator elements and E-box motifs?",
+      "gold_ids": [
+        1182,
+        1758
+      ]
+    },
+    {
+      "id": 9711,
+      "query": "Identify a biological pathway associated with signal attenuation which also exhibits interaction with a common gene or protein.",
+      "gold_ids": [
+        62607
+      ]
+    },
+    {
+      "id": 9713,
+      "query": "Which illnesses are linked to glycogen synthase kinase 3 beta (GSK3B) and have a known adverse reaction with the drug Brompheniramine, leading to severe myocardial necrosis due to disrupted blood flow?",
+      "gold_ids": [
+        37180,
+        83823,
+        83824
+      ]
+    },
+    {
+      "id": 9724,
+      "query": "Which medical conditions are linked to the ADCY8 gene and characterized by a persistent depressive state over a period of at least two years, and additionally, should not be treated with Hyoscyamine?",
+      "gold_ids": [
+        37703,
+        83760
+      ]
+    },
+    {
+      "id": 9770,
+      "query": "Identify common gene targets for the compounds N-(M-Trifluoromethylphenyl) Phenoxazine-4,6-Dicarboxylic Acid and Methyl N-[(2',4'-Difluoro-4-Hydroxy-5-Iodobiphenyl-3-yl)Carbonyl]-Beta-Alaninate.",
+      "gold_ids": [
+        111
+      ]
+    },
+    {
+      "id": 9855,
+      "query": "What common genes do Rimexolone and CRx-119 both affect?",
+      "gold_ids": [
+        1424
+      ]
+    },
+    {
+      "id": 9889,
+      "query": "Search for pathways associated with TLR3-mediated TICAM1-dependent apoptosis where there is a common gene or protein interaction involved.",
+      "gold_ids": [
+        62466
+      ]
+    },
+    {
+      "id": 9898,
+      "query": "Is there evidence that the proteins encoded by the OAT1 gene and the OAT3 gene, which are known for shuttling organic anions and dicarboxylates through cellular barriers, also facilitate the transmembrane movement of any pharmaceuticals that exhibit synergistic effects when used in conjunction with Tranexamic acid?",
+      "gold_ids": [
+        3181,
+        3419,
+        5573,
+        10133,
+        13098,
+        13509,
+        33894,
+        34107,
+        56616,
+        56673,
+        57879
+      ]
+    },
+    {
+      "id": 9914,
+      "query": "I'm looking for medications that interact synergistically with Moexipril and are also used to treat the same condition. Additionally, these drugs should block sodium and chloride reabsorption by inhibiting the Na+/Cl- cotransporter in the same area of the kidney as Furosemide does. Can you provide a list of such drugs?",
+      "gold_ids": [
+        14133,
+        14152,
+        14217,
+        14240,
+        14331,
+        14763,
+        15789,
+        16788,
+        17148,
+        17344,
+        20316,
+        20319
+      ]
+    },
+    {
+      "id": 9922,
+      "query": "Is there a pharmacological agent known to affect the gene or protein functions associated with L-asparagine transmembrane transportation, which also possesses immunomodulatory and antioxidant properties? I am exploring treatment options that offer a multifaceted therapeutic approach by modulating a singular biological process.",
+      "gold_ids": [
+        15907
+      ]
+    },
+    {
+      "id": 9942,
+      "query": "Which phenotypic manifestations or effects are associated with intestinal endometriosis?",
+      "gold_ids": [
+        22186,
+        25908,
+        89614
+      ]
+    },
+    {
+      "id": 9962,
+      "query": "Search for diseases without any approved treatments that are linked to Pulmonary Fibrosis.",
+      "gold_ids": [
+        27618
+      ]
+    },
+    {
+      "id": 10014,
+      "query": "Which gene/protein involved in proteostasis regulation via the ubiquitination pathway interacts with the gene/protein associated with GLI transcription factors at the promoters of Hedgehog-responsive genes?",
+      "gold_ids": [
+        78,
+        189,
+        263,
+        658,
+        699,
+        1788,
+        3428,
+        4646,
+        4693,
+        5009,
+        5382,
+        6015,
+        6563,
+        9678
+      ]
+    },
+    {
+      "id": 10026,
+      "query": "What are the common genetic targets for the compounds 4-(1,3-Benzoxazol-2-yl)-2,6-dibromophenol and 1-Naphthylamine-5-sulfonic acid?",
+      "gold_ids": [
+        111
+      ]
+    },
+    {
+      "id": 10035,
+      "query": "Identify proteins or genes that interact with CACNA1S and share an association with a common disease.",
+      "gold_ids": [
+        8646
+      ]
+    },
+    {
+      "id": 10041,
+      "query": "Which side effects or phenotypes are associated with a drug that is transported by the SLC30A2 protein?",
+      "gold_ids": [
+        89055
+      ]
+    },
+    {
+      "id": 10087,
+      "query": "Which gene or protein, acting as a calcium sensor in vesicular transport and secretion, is deficient in pancreatic and deltoid muscle tissues?",
+      "gold_ids": [
+        10542
+      ]
+    },
+    {
+      "id": 10124,
+      "query": "Which specific phenotypes or effects are associated with the subtype of pulmonary embolism that occurs during the puerperium?",
+      "gold_ids": [
+        23866,
+        94509,
+        94523
+      ]
+    },
+    {
+      "id": 10140,
+      "query": "What are the common gene targets for 1-Naphthylamine-5-sulfonic acid and 2',6'-Difluorobiphenyl-4-carboxylic acid?",
+      "gold_ids": [
+        111
+      ]
+    },
+    {
+      "id": 10187,
+      "query": "Identify the common gene targets that interact with both Tegafur and Levothyroxine.",
+      "gold_ids": [
+        8503
+      ]
+    },
+    {
+      "id": 10323,
+      "query": "Which gene or protein engages in interaction with the one involved in the IRF3-triggered activation of type 1 interferon and concurrently contributes to cellular defense against oxidative stress?",
+      "gold_ids": [
+        320,
+        527,
+        1606,
+        1783,
+        2593,
+        3313,
+        5507,
+        5609,
+        7396,
+        9219
+      ]
+    },
+    {
+      "id": 10478,
+      "query": "Which gene or protein is consistently undetected in both the frontal cortex and skeletal muscle tissues?",
+      "gold_ids": [
+        8540
+      ]
+    },
+    {
+      "id": 10510,
+      "query": "Could you assist me in identifying a medication that shares a typical gene or protein transporter with Technetium Tc-99m oxidronate and possesses a half-life ranging from 19 to 27 hours?",
+      "gold_ids": [
+        14144,
+        14211,
+        14284,
+        14427
+      ]
+    },
+    {
+      "id": 10521,
+      "query": "Which medications, associated with genes or proteins linked to stereocilia function, are known to increase gastric pH levels?",
+      "gold_ids": [
+        14441,
+        14486
+      ]
+    },
+    {
+      "id": 10540,
+      "query": "Identify pathways associated with processive synthesis during lagging strand replication that also interact with a common gene or protein.",
+      "gold_ids": [
+        128873
+      ]
+    },
+    {
+      "id": 10564,
+      "query": "Which gene or protein, possessing a SH3 domain and displaying guanyl-nucleotide exchange factor as well as protein kinase inhibitor functions, interacts with a gene or protein that is influenced by XAV939 in stabilizing AXIN, and that also interacts with another gene/protein exhibiting SH3 domain binding along with guanyl-nucleotide exchange factor and protein kinase inhibitor capabilities?",
+      "gold_ids": [
+        6268,
+        13454
+      ]
+    },
+    {
+      "id": 10579,
+      "query": "What are the observed effects or phenotypes associated with the subtype of neurocirculatory asthenia?",
+      "gold_ids": [
+        22447,
+        22759
+      ]
+    },
+    {
+      "id": 10583,
+      "query": "Is there a drug composed of a solid ferric ion that is facilitated by genes or proteins linked to the sarcoplasmic reticulum, which aids in the regulation of calcium ion flux into and out of the sarcoplasmic reticulum?",
+      "gold_ids": [
+        14119,
+        14120
+      ]
+    },
+    {
+      "id": 10615,
+      "query": "Which substance, essential for numerous enzymes' functionality and acts as a cofactor within the body, is associated with genes or proteins that have interactions with axonal structures?",
+      "gold_ids": [
+        14012
+      ]
+    },
+    {
+      "id": 10634,
+      "query": "Find health conditions linked to the AUTS2 gene that should not be treated with Tetryzoline.",
+      "gold_ids": [
+        33575
+      ]
+    },
+    {
+      "id": 10676,
+      "query": "Which genes encode proteins that serve as common targets for both Cholecalciferol and Cholecalciferol?",
+      "gold_ids": [
+        8579
+      ]
+    },
+    {
+      "id": 10683,
+      "query": "Identify biological pathways associated with the co-occurrence of t(4;14) translocations in FGFR3 and interaction with a shared gene or protein.",
+      "gold_ids": [
+        62577
+      ]
+    },
+    {
+      "id": 10712,
+      "query": "What conditions exhibit no known drug treatments, are linked to bilateral sensorineural auditory loss, and also correlate with cognitive decline?",
+      "gold_ids": [
+        27159
+      ]
+    },
+    {
+      "id": 10730,
+      "query": "Which gene or protein facilitates the transport of drugs that exhibit synergistic effects when combined with 3-isobutyl-1-methyl-7H-xanthine, similar to the function of ATP binding cassette subfamily B member 1?",
+      "gold_ids": [
+        4152
+      ]
+    },
+    {
+      "id": 10736,
+      "query": "Which common genes or proteins act as receptors or binding sites for both Hydrocortisone phosphate and Prednisone?",
+      "gold_ids": [
+        1424
+      ]
+    },
+    {
+      "id": 10739,
+      "query": "Which biological processes share a similar interaction pattern with genes or proteins as observed in the arginine degradation pathway leading to glutamate production?",
+      "gold_ids": [
+        44514,
+        52699,
+        101822,
+        110434,
+        115030
+      ]
+    },
+    {
+      "id": 10757,
+      "query": "I am looking for information regarding any gene or protein that functions as an interaction partner with IFT74 and demonstrates an association with diseases related to IFT74. Specifically, I am interested in those that are involved in cell cycle regulation and ciliogenesis, similar to intraflagellar transport 27 protein. Could someone provide insights or references about such genes or proteins that share these functional and pathological characteristics with IFT74 for advanced study purposes?",
+      "gold_ids": [
+        6299
+      ]
+    },
+    {
+      "id": 10763,
+      "query": "Identify genes or proteins that exhibit interaction with TAC3 and are also implicated in a common disease.",
+      "gold_ids": [
+        12937
+      ]
+    },
+    {
+      "id": 10772,
+      "query": "Which cellular structures are involved in the interaction with genes or proteins that Avanafil influences?",
+      "gold_ids": [
+        56436
+      ]
+    },
+    {
+      "id": 10790,
+      "query": "Identify genes or proteins that interact with IL36RN and share an association with a common disease.",
+      "gold_ids": [
+        1064
+      ]
+    },
+    {
+      "id": 10824,
+      "query": "Which phenotypic manifestations or effects are associated with subtypes of hairy cell leukemia?",
+      "gold_ids": [
+        22757,
+        23970,
+        84890,
+        86308
+      ]
+    },
+    {
+      "id": 10826,
+      "query": "Which cellular structures are involved in interactions with genes or proteins that are the focus of 2-[{4-[(2S)-2-{[(Allyloxy)carbonyl]amino}-3-({4-[3-hydroxy-2-(methoxycarbonyl)phenoxy]butyl}amino)-3-oxopropyl]phenyl}(carboxycarbonyl)amino]benzoic acid?",
+      "gold_ids": [
+        55635,
+        56032,
+        56263,
+        56319,
+        56363,
+        56436,
+        124413,
+        125776,
+        126077
+      ]
+    },
+    {
+      "id": 10837,
+      "query": "Which gene or protein is not expressed in adipose tissue and simultaneously lacks presence in the medial globus pallidus?",
+      "gold_ids": [
+        34525
+      ]
+    },
+    {
+      "id": 10856,
+      "query": "Which medication shares a gene or protein transporter with Nomifensine and selectively engages mutant proteins in cancer cells, aiming to reduce adverse effects on normal tissue?",
+      "gold_ids": [
+        14155,
+        14405
+      ]
+    },
+    {
+      "id": 10913,
+      "query": "Search for pathways in which MECP2 regulation of neuronal ligand transcription is linked and where both factors interact with a common gene or protein.",
+      "gold_ids": [
+        62964
+      ]
+    },
+    {
+      "id": 10916,
+      "query": "Identify genes or proteins that show interaction with IL1A and are also linked to a similar phenotype or biological effect.",
+      "gold_ids": [
+        22
+      ]
+    },
+    {
+      "id": 10942,
+      "query": "Which compounds involved in cellular energy transfer also act upon genes or proteins associated with phospholipid transport mechanisms?",
+      "gold_ids": [
+        15852
+      ]
+    },
+    {
+      "id": 10948,
+      "query": "Which medication shares a similar gene or protein transporter with Zalcitabine and is frequently prescribed for the alleviation of musculoskeletal pain?",
+      "gold_ids": [
+        14061,
+        14158,
+        14175,
+        14183,
+        14191,
+        14197,
+        14204,
+        14219,
+        14227,
+        14236,
+        14238,
+        14242,
+        14260,
+        14278,
+        14287,
+        14340,
+        14356,
+        14367,
+        14390,
+        14419
+      ]
+    },
+    {
+      "id": 10949,
+      "query": "Search for conditions lacking approved treatments that correlate with increased T2 MRI signal intensity within the spinal cord.",
+      "gold_ids": [
+        27695
+      ]
+    },
+    {
+      "id": 10968,
+      "query": "Which cell structures engage with genes or proteins that the compound 5-Chloro-2-({[(3-nitrobenzyl)amino]carbonyl}phenoxy)acetic acid influences or affects?",
+      "gold_ids": [
+        55717,
+        56223,
+        56436,
+        124245,
+        124249,
+        124430,
+        125390,
+        126196,
+        126332,
+        126336
+      ]
+    },
+    {
+      "id": 11001,
+      "query": "Are there any genes or proteins that engage with those implicated in fructose biosynthesis and additionally code for a member of the aldo-keto reductase family 1, specifically the B15 isoform, which plays a role in the biosynthesis of estrogen?",
+      "gold_ids": [
+        58746
+      ]
+    },
+    {
+      "id": 11007,
+      "query": "Identify pathways involving the TFAP2 (AP-2) family's regulatory role in the transcription of cell cycle factors, and pinpoint interactions with common genes or proteins.",
+      "gold_ids": [
+        62934
+      ]
+    },
+    {
+      "id": 11027,
+      "query": "List health conditions linked to the RPL23A gene that should not be treated with Estradiol valerate.",
+      "gold_ids": [
+        32617
+      ]
+    },
+    {
+      "id": 11047,
+      "query": "What are the observed effects and phenotypes associated with the various subtypes of hypersensitivity reactions?",
+      "gold_ids": [
+        22497,
+        22759,
+        23296
+      ]
+    },
+    {
+      "id": 11069,
+      "query": "Which side effects or phenotypes are associated with the drug that is carried by the transporter SLC39A10?",
+      "gold_ids": [
+        89055
+      ]
+    },
+    {
+      "id": 11078,
+      "query": "What is the mechanism of interaction between ferric ions and cellular membrane-associated genetic elements or protein structures?",
+      "gold_ids": [
+        14114,
+        14119,
+        14120
+      ]
+    },
+    {
+      "id": 11079,
+      "query": "Identify conditions linked to the CAMK2D gene that lead to inadequate myocardial perfusion and are not recommended for treatment with Rizatriptan.",
+      "gold_ids": [
+        36187,
+        37786
+      ]
+    },
+    {
+      "id": 11099,
+      "query": "Search for medical conditions linked to irregular eyelash formation, lacking any sanctioned pharmacological therapies, and concurrently manifesting as either bilateral microphthalmia or anophthalmia, coupled with deformities of the limbs.",
+      "gold_ids": [
+        27616
+      ]
+    },
+    {
+      "id": 11168,
+      "query": "Which condition leads to megaloblastic anemia by inducing a deficiency of vitamin B-12 and simultaneously serves as a contraindication for pharmacological treatments typically prescribed for megaloblastic anemia?",
+      "gold_ids": [
+        29820,
+        35646
+      ]
+    },
+    {
+      "id": 11198,
+      "query": "Which genes or proteins are present in the nasopharyngeal tissue but not expressed in the occipital lobe of the brain?",
+      "gold_ids": [
+        1147
+      ]
+    }
+  ]
+}
