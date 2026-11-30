@@ -1,0 +1,243 @@
+{
+  "queries": 512,
+  "methods": {
+    "dense": {
+      "hit1": 0.10546875,
+      "hit5": 0.2578125,
+      "recall20": 0.29516746625259954,
+      "mrr20": 0.17789586312648908
+    },
+    "bm25_full": {
+      "hit1": 0.12890625,
+      "hit5": 0.2890625,
+      "recall20": 0.3257225904373163,
+      "mrr20": 0.20173143693560805
+    },
+    "rrf_full": {
+      "hit1": 0.146484375,
+      "hit5": 0.3203125,
+      "recall20": 0.350469858715765,
+      "mrr20": 0.2239954247987457
+    },
+    "typed_bm25": {
+      "hit1": 0.138671875,
+      "hit5": 0.296875,
+      "recall20": 0.3257225904373163,
+      "mrr20": 0.20950071772220996
+    },
+    "typed_rrf": {
+      "hit1": 0.154296875,
+      "hit5": 0.337890625,
+      "recall20": 0.350469858715765,
+      "mrr20": 0.2323744705959326
+    }
+  },
+  "comparisons": {
+    "typed_rrf-minus-rrf_full": {
+      "hit1": {
+        "difference": 0.0078125,
+        "ci95": [
+          0.001953125,
+          0.015625
+        ],
+        "wins": 4,
+        "losses": 0,
+        "ties": 508
+      },
+      "hit5": {
+        "difference": 0.017578125,
+        "ci95": [
+          0.0078125,
+          0.029296875
+        ],
+        "wins": 9,
+        "losses": 0,
+        "ties": 503
+      },
+      "recall20": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 512
+      },
+      "mrr20": {
+        "difference": 0.008379045797186882,
+        "ci95": [
+          0.003854423870113496,
+          0.014147448469276075
+        ],
+        "wins": 24,
+        "losses": 0,
+        "ties": 488
+      }
+    },
+    "typed_rrf-minus-bm25_full": {
+      "hit1": {
+        "difference": 0.025390625,
+        "ci95": [
+          -0.00390625,
+          0.0546875
+        ],
+        "wins": 35,
+        "losses": 22,
+        "ties": 455
+      },
+      "hit5": {
+        "difference": 0.048828125,
+        "ci95": [
+          0.021484375,
+          0.076171875
+        ],
+        "wins": 39,
+        "losses": 14,
+        "ties": 459
+      },
+      "recall20": {
+        "difference": 0.02474726827844874,
+        "ci95": [
+          0.004543540725918307,
+          0.045092284082458314
+        ],
+        "wins": 48,
+        "losses": 23,
+        "ties": 441
+      },
+      "mrr20": {
+        "difference": 0.030643033660324562,
+        "ci95": [
+          0.009259701130508037,
+          0.052939848748859354
+        ],
+        "wins": 106,
+        "losses": 72,
+        "ties": 334
+      }
+    },
+    "typed_rrf-minus-typed_bm25": {
+      "hit1": {
+        "difference": 0.015625,
+        "ci95": [
+          -0.01171875,
+          0.044921875
+        ],
+        "wins": 31,
+        "losses": 23,
+        "ties": 458
+      },
+      "hit5": {
+        "difference": 0.041015625,
+        "ci95": [
+          0.013671875,
+          0.06640625
+        ],
+        "wins": 35,
+        "losses": 14,
+        "ties": 463
+      },
+      "recall20": {
+        "difference": 0.02474726827844874,
+        "ci95": [
+          0.004543540725918307,
+          0.045092284082458314
+        ],
+        "wins": 48,
+        "losses": 23,
+        "ties": 441
+      },
+      "mrr20": {
+        "difference": 0.02287375287372264,
+        "ci95": [
+          0.0016568472526637557,
+          0.04474951138667457
+        ],
+        "wins": 98,
+        "losses": 76,
+        "ties": 338
+      }
+    },
+    "typed_bm25-minus-bm25_full": {
+      "hit1": {
+        "difference": 0.009765625,
+        "ci95": [
+          0.001953125,
+          0.01953125
+        ],
+        "wins": 5,
+        "losses": 0,
+        "ties": 507
+      },
+      "hit5": {
+        "difference": 0.0078125,
+        "ci95": [
+          0.001953125,
+          0.015625
+        ],
+        "wins": 4,
+        "losses": 0,
+        "ties": 508
+      },
+      "recall20": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0,
+        "ties": 512
+      },
+      "mrr20": {
+        "difference": 0.0077692807866019216,
+        "ci95": [
+          0.002985279462490863,
+          0.013471921380599933
+        ],
+        "wins": 17,
+        "losses": 0,
+        "ties": 495
+      }
+    }
+  },
+  "inferred": 122,
+  "targets": {
+    "abstain": 390,
+    "gene/protein": 57,
+    "disease": 35,
+    "drug": 23,
+    "pathway": 7
+  },
+  "abstention_reasons": {
+    "no explicit supported question phrase": 390
+  },
+  "primary_gain_established": true,
+  "status": "EVALUATED; independent validation pending",
+  "cohort_sha256": "f8214d11a0c9006457e49769a873be6aca81d290aedd6fec4b087e1b129de394",
+  "run_seal": {
+    "implementation_commit": "c7be3aae975ba884e6ffb012a78b6c87b37359d6",
+    "registration_commit": "82895aa22b111b1a758735b45bcf80a9105c380d",
+    "hashes": {
+      "experiments/type-routing-v2/PROTOCOL.md": "fb1802bafbe3a5edee409654d14abcc537da9bd9cefa2100d4526637c1b08fa7",
+      "scripts/type_routing.py": "220cb7b0a95bb1394bc63252e84acb2e70883032f546c89df024941485c253f1",
+      "results/query-selection.json": "1b2870bc3100e1b8e225fbad1d6a96d77b8d823d468ac979cb642671f5f84560",
+      "results/rankings.jsonl": "fef0d013441e5fd265ca5c7c68b8f46e85c024a0c0d31c502f15dc0fa0252831",
+      "cache/full/documents.npy": "112f9840b9ce6bbe711c274abf723f46dbc360d6d989b263d48b4d2186ac6c76",
+      "cache/full/candidate_ids.npy": "24adf0f9d526a0cf8c3264338eae22614224ee630d9e01bc2d0c8af0124a5f28",
+      "data/prime/processed/node_info.pkl": "29f9a8ca8ca923d33c3a02edb75aa31a20255df37e1287366d10a42aecdc577c",
+      "data/source/qa/prime/stark_qa/stark_qa.csv": "a27e5d63da6044e562e33bc94e37f41e076f2cb4142d6adc370a0981c5ee6f16",
+      "data/source/qa/prime/split/train.index": "b828de166d641cc7d2f64001ad868058641de9529e5af36fea2f0a7494349e9c",
+      "experiments/type-routing-v2/cohort.json": "f8214d11a0c9006457e49769a873be6aca81d290aedd6fec4b087e1b129de394",
+      "experiments/type-routing-v2/run.py": "036bd55619b8523fca19af99f104da66da4eee9e820d2c47bab2d63931eb7d51"
+    }
+  },
+  "timing": {
+    "encoding_and_setup_seconds": 4.423591374999887,
+    "indexing_seconds": 5.145573042000251,
+    "retrieval_including_routing_seconds": 1.3266857910002727,
+    "routing_seconds": 0.007227258002330927
+  },
+  "bm25s_version": "0.3.16"
+}

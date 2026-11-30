@@ -63,3 +63,11 @@ Codex wrote and ran the implementation and helped check the outputs. The reposit
 ## Type-routing application
 
 The interactive lab reorders twenty saved candidates using a frozen explicit-answer-type rule. On the already inspected 98 questions, first-answer correctness changes from 21 to 24, with three fixes and no regressions. All candidates remain. This is exploratory replay, not unseen-test evidence. See [extension findings](TYPE_ROUTING_FINDINGS.md) and [protocol](TYPE_ROUTING_PROTOCOL.md).
+
+## Prospective routing pilot, 30 November 2026
+
+The unchanged router was evaluated on 512 previously unused synthetic training queries selected before scoring. Typed fusion changes first-answer correctness from 75 to 79, with four fixes and no regressions. Its first-answer comparison against full-text BM25 and typed BM25 remains uncertain. The small number of changed outcomes and a post-hoc exact paired check are reported alongside the registered bootstrap interval.
+
+The website now includes a review queue: inspect saved rankings and source excerpts, record a personal decision, and export a packet bound to the source revision. These decisions do not change study totals. The original 98 human questions remain an exploratory replay, and new human evaluation remains unrun.
+
+See [the pilot findings](experiments/type-routing-v2/FINDINGS.md), [registered protocol](experiments/type-routing-v2/PROTOCOL.md), [run history](experiments/type-routing-v2/AMENDMENTS.md), and [reproduction and validation notes](experiments/type-routing-v2/README.md). All original scientific files and seals are preserved. This upgrade did not send outreach.

@@ -1,0 +1,7 @@
+Browser tab: 1133854711, Title: "STaRK-Prime | Failure Explorer", URL: "http://localhost:4394/#review-case-title".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~					286 checkbox 1. Question, Value: 0
+~					287 checkbox 2. Type, Value: 1
+~				290 button Previous step, ID: review-previous
+~				1734 text 2 of 4: Frozen rule matched “what protein”: gene/protein.
+The focused UI element is 292 button Next step, ID: review-next

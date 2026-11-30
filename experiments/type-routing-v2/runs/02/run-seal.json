@@ -1,0 +1,17 @@
+{
+  "implementation_commit": "c7be3aae975ba884e6ffb012a78b6c87b37359d6",
+  "registration_commit": "82895aa22b111b1a758735b45bcf80a9105c380d",
+  "hashes": {
+    "experiments/type-routing-v2/PROTOCOL.md": "fb1802bafbe3a5edee409654d14abcc537da9bd9cefa2100d4526637c1b08fa7",
+    "scripts/type_routing.py": "220cb7b0a95bb1394bc63252e84acb2e70883032f546c89df024941485c253f1",
+    "results/query-selection.json": "1b2870bc3100e1b8e225fbad1d6a96d77b8d823d468ac979cb642671f5f84560",
+    "results/rankings.jsonl": "fef0d013441e5fd265ca5c7c68b8f46e85c024a0c0d31c502f15dc0fa0252831",
+    "cache/full/documents.npy": "112f9840b9ce6bbe711c274abf723f46dbc360d6d989b263d48b4d2186ac6c76",
+    "cache/full/candidate_ids.npy": "24adf0f9d526a0cf8c3264338eae22614224ee630d9e01bc2d0c8af0124a5f28",
+    "data/prime/processed/node_info.pkl": "29f9a8ca8ca923d33c3a02edb75aa31a20255df37e1287366d10a42aecdc577c",
+    "data/source/qa/prime/stark_qa/stark_qa.csv": "a27e5d63da6044e562e33bc94e37f41e076f2cb4142d6adc370a0981c5ee6f16",
+    "data/source/qa/prime/split/train.index": "b828de166d641cc7d2f64001ad868058641de9529e5af36fea2f0a7494349e9c",
+    "experiments/type-routing-v2/cohort.json": "f8214d11a0c9006457e49769a873be6aca81d290aedd6fec4b087e1b129de394",
+    "experiments/type-routing-v2/run.py": "036bd55619b8523fca19af99f104da66da4eee9e820d2c47bab2d63931eb7d51"
+  }
+}

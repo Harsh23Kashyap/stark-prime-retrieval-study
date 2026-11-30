@@ -1,0 +1,221 @@
+<section
+  id="review-desk"
+  class="wrap section review-desk"
+  aria-labelledby="review-heading"
+>
+  <div class="review-heading">
+    <div>
+      <h2 id="review-heading">Make a retrieval review</h2>
+      <p>
+        Inspect the saved candidates, choose an order, and leave a note another
+        researcher can follow.
+      </p>
+    </div>
+    <a class="text-link" href="#pilot-result">Read the new 512-query check</a>
+  </div>
+  <p class="review-boundary">
+    Saved benchmark replay. No model runs here. Your review stays in this
+    browser and never changes the reported study results.
+  </p>
+  <div class="review-shell">
+    <div class="review-tray" role="region" aria-label="Review query queue">
+      <label for="review-cohort">Query collection</label>
+      <select id="review-cohort">
+        <option value="human">98 known human questions</option>
+        <option value="unused">512 unused synthetic questions</option>
+      </select>
+      <label for="review-search">Find a query</label>
+      <input id="review-search" type="search" placeholder="Question or ID" />
+      <label for="review-filter">Show</label>
+      <select id="review-filter">
+        <option value="all">All queries</option>
+        <option value="abstain">Rule abstains</option>
+        <option value="changed">Order changes</option>
+        <option value="unreviewed">Unreviewed</option>
+        <option value="reviewed">Reviewed</option>
+      </select>
+      <p id="review-count" class="review-meta" role="status">
+        Loading saved queries
+      </p>
+      <a href="#review-case-title" class="review-skip"
+        >Skip to selected query</a
+      >
+      <div id="review-query-list" class="review-query-list"></div>
+      <button id="review-more" hidden>Show 50 more</button>
+      <button id="review-retry" hidden>Retry saved queries</button>
+    </div>
+    <div class="review-workspace">
+      <div class="review-case-header">
+        <p id="review-case-label" class="review-meta">
+          Selected explanation: human query 40
+        </p>
+        <h3 id="review-case-title" tabindex="-1">
+          Hermansky-Pudlak syndrome is associated with what protein?
+        </h3>
+        <p id="review-rule" class="review-rule">
+          Loading the saved rule and candidate pool
+        </p>
+      </div>
+      <div class="review-controls">
+        <label for="review-type"
+          >Preview answer type
+          <select id="review-type">
+            <option value="auto">Frozen rule</option>
+            <option value="gene/protein">Gene / protein</option>
+            <option value="drug">Drug</option>
+            <option value="disease">Disease</option>
+            <option value="pathway">Pathway</option>
+          </select>
+        </label>
+        <label class="review-reveal"
+          ><input id="review-gold" type="checkbox" /> Reveal released gold
+          labels</label
+        >
+      </div>
+      <figure class="review-braid">
+        <figcaption>Where the same candidates move</figcaption>
+        <div id="review-rank-braid"></div>
+        <p class="review-meta">
+          Candidate IDs connect the two orders. Lines show rank changes, not
+          biomedical relationships. All 20 candidates and source scores remain.
+        </p>
+      </figure>
+      <div class="review-playback" role="group" aria-label="Routing explanation">
+        <div class="review-steps" role="group" aria-label="Explanation step">
+          <button data-review-step="0" aria-pressed="true">1. Question</button
+          ><button data-review-step="1" aria-pressed="false">2. Type</button
+          ><button data-review-step="2" aria-pressed="false">3. Order</button
+          ><button data-review-step="3" aria-pressed="false">4. Review</button>
+        </div>
+        <div class="review-transport">
+          <button id="review-previous">Previous step</button
+          ><button id="review-play">Play explanation</button
+          ><button id="review-next">Next step</button>
+        </div>
+        <p id="review-step-description" class="review-meta" role="status">
+          Choose a saved query to begin
+        </p>
+      </div>
+      <details class="review-full-ranks">
+        <summary>Read all 20 ranks and source scores</summary>
+        <div
+          class="review-table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Original and reviewed ranking table"
+        >
+          <table>
+            <caption>
+              Same candidate pool, before and after
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Original fusion</th>
+                <th scope="col">Reviewed order</th>
+              </tr>
+            </thead>
+            <tbody id="review-rank-table"></tbody>
+          </table>
+        </div>
+      </details>
+      <div class="review-evidence">
+        <label for="review-candidate">Candidate to cite in your review</label>
+        <select id="review-candidate"></select>
+        <div id="review-entity-evidence"></div>
+      </div>
+      <form id="review-form" class="review-decision">
+        <h4>Your review decision</h4>
+        <label for="review-decision">Next action</label>
+        <select id="review-decision" required>
+          <option value="">Choose a decision</option>
+          <option>Keep original</option>
+          <option>Use typed order</option>
+          <option>Inspect further</option>
+        </select>
+        <label for="review-note"
+          >Evidence note
+          <span class="review-meta"
+            >Optional, up to 2,000 characters</span
+          ></label
+        >
+        <textarea
+          id="review-note"
+          rows="3"
+          maxlength="2000"
+          placeholder="What supports this choice, and what still needs checking?"
+        ></textarea>
+        <div class="review-save-actions">
+          <button type="submit" class="button primary">Save review</button
+          ><button type="button" id="review-remove" disabled>
+            Remove review</button
+          ><button type="button" id="review-undo" hidden>Undo removal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="review-export">
+    <div>
+      <h3>Your review packet</h3>
+      <p id="review-saved-count">No saved reviews yet</p>
+    </div>
+    <button id="review-export" disabled>Export review packet</button>
+  </div>
+  <p id="review-status" role="status" aria-live="polite"></p>
+  <p id="review-storage" class="review-meta"></p>
+  <noscript
+    >This review queue needs JavaScript. Original findings and downloadable
+    evidence remain below.</noscript
+  >
+</section>
+<section
+  id="pilot-result"
+  class="wrap section pilot-result"
+  aria-labelledby="pilot-heading"
+>
+  <div>
+    <h2 id="pilot-heading">Four more first answers, with limits</h2>
+    <p>
+      The unchanged router was tested on 512 synthetic queries held out from the
+      prior local study. It changes fusion’s correct first answers from 75 to
+      79. The rule abstains on 390 questions. This is a new synthetic-cohort
+      check; the 98 known human questions remain an exploratory replay.
+    </p>
+  </div>
+  <div class="pilot-comparison" role="region" aria-label="Five-method prospective results table" tabindex="0"><!-- PILOT_TABLE --></div>
+  <p>
+    Typed fusion versus unrouted fusion: four fixes, no regressions. Registered
+    paired-bootstrap 95% interval: +0.20 to +1.56 percentage points. Only four
+    outcomes changed; a post-hoc exact paired check gives p=0.125. Both
+    comparisons against the lexical controls remain uncertain for first-answer
+    correctness.
+  </p>
+  <p>
+    Answer-type prediction already appears in
+    <a href="https://arxiv.org/html/2505.09246v4">AF-Retriever</a>. This
+    contribution is a bounded transfer diagnostic and review-tool integration.
+    No new retrieval algorithm or clinical use is claimed.
+  </p>
+  <details>
+    <summary>Protocol, controls and independent validation</summary>
+    <p>
+      Selection used a frozen ID hash among previously unused official training
+      queries. These are not new human data or an official test split. Related
+      templates and model pretraining exposure remain possible. All original
+      results and failed attempts are preserved.
+    </p>
+    <p>
+      <a href="./downloads/routing-v2-protocol.md">Registered protocol</a> ·
+      <a href="./downloads/routing-v2-findings.md">Full findings</a> ·
+      <a href="./downloads/routing-v2-validation.json"
+        >Independent validation</a
+      >
+      · <a href="./downloads/routing-v2-raw.json" download>Raw saved results</a>
+    </p>
+  </details>
+  <p class="pilot-next">
+    <strong>Unrun next experiment:</strong> evaluate genuinely new human
+    questions with independent intent labels and a blinded review-utility study.
+    The review queue’s usability targets have not been measured.
+  </p>
+</section>

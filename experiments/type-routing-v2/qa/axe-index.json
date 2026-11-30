@@ -1,0 +1,205 @@
+[
+  {
+    "path": "experiments/type-routing-v2/qa/axe-light-390-text1-3e738310.json",
+    "sha256": "3e7383101f8eab975e28fd1f8874283cb8edc0f96078ad2c6623081ed4f7d679",
+    "date": "2026-11-30T06:58:42.872Z",
+    "geometry": {
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "fontScale": "1",
+      "theme": "light",
+      "reviewWidth": 350,
+      "overflowing": []
+    },
+    "violations": [
+      {
+        "id": "scrollable-region-focusable",
+        "nodes": 1
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 151
+      }
+    ]
+  },
+  {
+    "path": "experiments/type-routing-v2/qa/axe-light-390-text1-fe507a51.json",
+    "sha256": "fe507a51ffad317216b3442a8a5c5e40d6e78f51e34d9bd3dd5fa2d6cb5de246",
+    "date": "2026-11-30T06:58:10.526Z",
+    "geometry": {
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "fontScale": "1",
+      "theme": "light",
+      "reviewWidth": 350,
+      "overflowing": []
+    },
+    "violations": [
+      {
+        "id": "color-contrast",
+        "nodes": 127
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "nodes": 1
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 151
+      }
+    ]
+  },
+  {
+    "path": "experiments/type-routing-v2/qa/axe-light-1200-text1-48e866e1.json",
+    "sha256": "48e866e123e2f173f81e2101ee6003913f18f1c37a6ade9a8f0d207c1916dadf",
+    "date": "2026-11-30T06:55:38.306Z",
+    "geometry": {
+      "viewportWidth": 1200,
+      "documentWidth": 1200,
+      "fontScale": "1",
+      "theme": "light",
+      "reviewWidth": 1088,
+      "overflowing": []
+    },
+    "violations": [
+      {
+        "id": "landmark-complementary-is-top-level",
+        "nodes": 1
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "aria-prohibited-attr",
+        "nodes": 1
+      },
+      {
+        "id": "color-contrast",
+        "nodes": 254
+      }
+    ]
+  },
+  {
+    "path": "experiments/type-routing-v2/qa/axe-light-1200-text1-0e7000c9.json",
+    "sha256": "0e7000c9d94c7d833bef70c399ef4b18b9a439a167efcab8ca4b26031545ae82",
+    "date": "2026-11-30T06:57:41.769Z",
+    "geometry": {
+      "viewportWidth": 1200,
+      "documentWidth": 1200,
+      "fontScale": "1",
+      "theme": "light",
+      "reviewWidth": 1088,
+      "overflowing": []
+    },
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 254
+      }
+    ]
+  },
+  {
+    "path": "experiments/type-routing-v2/qa/axe-dark-1200-text1-5cafffaf.json",
+    "sha256": "5cafffaf1678ed9dec334b98a89ac48471371f3ba5014338410304219da90718",
+    "date": "2026-11-30T06:57:53.778Z",
+    "geometry": {
+      "viewportWidth": 1200,
+      "documentWidth": 1200,
+      "fontScale": "1",
+      "theme": "dark",
+      "reviewWidth": 1088,
+      "overflowing": []
+    },
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 254
+      }
+    ]
+  },
+  {
+    "path": "experiments/type-routing-v2/qa/axe-dark-390-text2-b99fd15a.json",
+    "sha256": "b99fd15a86eb02d7878e4b08ce604ba978956c260d3a90a327d057a627794727",
+    "date": "2026-11-30T07:02:44.181Z",
+    "geometry": {
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "fontScale": "2",
+      "theme": "dark",
+      "reviewWidth": 350,
+      "overflowing": []
+    },
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 142
+      }
+    ]
+  },
+  {
+    "path": "experiments/type-routing-v2/qa/axe-light-390-text1-4f575c49.json",
+    "sha256": "4f575c4970768290660d9b9c43c206ee5cab1ed98c257d1ffa96bf5d39211e3c",
+    "date": "2026-11-30T07:01:20.446Z",
+    "geometry": {
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "fontScale": "1",
+      "theme": "light",
+      "reviewWidth": 350,
+      "overflowing": []
+    },
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 151
+      }
+    ]
+  },
+  {
+    "path": "experiments/type-routing-v2/qa/axe-dark-768-text1-789b6428.json",
+    "sha256": "789b6428b0213614248117a210128675e0fe104c6895f0eb3e45d6052e73273d",
+    "date": "2026-11-30T07:02:10.926Z",
+    "geometry": {
+      "viewportWidth": 768,
+      "documentWidth": 768,
+      "fontScale": "1",
+      "theme": "dark",
+      "reviewWidth": 704,
+      "overflowing": []
+    },
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 240
+      }
+    ]
+  },
+  {
+    "path": "experiments/type-routing-v2/qa/axe-light-768-text1-5619b1ce.json",
+    "sha256": "5619b1ceb0faa14e4b8e99fa7b25e6450f30fc46360a52ddcaeeea3423186b37",
+    "date": "2026-11-30T07:01:36.824Z",
+    "geometry": {
+      "viewportWidth": 768,
+      "documentWidth": 768,
+      "fontScale": "1",
+      "theme": "light",
+      "reviewWidth": 704,
+      "overflowing": []
+    },
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "nodes": 240
+      }
+    ]
+  }
+]

@@ -36,7 +36,7 @@
           >STaRK-Prime <span>Retrieval notebook</span></a
         >
         <nav aria-label="Main">
-          <a href="#routing-lab">Application lab</a
+          <a href="#review-desk">Review queue</a
           ><a href="#explorer">Explore queries</a><a href="#results">Results</a
           ><a href="#evidence">Evidence</a
           ><button data-motion-toggle aria-pressed="false">Pause motion</button
@@ -51,15 +51,16 @@
       </header>
       <section class="hero wrap" aria-labelledby="headline">
         <div class="hero-copy">
-          <h1 id="headline">Find the right<br />kind of answer</h1>
+          <h1 id="headline">Trace a retrieval<br />decision</h1>
           <p class="lead">
-            Full-text fusion found more answers. A small type-routing extension
-            now fixes three first answers in this exploratory replay. Trace the
-            route, compare real rankings, and inspect what still fails.
+            A related entity can still miss the question. Compare saved candidate
+            orders, inspect the source evidence, and export a review another
+            researcher can follow. A new 512-query check keeps the small gain
+            and its strongest controls in view.
           </p>
           <div class="actions">
-            <a class="button primary" href="#routing-lab"
-              >Try type-aware routing
+            <a class="button primary" href="#review-desk"
+              >Review a saved query
               <span aria-hidden="true"
                 ><svg
                   class="ui-icon"
@@ -286,6 +287,7 @@
             <path d="M5 19 19 5M5 5h14v14" /></svg
         ></a>
       </div>
+      <!-- REVIEW_DESK -->
       <!-- ROUTING_LAB -->
       <section
         class="wrap section original-atlas"
@@ -922,13 +924,13 @@
       </section>
       <section class="wrap contact section">
         <p class="section-no">An experiment to try next</p>
-        <h2>Test answer-type consistency</h2>
+        <h2>Test new human questions</h2>
         <div class="contact-bottom">
           <p>
-            I want to test whether the requested answer type helps distinguish
-            correct answers from related entities. The next step is to compare
-            that check with these baselines on a new held-out set. I’m looking
-            for a small evaluation or tooling task in this area.
+            The frozen router has now been checked on a new local synthetic cohort.
+            Genuinely new human questions, independent intent labels and measured
+            review utility remain unrun. A bounded next contribution would build
+            and evaluate that cohort under guidance.
           </p>
           <a
             class="button primary"
@@ -990,5 +992,6 @@
     <!-- EDITOR -->
     <script type="module" src="./lab.js?v=LAB_VERSION"></script>
     <script type="module" src="./app.js"></script>
+    <script type="module" src="./review.js"></script>
   </body>
 </html>

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "queries_checked": 512,
+  "original_files_preserved": 150,
+  "raw_sha256": "db5d4cdc7891d2c8a5b64eda5b2f4e2776b0cefe93ec4ce076de1d995ebe5cf4",
+  "summary_sha256": "127a79c54df20415983d6568e53a898f5d9c3c8f3ea8c6fbd9798d293f1de93f",
+  "validator_sha256": "9769ea78446c5afd6713b3d7562037e194436f0b5a671963586a78a767ed5349",
+  "corruptions_rejected": [
+    "routing_order",
+    "rrf_score",
+    "candidate_membership"
+  ],
+  "posthoc_exact_discordant_sign_p_two_sided": 0.125,
+  "limits": "Checks saved rank algebra, routing, cohort, hashes and all reported statistics. Does not independently regenerate full-corpus BM25 or dense encodings. Exact sign diagnostic was added after inspecting four discordant pairs; it is not the registered primary decision rule."
+}

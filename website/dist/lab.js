@@ -1,4 +1,4 @@
-import { motionControls } from "./motion.js";
+import { motionControls } from "./motion.js?v=e92fce4cb76c";
 const $ = (id) => document.getElementById(id);
 const escape = (value) =>
   String(value).replace(
@@ -58,12 +58,12 @@ function renderSearch() {
     : "<p>No matching questions. Clear the search to see all 98.</p>";
 }
 
-function ranking(title, items, original) {
+function ranking(title, items, movedFirst) {
   return `<section><div class="ranking-label"><h4>${title}</h4><span class="answer-state ${items[0].correct ? "answer-correct" : "answer-wrong"}">${items[0].correct ? "Gold answer first" : "First answer misses gold"}</span></div><ol class="route-ranks">${items
     .slice(0, 5)
     .map(
       (item, index) =>
-        `<li data-route-entity="${item.id}"><span class="rank-number">${index + 1}</span><div><strong>${escape(item.name)}</strong><span>${escape(item.type)}${item.correct ? " · gold answer" : ""}</span></div>${!original && index === 0 ? '<span class="route-order-tag">Routed</span>' : ""}</li>`,
+        `<li data-route-entity="${item.id}"><span class="rank-number">${index + 1}</span><div><strong>${escape(item.name)}</strong><span>${escape(item.type)}${item.correct ? " · gold answer" : ""}</span></div>${movedFirst && index === 0 ? '<span class="route-order-tag">Moved</span>' : ""}</li>`,
     )
     .join("")}</ol></section>`;
 }
@@ -91,8 +91,8 @@ function render() {
   $("routing-flow").innerHTML =
     `<svg class="diagram-svg" viewBox="0 0 960 150" role="img" aria-label="Question routed through ${escape(type)} to ${escape(after[0].name)}."><path d="M190 76h104M610 76h96" class="routing-path"/><rect x="0" y="24" width="190" height="104" rx="12" class="flow-card"/><rect x="294" y="24" width="316" height="104" rx="12" class="flow-type"/><rect x="706" y="24" width="254" height="104" rx="12" class="flow-card"/><text x="20" y="57" fill="currentColor">Query ${row.id}</text><text x="20" y="91" fill="currentColor">20 saved candidates</text><text x="318" y="57" fill="currentColor">${override === "auto" ? "Frozen rule" : "Manual preview"}</text><text x="318" y="91" fill="currentColor">${escape(type)}</text><text x="726" y="57" fill="currentColor">First candidate</text><text x="726" y="91" fill="currentColor">${escape(after[0].name.length > 25 ? after[0].name.slice(0, 23) + "…" : after[0].name)}</text><circle cx="198" cy="76" r="5" class="routing-parcel" data-travel="88,0"/><circle cx="618" cy="76" r="5" class="routing-parcel" data-travel="80,0"/></svg>`;
   $("routing-rankings").innerHTML =
-    ranking("Original full-text fusion", row.before, true) +
-    ranking("Type-aware order", after, false);
+    ranking("Original full-text fusion", row.before, false) +
+    ranking("Type-aware order", after, after[0].id !== row.before[0].id);
   document
     .querySelectorAll("[data-route-type]")
     .forEach((b) =>

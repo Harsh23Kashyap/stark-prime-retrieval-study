@@ -3,7 +3,7 @@ import {
   selectionCurve,
   thresholdStats,
   recallChanges,
-} from "./analysis.mjs";
+} from "./analysis.mjs?v=88bda908602d";
 
 (() => {
   "use strict";
@@ -447,11 +447,17 @@ import {
         return;
       }
       if (event.target.closest("#theme")) {
+        document.documentElement.classList.add("theme-switch");
         const dark = document.documentElement.classList.toggle("dark");
         localStorage.setItem("stark-theme", dark ? "dark" : "light");
         $("theme").setAttribute(
           "aria-label",
           `Switch to ${dark ? "light" : "dark"} theme`,
+        );
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() =>
+            document.documentElement.classList.remove("theme-switch"),
+          ),
         );
         return;
       }

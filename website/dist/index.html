@@ -2777,6 +2777,427 @@ h1 em { font-weight: 400; color: var(--accent); }
 #ui-edit-bar > div:first-child > div {flex-wrap:wrap;min-width:0;gap:8px!important;}
 #ui-edit-bar button {flex-shrink:0;}
 #ui-edit-bar select, #ui-edit-bar label {color:#263641!important;background:#eef3f5!important;}
+.review-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+}
+:root.theme-switch *, :root.theme-switch *::before, :root.theme-switch *::after {
+  transition: none !important;
+}
+.review-heading p {
+  max-width: 64ch;
+}
+.review-boundary,
+.review-meta {
+  color: var(--secondary);
+  font-size: calc(14px * var(--font-scale));
+}
+.review-shell {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.review-tray {
+  background: var(--raised);
+  padding: 24px;
+  min-width: 0;
+  border-right: 1px solid var(--line);
+}
+.review-desk label {
+  display: block;
+  margin: 12px 0 8px;
+  font-size: calc(14px * var(--font-scale));
+}
+.review-desk select,
+.review-desk input[type="search"],
+.review-desk textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--secondary);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 12px;
+  font: inherit;
+}
+.review-desk textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+.review-query-list {
+  max-height: 680px;
+  overflow: auto;
+  margin: 16px -12px 0;
+  padding: 4px 12px;
+}
+.review-query-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  padding: 12px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.review-query-list button[aria-pressed="true"] {
+  background: var(--surface);
+  border-color: var(--secondary);
+}
+.review-query-list span,
+.review-query-list small {
+  display: block;
+  font-size: calc(12px * var(--font-scale));
+  color: var(--secondary);
+}
+.review-query-list strong {
+  display: block;
+  font-weight: 500;
+  line-height: 1.5;
+  font-size: calc(14px * var(--font-scale));
+  margin: 8px 0;
+}
+.review-desk button {
+  cursor: pointer;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.review-desk .primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.review-desk button:disabled {
+  cursor: default;
+  color: var(--secondary);
+  background: var(--raised);
+}
+.review-desk button:hover:not(:disabled) {
+  border-color: var(--secondary);
+}
+.review-desk :is(button, input, select, textarea, summary, a):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.review-workspace {
+  padding: 32px;
+  min-width: 0;
+}
+.review-case-header h3 {
+  font-family: "Libre Franklin", sans-serif;
+  font-size: calc(24px * var(--font-scale));
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 8px 0 16px;
+  overflow-wrap: anywhere;
+}
+.review-case-header .review-meta {
+  margin: 0;
+}
+.review-rule {
+  font-size: calc(14px * var(--font-scale));
+  padding: 12px 16px;
+  background: var(--raised);
+  border-radius: 8px;
+}
+.review-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.review-controls > label {
+  flex: 1 1 200px;
+}
+.review-desk .review-reveal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.review-reveal input {
+  accent-color: var(--ink);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.review-braid {
+  margin: 24px 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
+}
+.review-braid figcaption {
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+.review-braid svg {
+  width: 100%;
+  height: auto;
+  color: var(--text);
+}
+.review-braid svg text {
+  font-family: "Libre Franklin", sans-serif;
+  fill: currentColor;
+  font-size: calc(14px * var(--font-scale));
+}
+.review-braid svg path {
+  fill: none;
+  stroke-width: 1.5;
+}
+.review-braid svg circle {
+  fill: var(--secondary);
+}
+.rank-moved {
+  stroke: var(--accent);
+}
+.rank-held {
+  stroke: var(--line);
+}
+.review-mobile-ranks {
+  display: none;
+}
+.review-steps,
+.review-transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.review-steps button {
+  flex: 1 1 120px;
+  font-size: calc(13px * var(--font-scale));
+}
+.review-steps button[aria-pressed="true"] {
+  background: var(--raised);
+  border-color: var(--secondary);
+}
+.review-full-ranks {
+  margin: 24px 0;
+}
+.review-full-ranks summary {
+  min-height: 44px;
+  padding: 12px 0;
+}
+.review-table-scroll {
+  overflow: auto;
+}
+.review-full-ranks table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: calc(14px * var(--font-scale));
+}
+.review-full-ranks th,
+.review-full-ranks td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.review-full-ranks td span {
+  display: block;
+  color: var(--secondary);
+  font-size: calc(12px * var(--font-scale));
+}
+.review-evidence {
+  padding: 16px 0 24px;
+  border-top: 1px solid var(--line);
+}
+.review-evidence p {
+  max-width: 72ch;
+  overflow-wrap: anywhere;
+}
+.review-decision {
+  padding: 24px;
+  background: var(--raised);
+  border-radius: 12px;
+}
+.review-decision h4 {
+  margin: 0 0 16px;
+  font-size: calc(20px * var(--font-scale));
+}
+.review-save-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.review-export {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+.review-export h3 {
+  margin: 0;
+  font-size: calc(24px * var(--font-scale));
+}
+.review-export p {
+  margin: 8px 0;
+}
+.review-skip {
+  font-size: calc(13px * var(--font-scale));
+}
+.pilot-result {
+  border-top: 1px solid var(--line);
+}
+.pilot-result > p {
+  max-width: 80ch;
+}
+.pilot-comparison {
+  overflow: auto;
+  margin: 32px 0;
+}
+.pilot-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.pilot-comparison th,
+.pilot-comparison td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.pilot-comparison tr:last-child {
+  background: var(--raised);
+}
+.pilot-next {
+  padding: 16px 24px;
+  background: var(--raised);
+  border-radius: 12px;
+}
+@media (max-width: 900px) {
+  .review-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .review-tray,
+  .review-workspace {
+    padding: 16px;
+  }
+  .review-heading {
+    display: block;
+  }
+}
+@media (max-width: 680px) {
+  .review-shell {
+    display: block;
+  }
+  .review-tray {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .review-query-list {
+    max-height: 240px;
+  }
+  .review-braid svg {
+    display: none;
+  }
+  .review-mobile-ranks {
+    display: grid;
+    gap: 16px;
+  }
+  .review-mobile-ranks > div {
+    padding: 16px;
+    background: var(--raised);
+    border-radius: 8px;
+  }
+  .review-mobile-ranks h4 {
+    margin: 0;
+    font-size: calc(14px * var(--font-scale));
+  }
+  .review-mobile-ranks p {
+    margin: 8px 0;
+    font-size: calc(20px * var(--font-scale));
+    overflow-wrap: anywhere;
+  }
+  .review-mobile-ranks span {
+    color: var(--secondary);
+    font-size: calc(14px * var(--font-scale));
+  }
+  .review-export {
+    display: block;
+  }
+  .review-decision {
+    padding: 16px;
+  }
+}
+.large-type .review-shell {
+  display: block;
+}
+.large-type .review-query-list {
+  max-height: 320px;
+}
+.large-type .review-braid svg {
+  display: none;
+}
+.large-type .review-mobile-ranks {
+  display: grid;
+  gap: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-desk * {
+    scroll-behavior: auto;
+    transition: none;
+    animation: none;
+  }
+}
+@media print {
+  .review-query-list {
+    max-height: none;
+    overflow: visible;
+  }
+  .review-shell {
+    display: block;
+  }
+  .review-transport,
+  .review-save-actions,
+  #review-export {
+    display: none;
+  }
+  .review-workspace {
+    padding: 0;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1099px) {
+  .review-braid svg {
+    display: none;
+  }
+  .review-mobile-ranks {
+    display: grid;
+    gap: 16px;
+  }
+}
+.review-mobile-ranks ol {
+  margin: 12px 0 0;
+  padding-left: 24px;
+}
+.review-mobile-ranks li {
+  padding: 8px 0;
+  font-size: calc(14px * var(--font-scale));
+  overflow-wrap: anywhere;
+}
+.review-mobile-ranks li strong,
+.review-mobile-ranks li span {
+  display: block;
+}
+.review-mobile-ranks li span {
+  color: var(--secondary);
+  font-size: calc(13px * var(--font-scale));
+}
 
     </style>
   </head>
@@ -2788,7 +3209,7 @@ h1 em { font-weight: 400; color: var(--accent); }
           >STaRK-Prime <span>Retrieval notebook</span></a
         >
         <nav aria-label="Main">
-          <a href="#routing-lab">Application lab</a
+          <a href="#review-desk">Review queue</a
           ><a href="#explorer">Explore queries</a><a href="#results">Results</a
           ><a href="#evidence">Evidence</a
           ><button data-motion-toggle aria-pressed="false">Pause motion</button
@@ -2803,15 +3224,16 @@ h1 em { font-weight: 400; color: var(--accent); }
       </header>
       <section class="hero wrap" aria-labelledby="headline">
         <div class="hero-copy">
-          <h1 id="headline">Find the right<br />kind of answer</h1>
+          <h1 id="headline">Trace a retrieval<br />decision</h1>
           <p class="lead">
-            Full-text fusion found more answers. A small type-routing extension
-            now fixes three first answers in this exploratory replay. Trace the
-            route, compare real rankings, and inspect what still fails.
+            A related entity can still miss the question. Compare saved candidate
+            orders, inspect the source evidence, and export a review another
+            researcher can follow. A new 512-query check keeps the small gain
+            and its strongest controls in view.
           </p>
           <div class="actions">
-            <a class="button primary" href="#routing-lab"
-              >Try type-aware routing
+            <a class="button primary" href="#review-desk"
+              >Review a saved query
               <span aria-hidden="true"
                 ><svg
                   class="ui-icon"
@@ -3038,6 +3460,228 @@ h1 em { font-weight: 400; color: var(--accent); }
             <path d="M5 19 19 5M5 5h14v14" /></svg
         ></a>
       </div>
+      <section
+  id="review-desk"
+  class="wrap section review-desk"
+  aria-labelledby="review-heading"
+>
+  <div class="review-heading">
+    <div>
+      <h2 id="review-heading">Make a retrieval review</h2>
+      <p>
+        Inspect the saved candidates, choose an order, and leave a note another
+        researcher can follow.
+      </p>
+    </div>
+    <a class="text-link" href="#pilot-result">Read the new 512-query check</a>
+  </div>
+  <p class="review-boundary">
+    Saved benchmark replay. No model runs here. Your review stays in this
+    browser and never changes the reported study results.
+  </p>
+  <div class="review-shell">
+    <div class="review-tray" role="region" aria-label="Review query queue">
+      <label for="review-cohort">Query collection</label>
+      <select id="review-cohort">
+        <option value="human">98 known human questions</option>
+        <option value="unused">512 unused synthetic questions</option>
+      </select>
+      <label for="review-search">Find a query</label>
+      <input id="review-search" type="search" placeholder="Question or ID" />
+      <label for="review-filter">Show</label>
+      <select id="review-filter">
+        <option value="all">All queries</option>
+        <option value="abstain">Rule abstains</option>
+        <option value="changed">Order changes</option>
+        <option value="unreviewed">Unreviewed</option>
+        <option value="reviewed">Reviewed</option>
+      </select>
+      <p id="review-count" class="review-meta" role="status">
+        Loading saved queries
+      </p>
+      <a href="#review-case-title" class="review-skip"
+        >Skip to selected query</a
+      >
+      <div id="review-query-list" class="review-query-list"></div>
+      <button id="review-more" hidden>Show 50 more</button>
+      <button id="review-retry" hidden>Retry saved queries</button>
+    </div>
+    <div class="review-workspace">
+      <div class="review-case-header">
+        <p id="review-case-label" class="review-meta">
+          Selected explanation: human query 40
+        </p>
+        <h3 id="review-case-title" tabindex="-1">
+          Hermansky-Pudlak syndrome is associated with what protein?
+        </h3>
+        <p id="review-rule" class="review-rule">
+          Loading the saved rule and candidate pool
+        </p>
+      </div>
+      <div class="review-controls">
+        <label for="review-type"
+          >Preview answer type
+          <select id="review-type">
+            <option value="auto">Frozen rule</option>
+            <option value="gene/protein">Gene / protein</option>
+            <option value="drug">Drug</option>
+            <option value="disease">Disease</option>
+            <option value="pathway">Pathway</option>
+          </select>
+        </label>
+        <label class="review-reveal"
+          ><input id="review-gold" type="checkbox" /> Reveal released gold
+          labels</label
+        >
+      </div>
+      <figure class="review-braid">
+        <figcaption>Where the same candidates move</figcaption>
+        <div id="review-rank-braid"></div>
+        <p class="review-meta">
+          Candidate IDs connect the two orders. Lines show rank changes, not
+          biomedical relationships. All 20 candidates and source scores remain.
+        </p>
+      </figure>
+      <div class="review-playback" role="group" aria-label="Routing explanation">
+        <div class="review-steps" role="group" aria-label="Explanation step">
+          <button data-review-step="0" aria-pressed="true">1. Question</button
+          ><button data-review-step="1" aria-pressed="false">2. Type</button
+          ><button data-review-step="2" aria-pressed="false">3. Order</button
+          ><button data-review-step="3" aria-pressed="false">4. Review</button>
+        </div>
+        <div class="review-transport">
+          <button id="review-previous">Previous step</button
+          ><button id="review-play">Play explanation</button
+          ><button id="review-next">Next step</button>
+        </div>
+        <p id="review-step-description" class="review-meta" role="status">
+          Choose a saved query to begin
+        </p>
+      </div>
+      <details class="review-full-ranks">
+        <summary>Read all 20 ranks and source scores</summary>
+        <div
+          class="review-table-scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Original and reviewed ranking table"
+        >
+          <table>
+            <caption>
+              Same candidate pool, before and after
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th>
+                <th scope="col">Original fusion</th>
+                <th scope="col">Reviewed order</th>
+              </tr>
+            </thead>
+            <tbody id="review-rank-table"></tbody>
+          </table>
+        </div>
+      </details>
+      <div class="review-evidence">
+        <label for="review-candidate">Candidate to cite in your review</label>
+        <select id="review-candidate"></select>
+        <div id="review-entity-evidence"></div>
+      </div>
+      <form id="review-form" class="review-decision">
+        <h4>Your review decision</h4>
+        <label for="review-decision">Next action</label>
+        <select id="review-decision" required>
+          <option value="">Choose a decision</option>
+          <option>Keep original</option>
+          <option>Use typed order</option>
+          <option>Inspect further</option>
+        </select>
+        <label for="review-note"
+          >Evidence note
+          <span class="review-meta"
+            >Optional, up to 2,000 characters</span
+          ></label
+        >
+        <textarea
+          id="review-note"
+          rows="3"
+          maxlength="2000"
+          placeholder="What supports this choice, and what still needs checking?"
+        ></textarea>
+        <div class="review-save-actions">
+          <button type="submit" class="button primary">Save review</button
+          ><button type="button" id="review-remove" disabled>
+            Remove review</button
+          ><button type="button" id="review-undo" hidden>Undo removal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="review-export">
+    <div>
+      <h3>Your review packet</h3>
+      <p id="review-saved-count">No saved reviews yet</p>
+    </div>
+    <button id="review-export" disabled>Export review packet</button>
+  </div>
+  <p id="review-status" role="status" aria-live="polite"></p>
+  <p id="review-storage" class="review-meta"></p>
+  <noscript
+    >This review queue needs JavaScript. Original findings and downloadable
+    evidence remain below.</noscript
+  >
+</section>
+<section
+  id="pilot-result"
+  class="wrap section pilot-result"
+  aria-labelledby="pilot-heading"
+>
+  <div>
+    <h2 id="pilot-heading">Four more first answers, with limits</h2>
+    <p>
+      The unchanged router was tested on 512 synthetic queries held out from the
+      prior local study. It changes fusion’s correct first answers from 75 to
+      79. The rule abstains on 390 questions. This is a new synthetic-cohort
+      check; the 98 known human questions remain an exploratory replay.
+    </p>
+  </div>
+  <div class="pilot-comparison" role="region" aria-label="Five-method prospective results table" tabindex="0"><table><caption>Previously unused synthetic cohort, n = 512</caption><thead><tr><th scope="col">Method</th><th scope="col">Correct first answers</th><th scope="col">Hit@1</th><th scope="col">Mean Recall@20</th></tr></thead><tbody><tr><th scope="row">Dense BGE</th><td>54 / 512</td><td>10.55%</td><td>29.52%</td></tr><tr><th scope="row">Full-text BM25</th><td>66 / 512</td><td>12.89%</td><td>32.57%</td></tr><tr><th scope="row">Full-text fusion</th><td>75 / 512</td><td>14.65%</td><td>35.05%</td></tr><tr><th scope="row">Typed BM25</th><td>71 / 512</td><td>13.87%</td><td>32.57%</td></tr><tr><th scope="row">Typed fusion</th><td>79 / 512</td><td>15.43%</td><td>35.05%</td></tr></tbody></table></div>
+  <p>
+    Typed fusion versus unrouted fusion: four fixes, no regressions. Registered
+    paired-bootstrap 95% interval: +0.20 to +1.56 percentage points. Only four
+    outcomes changed; a post-hoc exact paired check gives p=0.125. Both
+    comparisons against the lexical controls remain uncertain for first-answer
+    correctness.
+  </p>
+  <p>
+    Answer-type prediction already appears in
+    <a href="https://arxiv.org/html/2505.09246v4">AF-Retriever</a>. This
+    contribution is a bounded transfer diagnostic and review-tool integration.
+    No new retrieval algorithm or clinical use is claimed.
+  </p>
+  <details>
+    <summary>Protocol, controls and independent validation</summary>
+    <p>
+      Selection used a frozen ID hash among previously unused official training
+      queries. These are not new human data or an official test split. Related
+      templates and model pretraining exposure remain possible. All original
+      results and failed attempts are preserved.
+    </p>
+    <p>
+      <a href="./downloads/routing-v2-protocol.md">Registered protocol</a> ·
+      <a href="./downloads/routing-v2-findings.md">Full findings</a> ·
+      <a href="./downloads/routing-v2-validation.json"
+        >Independent validation</a
+      >
+      · <a href="./downloads/routing-v2-raw.json" download>Raw saved results</a>
+    </p>
+  </details>
+  <p class="pilot-next">
+    <strong>Unrun next experiment:</strong> evaluate genuinely new human
+    questions with independent intent labels and a blinded review-utility study.
+    The review queue’s usability targets have not been measured.
+  </p>
+</section>
+
       <section
   id="routing-lab"
   class="wrap section routing-lab"
@@ -3858,13 +4502,13 @@ h1 em { font-weight: 400; color: var(--accent); }
       </section>
       <section class="wrap contact section">
         <p class="section-no">An experiment to try next</p>
-        <h2>Test answer-type consistency</h2>
+        <h2>Test new human questions</h2>
         <div class="contact-bottom">
           <p>
-            I want to test whether the requested answer type helps distinguish
-            correct answers from related entities. The next step is to compare
-            that check with these baselines on a new held-out set. I’m looking
-            for a small evaluation or tooling task in this area.
+            The frozen router has now been checked on a new local synthetic cohort.
+            Genuinely new human questions, independent intent labels and measured
+            review utility remain unrun. A bounded next contribution would build
+            and evaluate that cohort under guidance.
           </p>
           <a
             class="button primary"
@@ -5972,7 +6616,8 @@ h1 em { font-weight: 400; color: var(--accent); }
   });
 </script>
 
-    <script type="module" src="./lab.js?v=69f5a70ddb61"></script>
-    <script type="module" src="./app.js?v=6411d75ddc4e"></script>
+    <script type="module" src="./lab.js?v=6a74c496884d" integrity="sha256-anTElohNu+rY361j3vxGcp/AyTl7a5aFYcHsHQ4kkqI=" crossorigin="anonymous"></script>
+    <script type="module" src="./app.js?v=9fbc8bf53b76" integrity="sha256-n7yL9Tt2NU9tFNR3/J3BsVPpfPDi7cic0QnFHMxRzeU=" crossorigin="anonymous"></script>
+    <script type="module" src="./review.js?v=3364c78d0e9d" integrity="sha256-M2THjQ6dC7D+xN89J4Lr6EanMm4IvX1uVHdlewdPEtQ=" crossorigin="anonymous"></script>
   </body>
 </html>

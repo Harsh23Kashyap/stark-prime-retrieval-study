@@ -2,7 +2,7 @@ name: Publish research explorer
 on:
   push:
     branches: [main]
-    paths: ['website/**', '.github/workflows/pages.yml', 'TYPE_ROUTING_*.md', 'scripts/type_routing.py', 'tests/test_type_routing.py', 'results/type-routing.json']
+    paths: ['website/**', '.github/workflows/pages.yml', 'TYPE_ROUTING_*.md', 'scripts/type_routing.py', 'tests/test_type_routing.py', 'results/type-routing.json', 'experiments/type-routing-v2/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Check diagnostic calculations
-        run: node --test website/analysis.test.mjs
+        run: node --test website/analysis.test.mjs website/review-model.test.mjs
       - name: Check routing extension
         run: |
           python3 - <<'PYCODE'
@@ -29,6 +29,8 @@ jobs:
           PYCODE
       - name: Build static website
         run: python3 website/build.py
+      - name: Check public review evidence
+        run: python3 website/verify_review.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static artifact

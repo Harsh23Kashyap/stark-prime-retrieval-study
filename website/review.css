@@ -1,0 +1,421 @@
+.review-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+}
+:root.theme-switch *, :root.theme-switch *::before, :root.theme-switch *::after {
+  transition: none !important;
+}
+.review-heading p {
+  max-width: 64ch;
+}
+.review-boundary,
+.review-meta {
+  color: var(--secondary);
+  font-size: calc(14px * var(--font-scale));
+}
+.review-shell {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.review-tray {
+  background: var(--raised);
+  padding: 24px;
+  min-width: 0;
+  border-right: 1px solid var(--line);
+}
+.review-desk label {
+  display: block;
+  margin: 12px 0 8px;
+  font-size: calc(14px * var(--font-scale));
+}
+.review-desk select,
+.review-desk input[type="search"],
+.review-desk textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--secondary);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 12px;
+  font: inherit;
+}
+.review-desk textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+.review-query-list {
+  max-height: 680px;
+  overflow: auto;
+  margin: 16px -12px 0;
+  padding: 4px 12px;
+}
+.review-query-list button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  padding: 12px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.review-query-list button[aria-pressed="true"] {
+  background: var(--surface);
+  border-color: var(--secondary);
+}
+.review-query-list span,
+.review-query-list small {
+  display: block;
+  font-size: calc(12px * var(--font-scale));
+  color: var(--secondary);
+}
+.review-query-list strong {
+  display: block;
+  font-weight: 500;
+  line-height: 1.5;
+  font-size: calc(14px * var(--font-scale));
+  margin: 8px 0;
+}
+.review-desk button {
+  cursor: pointer;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.review-desk .primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.review-desk button:disabled {
+  cursor: default;
+  color: var(--secondary);
+  background: var(--raised);
+}
+.review-desk button:hover:not(:disabled) {
+  border-color: var(--secondary);
+}
+.review-desk :is(button, input, select, textarea, summary, a):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.review-workspace {
+  padding: 32px;
+  min-width: 0;
+}
+.review-case-header h3 {
+  font-family: "Libre Franklin", sans-serif;
+  font-size: calc(24px * var(--font-scale));
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 8px 0 16px;
+  overflow-wrap: anywhere;
+}
+.review-case-header .review-meta {
+  margin: 0;
+}
+.review-rule {
+  font-size: calc(14px * var(--font-scale));
+  padding: 12px 16px;
+  background: var(--raised);
+  border-radius: 8px;
+}
+.review-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.review-controls > label {
+  flex: 1 1 200px;
+}
+.review-desk .review-reveal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.review-reveal input {
+  accent-color: var(--ink);
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.review-braid {
+  margin: 24px 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--line);
+}
+.review-braid figcaption {
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+.review-braid svg {
+  width: 100%;
+  height: auto;
+  color: var(--text);
+}
+.review-braid svg text {
+  font-family: "Libre Franklin", sans-serif;
+  fill: currentColor;
+  font-size: calc(14px * var(--font-scale));
+}
+.review-braid svg path {
+  fill: none;
+  stroke-width: 1.5;
+}
+.review-braid svg circle {
+  fill: var(--secondary);
+}
+.rank-moved {
+  stroke: var(--accent);
+}
+.rank-held {
+  stroke: var(--line);
+}
+.review-mobile-ranks {
+  display: none;
+}
+.review-steps,
+.review-transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.review-steps button {
+  flex: 1 1 120px;
+  font-size: calc(13px * var(--font-scale));
+}
+.review-steps button[aria-pressed="true"] {
+  background: var(--raised);
+  border-color: var(--secondary);
+}
+.review-full-ranks {
+  margin: 24px 0;
+}
+.review-full-ranks summary {
+  min-height: 44px;
+  padding: 12px 0;
+}
+.review-table-scroll {
+  overflow: auto;
+}
+.review-full-ranks table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: calc(14px * var(--font-scale));
+}
+.review-full-ranks th,
+.review-full-ranks td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.review-full-ranks td span {
+  display: block;
+  color: var(--secondary);
+  font-size: calc(12px * var(--font-scale));
+}
+.review-evidence {
+  padding: 16px 0 24px;
+  border-top: 1px solid var(--line);
+}
+.review-evidence p {
+  max-width: 72ch;
+  overflow-wrap: anywhere;
+}
+.review-decision {
+  padding: 24px;
+  background: var(--raised);
+  border-radius: 12px;
+}
+.review-decision h4 {
+  margin: 0 0 16px;
+  font-size: calc(20px * var(--font-scale));
+}
+.review-save-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.review-export {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+.review-export h3 {
+  margin: 0;
+  font-size: calc(24px * var(--font-scale));
+}
+.review-export p {
+  margin: 8px 0;
+}
+.review-skip {
+  font-size: calc(13px * var(--font-scale));
+}
+.pilot-result {
+  border-top: 1px solid var(--line);
+}
+.pilot-result > p {
+  max-width: 80ch;
+}
+.pilot-comparison {
+  overflow: auto;
+  margin: 32px 0;
+}
+.pilot-comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.pilot-comparison th,
+.pilot-comparison td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.pilot-comparison tr:last-child {
+  background: var(--raised);
+}
+.pilot-next {
+  padding: 16px 24px;
+  background: var(--raised);
+  border-radius: 12px;
+}
+@media (max-width: 900px) {
+  .review-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .review-tray,
+  .review-workspace {
+    padding: 16px;
+  }
+  .review-heading {
+    display: block;
+  }
+}
+@media (max-width: 680px) {
+  .review-shell {
+    display: block;
+  }
+  .review-tray {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .review-query-list {
+    max-height: 240px;
+  }
+  .review-braid svg {
+    display: none;
+  }
+  .review-mobile-ranks {
+    display: grid;
+    gap: 16px;
+  }
+  .review-mobile-ranks > div {
+    padding: 16px;
+    background: var(--raised);
+    border-radius: 8px;
+  }
+  .review-mobile-ranks h4 {
+    margin: 0;
+    font-size: calc(14px * var(--font-scale));
+  }
+  .review-mobile-ranks p {
+    margin: 8px 0;
+    font-size: calc(20px * var(--font-scale));
+    overflow-wrap: anywhere;
+  }
+  .review-mobile-ranks span {
+    color: var(--secondary);
+    font-size: calc(14px * var(--font-scale));
+  }
+  .review-export {
+    display: block;
+  }
+  .review-decision {
+    padding: 16px;
+  }
+}
+.large-type .review-shell {
+  display: block;
+}
+.large-type .review-query-list {
+  max-height: 320px;
+}
+.large-type .review-braid svg {
+  display: none;
+}
+.large-type .review-mobile-ranks {
+  display: grid;
+  gap: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-desk * {
+    scroll-behavior: auto;
+    transition: none;
+    animation: none;
+  }
+}
+@media print {
+  .review-query-list {
+    max-height: none;
+    overflow: visible;
+  }
+  .review-shell {
+    display: block;
+  }
+  .review-transport,
+  .review-save-actions,
+  #review-export {
+    display: none;
+  }
+  .review-workspace {
+    padding: 0;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1099px) {
+  .review-braid svg {
+    display: none;
+  }
+  .review-mobile-ranks {
+    display: grid;
+    gap: 16px;
+  }
+}
+.review-mobile-ranks ol {
+  margin: 12px 0 0;
+  padding-left: 24px;
+}
+.review-mobile-ranks li {
+  padding: 8px 0;
+  font-size: calc(14px * var(--font-scale));
+  overflow-wrap: anywhere;
+}
+.review-mobile-ranks li strong,
+.review-mobile-ranks li span {
+  display: block;
+}
+.review-mobile-ranks li span {
+  color: var(--secondary);
+  font-size: calc(13px * var(--font-scale));
+}

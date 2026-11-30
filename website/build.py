@@ -1,7 +1,9 @@
 """Build the static explorer from the website sources."""
 
+import base64
 import hashlib
 import json
+import re
 import zipfile
 from html import escape
 from pathlib import Path
@@ -12,7 +14,10 @@ html = (ROOT / "template.html").read_text()
 app_version = hashlib.sha256((ROOT / "app.js").read_bytes()).hexdigest()[:12]
 html = html.replace("./app.js", f"./app.js?v={app_version}")
 html = html.replace(
-    "/* STYLES */", (ROOT / "style.css").read_text() + (ROOT / "lab.css").read_text()
+    "/* STYLES */",
+    (ROOT / "style.css").read_text()
+    + (ROOT / "lab.css").read_text()
+    + (ROOT / "review.css").read_text(),
 )
 data = json.loads((ROOT / "dist/research-data.json").read_text())
 colors = {
@@ -74,14 +79,72 @@ routing_html = (
     )
 )
 html = html.replace("<!-- ROUTING_LAB -->", routing_html)
+summary = json.loads(
+    (ROOT.parent / "experiments/type-routing-v2/runs/02/results/summary.json").read_text()
+)
+table_rows = "".join(
+    f'<tr><th scope="row">{name}</th><td>{round(summary["methods"][key]["hit1"] * 512)} / 512</td>'
+    f"<td>{summary['methods'][key]['hit1']:.2%}</td><td>{summary['methods'][key]['recall20']:.2%}</td></tr>"
+    for key, name in [
+        ("dense", "Dense BGE"),
+        ("bm25_full", "Full-text BM25"),
+        ("rrf_full", "Full-text fusion"),
+        ("typed_bm25", "Typed BM25"),
+        ("typed_rrf", "Typed fusion"),
+    ]
+)
+review = (
+    (ROOT / "review.html")
+    .read_text()
+    .replace(
+        "<!-- PILOT_TABLE -->",
+        '<table><caption>Previously unused synthetic cohort, n = 512</caption><thead><tr><th scope="col">Method</th><th scope="col">Correct first answers</th><th scope="col">Hit@1</th><th scope="col">Mean Recall@20</th></tr></thead><tbody>'
+        + table_rows
+        + "</tbody></table>",
+    )
+)
+html = html.replace("<!-- REVIEW_DESK -->", review)
 html = html.replace("LAB_VERSION", hashlib.sha256((ROOT / "lab.js").read_bytes()).hexdigest()[:12])
 
 editor = (ROOT / "editor.html").read_text()
 html = html.replace("<!-- EDITOR -->", editor)
 (ROOT / "dist").mkdir(exist_ok=True)
-(ROOT / "dist/index.html").write_text(html)
-for name in ("app.js", "analysis.mjs", "lab.js", "motion.js"):
+versions = {}
+for name in ("app.js", "analysis.mjs", "lab.js", "motion.js", "review.js", "review-model.mjs"):
     (ROOT / "dist" / name).write_text((ROOT / name).read_text())
+for name in ("analysis.mjs", "motion.js", "review-model.mjs", "app.js", "lab.js", "review.js"):
+    code = (ROOT / name).read_text()
+    if name == "review.js":
+        data_version = hashlib.sha256((ROOT / "dist/review-data.json").read_bytes()).hexdigest()[
+            :12
+        ]
+        node_hash = hashlib.sha256()
+        for shard in sorted((ROOT / "dist/review-nodes").glob("*.json")):
+            node_hash.update(shard.name.encode())
+            node_hash.update(shard.read_bytes())
+        code = code.replace('"./review-data.json"', f'"./review-data.json?v={data_version}"')
+        code = code.replace(
+            "./review-nodes/${bucket}.json",
+            "./review-nodes/${bucket}.json?v=" + node_hash.hexdigest()[:12],
+        )
+    for dependency, version in versions.items():
+        code = code.replace(f'"./{dependency}"', f'"./{dependency}?v={version}"')
+    (ROOT / "dist" / name).write_text(code)
+    versions[name] = hashlib.sha256(code.encode()).hexdigest()[:12]
+
+
+def script_binding(match):
+    name = match[2][2:]
+    integrity = base64.b64encode(
+        hashlib.sha256((ROOT / "dist" / name).read_bytes()).digest()
+    ).decode()
+    return f'{match[1]}./{name}?v={versions[name]}" integrity="sha256-{integrity}" crossorigin="anonymous"'
+
+
+html = re.sub(
+    r'(<script\b[^>]*\bsrc=")(\./(?:app|lab|review)\.js)(?:\?[^"]*)?"', script_binding, html
+)
+(ROOT / "dist/index.html").write_text(html)
 (ROOT / "dist/favicon.svg").write_text(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#203c32"/><path d="M8 8h7v7H8zm9 0h7v7h-7zM8 17h7v7H8z" fill="#f7f4ed"/><path d="M17 17h7v7h-7z" fill="#d88d38"/></svg>'
 )
@@ -92,6 +155,13 @@ for source, target in [
     ("TYPE_ROUTING_PROTOCOL.md", "type-routing-protocol.md"),
     ("TYPE_ROUTING_FINDINGS.md", "type-routing-findings.md"),
     ("results/type-routing.json", "type-routing.json"),
+    ("experiments/type-routing-v2/PROTOCOL.md", "routing-v2-protocol.md"),
+    ("experiments/type-routing-v2/FINDINGS.md", "routing-v2-findings.md"),
+    (
+        "experiments/type-routing-v2/runs/02/results/independent-validation.json",
+        "routing-v2-validation.json",
+    ),
+    ("experiments/type-routing-v2/runs/02/results/raw.json", "routing-v2-raw.json"),
 ]:
     (ROOT / "dist/downloads" / target).write_text((ROOT.parent / source).read_text())
 print("Built website/dist/index.html with exploratory routing application")
@@ -117,6 +187,11 @@ new_sources += [
     if p.is_file() and p.suffix in {".md", ".json", ".py", ".js", ".mjs", ".css", ".html"}
 ]
 new_sources += list((ROOT / "fonts").glob("*"))
+new_sources += [
+    p
+    for p in (ROOT.parent / "experiments/type-routing-v2").rglob("*")
+    if p.is_file() and "cache" not in p.parts
+]
 for source in new_sources:
     if source.is_file():
         bundle[str(source.relative_to(ROOT.parent))] = source.read_bytes()

@@ -1,0 +1,756 @@
+[
+  {
+    "report": "axe-light-390-text1-4f575c49.json",
+    "theme": "light",
+    "foreground": "rgb(32, 60, 50)",
+    "background": "rgb(248, 247, 242)",
+    "contrast": 11.163,
+    "count": 2,
+    "examples": [
+      {
+        "tag": "H2",
+        "id": "review-heading",
+        "text": "Make a retrieval review"
+      },
+      {
+        "tag": "H3",
+        "id": "",
+        "text": "Your review packet"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-390-text1-4f575c49.json",
+    "theme": "light",
+    "foreground": "rgb(39, 45, 40)",
+    "background": "rgb(248, 247, 242)",
+    "contrast": 13.12,
+    "count": 3,
+    "examples": [
+      {
+        "tag": "P",
+        "id": "",
+        "text": "\n        Inspect the saved candidates, choose an order, and "
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Read the new 512-query check"
+      },
+      {
+        "tag": "P",
+        "id": "review-saved-count",
+        "text": "Your review queue is empty. Save a decision to include it in"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-390-text1-4f575c49.json",
+    "theme": "light",
+    "foreground": "rgb(83, 91, 83)",
+    "background": "rgb(248, 247, 242)",
+    "contrast": 6.55,
+    "count": 1,
+    "examples": [
+      {
+        "tag": "P",
+        "id": "",
+        "text": "\n    Saved benchmark replay. No model runs here. Your review"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-390-text1-4f575c49.json",
+    "theme": "light",
+    "foreground": "rgb(83, 91, 83)",
+    "background": "rgb(239, 238, 231)",
+    "contrast": 6.04,
+    "count": 16,
+    "examples": [
+      {
+        "tag": "LABEL",
+        "id": "",
+        "text": "Query collection"
+      },
+      {
+        "tag": "LABEL",
+        "id": "",
+        "text": "Find a query"
+      },
+      {
+        "tag": "LABEL",
+        "id": "",
+        "text": "Show"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-390-text1-4f575c49.json",
+    "theme": "light",
+    "foreground": "rgb(39, 45, 40)",
+    "background": "rgb(239, 238, 231)",
+    "contrast": 12.098,
+    "count": 12,
+    "examples": [
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Skip to selected query"
+      },
+      {
+        "tag": "P",
+        "id": "review-rule",
+        "text": "Frozen rule matched \u201cwhat protein\u201d: gene/protein."
+      },
+      {
+        "tag": "H4",
+        "id": "",
+        "text": "Original first three"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-390-text1-4f575c49.json",
+    "theme": "light",
+    "foreground": "rgb(83, 91, 83)",
+    "background": "rgb(255, 254, 250)",
+    "contrast": 6.962,
+    "count": 188,
+    "examples": [
+      {
+        "tag": "SPAN",
+        "id": "",
+        "text": "Human 0"
+      },
+      {
+        "tag": "SMALL",
+        "id": "",
+        "text": "disease"
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "text": "Human 1"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-390-text1-4f575c49.json",
+    "theme": "light",
+    "foreground": "rgb(39, 45, 40)",
+    "background": "rgb(255, 254, 250)",
+    "contrast": 13.945,
+    "count": 124,
+    "examples": [
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "I have pharyngitis and chemosis. What skin disease might I h"
+      },
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "Which pathway is a promising therapeutic target in breast ca"
+      },
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "Which gene is involved in vesicle transport and locate in ki"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-390-text1-4f575c49.json",
+    "theme": "light",
+    "foreground": "rgb(32, 60, 50)",
+    "background": "rgb(255, 254, 250)",
+    "contrast": 11.865,
+    "count": 1,
+    "examples": [
+      {
+        "tag": "H3",
+        "id": "review-case-title",
+        "text": "Hermansky-Pudlak syndrome is associated with what protein?"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-390-text1-4f575c49.json",
+    "theme": "light",
+    "foreground": "rgb(248, 247, 242)",
+    "background": "rgb(32, 60, 50)",
+    "contrast": 11.163,
+    "count": 1,
+    "examples": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "Save review"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-768-text1-5619b1ce.json",
+    "theme": "light",
+    "foreground": "rgb(32, 60, 50)",
+    "background": "rgb(248, 247, 242)",
+    "contrast": 11.163,
+    "count": 2,
+    "examples": [
+      {
+        "tag": "H2",
+        "id": "review-heading",
+        "text": "Make a retrieval review"
+      },
+      {
+        "tag": "H3",
+        "id": "",
+        "text": "Your review packet"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-768-text1-5619b1ce.json",
+    "theme": "light",
+    "foreground": "rgb(39, 45, 40)",
+    "background": "rgb(248, 247, 242)",
+    "contrast": 13.12,
+    "count": 3,
+    "examples": [
+      {
+        "tag": "P",
+        "id": "",
+        "text": "\n        Inspect the saved candidates, choose an order, and "
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Read the new 512-query check"
+      },
+      {
+        "tag": "P",
+        "id": "review-saved-count",
+        "text": "Your review queue is empty. Save a decision to include it in"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-768-text1-5619b1ce.json",
+    "theme": "light",
+    "foreground": "rgb(83, 91, 83)",
+    "background": "rgb(248, 247, 242)",
+    "contrast": 6.55,
+    "count": 1,
+    "examples": [
+      {
+        "tag": "P",
+        "id": "",
+        "text": "\n    Saved benchmark replay. No model runs here. Your review"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-768-text1-5619b1ce.json",
+    "theme": "light",
+    "foreground": "rgb(83, 91, 83)",
+    "background": "rgb(239, 238, 231)",
+    "contrast": 6.04,
+    "count": 10,
+    "examples": [
+      {
+        "tag": "LABEL",
+        "id": "",
+        "text": "Query collection"
+      },
+      {
+        "tag": "LABEL",
+        "id": "",
+        "text": "Find a query"
+      },
+      {
+        "tag": "LABEL",
+        "id": "",
+        "text": "Show"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-768-text1-5619b1ce.json",
+    "theme": "light",
+    "foreground": "rgb(39, 45, 40)",
+    "background": "rgb(239, 238, 231)",
+    "contrast": 12.098,
+    "count": 4,
+    "examples": [
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Skip to selected query"
+      },
+      {
+        "tag": "P",
+        "id": "review-rule",
+        "text": "Frozen rule matched \u201cwhat protein\u201d: gene/protein."
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "1. Question"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-768-text1-5619b1ce.json",
+    "theme": "light",
+    "foreground": "rgb(83, 91, 83)",
+    "background": "rgb(255, 254, 250)",
+    "contrast": 6.962,
+    "count": 194,
+    "examples": [
+      {
+        "tag": "SPAN",
+        "id": "",
+        "text": "Human 0"
+      },
+      {
+        "tag": "SMALL",
+        "id": "",
+        "text": "disease"
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "text": "Human 1"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-768-text1-5619b1ce.json",
+    "theme": "light",
+    "foreground": "rgb(39, 45, 40)",
+    "background": "rgb(255, 254, 250)",
+    "contrast": 13.945,
+    "count": 132,
+    "examples": [
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "I have pharyngitis and chemosis. What skin disease might I h"
+      },
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "Which pathway is a promising therapeutic target in breast ca"
+      },
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "Which gene is involved in vesicle transport and locate in ki"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-768-text1-5619b1ce.json",
+    "theme": "light",
+    "foreground": "rgb(32, 60, 50)",
+    "background": "rgb(255, 254, 250)",
+    "contrast": 11.865,
+    "count": 1,
+    "examples": [
+      {
+        "tag": "H3",
+        "id": "review-case-title",
+        "text": "Hermansky-Pudlak syndrome is associated with what protein?"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-light-768-text1-5619b1ce.json",
+    "theme": "light",
+    "foreground": "rgb(248, 247, 242)",
+    "background": "rgb(32, 60, 50)",
+    "contrast": 11.163,
+    "count": 1,
+    "examples": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "Save review"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-390-text2-b99fd15a.json",
+    "theme": "dark",
+    "foreground": "rgb(229, 234, 221)",
+    "background": "rgb(23, 28, 25)",
+    "contrast": 14.093,
+    "count": 5,
+    "examples": [
+      {
+        "tag": "H2",
+        "id": "review-heading",
+        "text": "Make a retrieval review"
+      },
+      {
+        "tag": "P",
+        "id": "",
+        "text": "\n        Inspect the saved candidates, choose an order, and "
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Read the new 512-query check"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-390-text2-b99fd15a.json",
+    "theme": "dark",
+    "foreground": "rgb(189, 197, 184)",
+    "background": "rgb(23, 28, 25)",
+    "contrast": 9.734,
+    "count": 1,
+    "examples": [
+      {
+        "tag": "P",
+        "id": "",
+        "text": "\n    Saved benchmark replay. No model runs here. Your review"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-390-text2-b99fd15a.json",
+    "theme": "dark",
+    "foreground": "rgb(189, 197, 184)",
+    "background": "rgb(41, 50, 43)",
+    "contrast": 7.47,
+    "count": 16,
+    "examples": [
+      {
+        "tag": "LABEL",
+        "id": "",
+        "text": "Query collection"
+      },
+      {
+        "tag": "LABEL",
+        "id": "",
+        "text": "Find a query"
+      },
+      {
+        "tag": "LABEL",
+        "id": "",
+        "text": "Show"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-390-text2-b99fd15a.json",
+    "theme": "dark",
+    "foreground": "rgb(229, 234, 221)",
+    "background": "rgb(41, 50, 43)",
+    "contrast": 10.814,
+    "count": 12,
+    "examples": [
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Skip to selected query"
+      },
+      {
+        "tag": "P",
+        "id": "review-rule",
+        "text": "Frozen rule matched \u201cwhat protein\u201d: gene/protein."
+      },
+      {
+        "tag": "H4",
+        "id": "",
+        "text": "Original first three"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-390-text2-b99fd15a.json",
+    "theme": "dark",
+    "foreground": "rgb(189, 197, 184)",
+    "background": "rgb(29, 36, 31)",
+    "contrast": 8.942,
+    "count": 188,
+    "examples": [
+      {
+        "tag": "SPAN",
+        "id": "",
+        "text": "Human 0"
+      },
+      {
+        "tag": "SMALL",
+        "id": "",
+        "text": "disease"
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "text": "Human 1"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-390-text2-b99fd15a.json",
+    "theme": "dark",
+    "foreground": "rgb(229, 234, 221)",
+    "background": "rgb(29, 36, 31)",
+    "contrast": 12.946,
+    "count": 125,
+    "examples": [
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "I have pharyngitis and chemosis. What skin disease might I h"
+      },
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "Which pathway is a promising therapeutic target in breast ca"
+      },
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "Which gene is involved in vesicle transport and locate in ki"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-390-text2-b99fd15a.json",
+    "theme": "dark",
+    "foreground": "rgb(23, 28, 25)",
+    "background": "rgb(229, 234, 221)",
+    "contrast": 14.093,
+    "count": 1,
+    "examples": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "Save review"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-768-text1-789b6428.json",
+    "theme": "dark",
+    "foreground": "rgb(229, 234, 221)",
+    "background": "rgb(23, 28, 25)",
+    "contrast": 14.093,
+    "count": 5,
+    "examples": [
+      {
+        "tag": "H2",
+        "id": "review-heading",
+        "text": "Make a retrieval review"
+      },
+      {
+        "tag": "P",
+        "id": "",
+        "text": "\n        Inspect the saved candidates, choose an order, and "
+      },
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Read the new 512-query check"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-768-text1-789b6428.json",
+    "theme": "dark",
+    "foreground": "rgb(189, 197, 184)",
+    "background": "rgb(23, 28, 25)",
+    "contrast": 9.734,
+    "count": 1,
+    "examples": [
+      {
+        "tag": "P",
+        "id": "",
+        "text": "\n    Saved benchmark replay. No model runs here. Your review"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-768-text1-789b6428.json",
+    "theme": "dark",
+    "foreground": "rgb(189, 197, 184)",
+    "background": "rgb(41, 50, 43)",
+    "contrast": 7.47,
+    "count": 10,
+    "examples": [
+      {
+        "tag": "LABEL",
+        "id": "",
+        "text": "Query collection"
+      },
+      {
+        "tag": "LABEL",
+        "id": "",
+        "text": "Find a query"
+      },
+      {
+        "tag": "LABEL",
+        "id": "",
+        "text": "Show"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-768-text1-789b6428.json",
+    "theme": "dark",
+    "foreground": "rgb(229, 234, 221)",
+    "background": "rgb(41, 50, 43)",
+    "contrast": 10.814,
+    "count": 4,
+    "examples": [
+      {
+        "tag": "A",
+        "id": "",
+        "text": "Skip to selected query"
+      },
+      {
+        "tag": "P",
+        "id": "review-rule",
+        "text": "Frozen rule matched \u201cwhat protein\u201d: gene/protein."
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "1. Question"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-768-text1-789b6428.json",
+    "theme": "dark",
+    "foreground": "rgb(189, 197, 184)",
+    "background": "rgb(29, 36, 31)",
+    "contrast": 8.942,
+    "count": 194,
+    "examples": [
+      {
+        "tag": "SPAN",
+        "id": "",
+        "text": "Human 0"
+      },
+      {
+        "tag": "SMALL",
+        "id": "",
+        "text": "disease"
+      },
+      {
+        "tag": "SPAN",
+        "id": "",
+        "text": "Human 1"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-768-text1-789b6428.json",
+    "theme": "dark",
+    "foreground": "rgb(229, 234, 221)",
+    "background": "rgb(29, 36, 31)",
+    "contrast": 12.946,
+    "count": 133,
+    "examples": [
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "I have pharyngitis and chemosis. What skin disease might I h"
+      },
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "Which pathway is a promising therapeutic target in breast ca"
+      },
+      {
+        "tag": "STRONG",
+        "id": "",
+        "text": "Which gene is involved in vesicle transport and locate in ki"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  },
+  {
+    "report": "axe-dark-768-text1-789b6428.json",
+    "theme": "dark",
+    "foreground": "rgb(23, 28, 25)",
+    "background": "rgb(229, 234, 221)",
+    "contrast": 14.093,
+    "count": 1,
+    "examples": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "Save review"
+      }
+    ],
+    "alpha_requires_manual": false,
+    "opacity": "1"
+  }
+]
