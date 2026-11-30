@@ -1,0 +1,85 @@
+{
+  "schema": "stark-review-packet/v1",
+  "created": "2026-11-30T07:22:48.602Z",
+  "scope": "Personal benchmark review decisions; excluded from scientific metrics and not clinical advice",
+  "provenance": {
+    "dataset_revision": "88269e23e90587f99476c5dd74e235a0877e69be",
+    "human_scope": "Previously inspected human queries; exploratory replay",
+    "unused_scope": "512 prospectively selected, previously unused synthetic training queries; not official test data",
+    "hashes": {
+      "results/type-routing.json": "66281816ac2a29692e7ee140ce206e4a02924bbdb029b697b6c6969746beb009",
+      "experiments/type-routing-v2/PROTOCOL.md": "fb1802bafbe3a5edee409654d14abcc537da9bd9cefa2100d4526637c1b08fa7",
+      "experiments/type-routing-v2/cohort.json": "f8214d11a0c9006457e49769a873be6aca81d290aedd6fec4b087e1b129de394",
+      "experiments/type-routing-v2/runs/02/results/raw.json": "db5d4cdc7891d2c8a5b64eda5b2f4e2776b0cefe93ec4ce076de1d995ebe5cf4",
+      "experiments/type-routing-v2/runs/02/results/summary.json": "127a79c54df20415983d6568e53a898f5d9c3c8f3ea8c6fbd9798d293f1de93f",
+      "experiments/type-routing-v2/runs/02/results/independent-validation.json": "9fe0db917bb59df9ba6f19822cff002e454656a3487b88b6c2044688a8390a27"
+    }
+  },
+  "reviews": [
+    {
+      "key": "human:40",
+      "cohort": "human",
+      "queryId": 40,
+      "query": "Hermansky-Pudlak syndrome is associated with what protein?",
+      "decision": "Inspect further",
+      "note": "QA review: compare the intronless constraint against HPS6 before accepting an answer.",
+      "candidateId": 12873,
+      "override": "auto",
+      "sourceSha": "66281816ac2a29692e7ee140ce206e4a02924bbdb029b697b6c6969746beb009",
+      "saved": "2026-11-30T07:22:43.220Z",
+      "inferredType": "gene/protein",
+      "effectiveType": "gene/protein",
+      "originalCandidateIds": [
+        27618,
+        7437,
+        12873,
+        6149,
+        4049,
+        9529,
+        5984,
+        38517,
+        4758,
+        39054,
+        34442,
+        6840,
+        11646,
+        33853,
+        3989,
+        33814,
+        12088,
+        10259,
+        233,
+        3948
+      ],
+      "reviewedCandidateIds": [
+        7437,
+        12873,
+        6149,
+        4049,
+        9529,
+        5984,
+        4758,
+        34442,
+        6840,
+        11646,
+        33853,
+        3989,
+        33814,
+        12088,
+        10259,
+        233,
+        3948,
+        27618,
+        38517,
+        39054
+      ],
+      "releasedGoldIds": [
+        6840,
+        7437,
+        9529,
+        12873,
+        34442
+      ]
+    }
+  ]
+}

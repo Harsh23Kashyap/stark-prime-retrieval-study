@@ -12,7 +12,7 @@ A required decision produced the browser's native validation message. Saving a d
 
 Keyboard Tab and the skip-to-selected-query link reached the selected question. The page editor's Source and Styles views were opened; a temporary outline was applied, then Cancel restored the original page. The queue still responded to search after restoration.
 
-With the data file temporarily withheld, a real HTTP 404 displayed the retry state and blocked the evidence workspace. Restoring the file and pressing Retry recovered the queue without a reload. The first error screenshot retains a stale loading phrase. A subsequent source change replaces that phrase with an explicit unavailable-evidence message; this exact copy change has not yet received another native failure-state capture.
+With the data file temporarily withheld, a real HTTP 404 displayed the retry state and blocked the evidence workspace. Restoring the file and pressing Retry recovered the queue without a reload. The first error screenshot retains a stale loading phrase. A subsequent source change replaces that phrase with an explicit unavailable-evidence message; a second native failure capture verified the revised copy, and Retry recovered the queue again.
 
 ## Reduced motion
 
@@ -30,12 +30,14 @@ The first reports found a nested complementary landmark and a phone scroll regio
 
 The exports retain unresolved color-contrast checks: 254 desktop nodes, 240 tablet nodes, and 142–151 phone nodes depending on the state. Many concern SVG plots. `review-contrast-pairs.json` separately records 32 actual rendered text foreground/background pairs for the new review area; each met 4.5:1. This does not resolve every incomplete SVG check or establish whole-site WCAG conformance.
 
-## Remaining gates
+## Publication and follow-up
 
-- Hosted smoke interactions and deployed artifact/runtime byte equality.
-- First official hosted mobile and desktop performance reports.
-- Final phone/tablet screenshots after all changes and a native recapture of the revised failure copy.
+- First deployment `2afede7`: exact-head CI passed. All 165 files from the downloaded actual Pages artifact matched local and hosted bytes. Hosted save/export preserved HPS6 ID 12873 and the source SHA.
+- The first official PageSpeed report on that deployment scored 100 performance on mobile and desktop, with no field data. Mobile FCP/LCP 1.1s, TBT 0ms, CLS 0.004, speed index 2.3s; desktop FCP/LCP 0.3s, TBT 0ms, CLS 0.009, speed index 0.4s. These are single lab runs, not real-user guarantees. Report: https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-stark-prime-retrieval-study/i2rbl3u9xt6brox0sagh98
+- Final 390px and 768px native frame screenshots verified the readable rank-list substitution; no global viewport override was needed. The revised failure copy was recaptured. Final publication verification after the accessible abstention-label correction remains separate from these first-deployment receipts.
 - Actual spoken screen-reader navigation remains unverified. Accessibility-tree inspection is not speech testing.
 - Review task completion time, blind review agreement, and clinical usefulness are unmeasured; no benefit is claimed for them.
 
 Scientific validation is separate: `../runs/02/results/independent-validation.json` checks the saved cohort, hashes, ranking algebra, routing, and statistics. It does not independently rerun the dense encoder or a second BM25 implementation.
+
+Preserved explorer regression: an empty search reported zero of 98; changing to matched-context BM25 and the right-fixes-left filter produced five cases. Synthetic test / Hit@1 showed the 2,801-query denominator. The calibration table opened, Dense confidence replay updated, the maximum cutoff showed no answers kept, and Home restored coverage. Source/limitation disclosures opened. RBPMS source and graph context opened; following PITX1 displayed its source and explicit missing-graph-context state; Escape dismissed the dialog.
