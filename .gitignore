@@ -8,5 +8,3 @@ cache/
 .DS_Store
 smoke/
 results/retrieval-extension-decoded-pilot/
-
-experiments/type-routing-v2/cache/

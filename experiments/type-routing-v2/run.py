@@ -21,6 +21,7 @@ from stark_confidence.retrieval_extension import fuse
 
 EXP = Path(__file__).resolve().parent
 ROOT = EXP.parents[1]
+RUN = EXP / "runs/02"
 QA = ROOT / "data/source/qa/prime"
 INPUTS = [
     EXP / "PROTOCOL.md",
@@ -175,10 +176,10 @@ def run():
     cohort = json.loads((EXP / "cohort.json").read_text())
     if hashes(INPUTS) != cohort["source_hashes"]:
         raise ValueError("Registered inputs changed")
-    if (EXP / "results/summary.json").exists():
+    if (RUN / "results/summary.json").exists():
         raise ValueError("Completed primary run exists; do not overwrite")
     signature = hashes([*INPUTS, EXP / "cohort.json", Path(__file__)])
-    seal_path = EXP / "run-seal.json"
+    seal_path = RUN / "run-seal.json"
     if seal_path.exists():
         seal = json.loads(seal_path.read_text())
         if seal["hashes"] != signature:
@@ -198,7 +199,7 @@ def run():
     docs = np.load(ROOT / "cache/full/documents.npy", mmap_mode="r")
     assert docs.shape == (len(ids), 384) and np.isfinite(docs).all()
     assert np.allclose(np.linalg.norm(docs, axis=1), 1, atol=2e-5)
-    encoder = Encoder(EXP)
+    encoder = Encoder(RUN)
     encoder.checked_device()
     vectors = encoder.encode(
         [INSTRUCTION + r["query"] for r in cohort["queries"]], EXP / "cache/queries.npy"
@@ -253,7 +254,7 @@ def run():
             print(f"Retrieved {n + 1}/512", flush=True)
     timing["retrieval_including_routing_seconds"] = time.monotonic() - before
     timing["routing_seconds"] = routing_seconds
-    write_json(EXP / "results/raw.json", raw)
+    write_json(RUN / "results/raw.json", raw)
     summary = summarize(raw)
     summary.update(
         status="EVALUATED; independent validation pending",
@@ -262,7 +263,7 @@ def run():
         timing=timing,
         bm25s_version=bm25s.__version__,
     )
-    write_json(EXP / "results/summary.json", summary)
+    write_json(RUN / "results/summary.json", summary)
     check_originals()
     print(json.dumps(summary, indent=2))
 

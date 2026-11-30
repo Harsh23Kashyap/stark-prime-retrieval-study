@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/harshkashyap/Projects/Research/Professor-Outreach/projects/jure-leskovec/experiments/type-routing-v2/run.py", line 274, in <module>
+    register() if args.phase == "register" else run()
+                                                ^^^^^
+  File "/Users/harshkashyap/Projects/Research/Professor-Outreach/projects/jure-leskovec/experiments/type-routing-v2/run.py", line 174, in run
+    check_originals()
+  File "/Users/harshkashyap/Projects/Research/Professor-Outreach/projects/jure-leskovec/experiments/type-routing-v2/run.py", line 51, in check_originals
+    raise ValueError(f"Original research changed: {changed}")
+ValueError: Original research changed: ['.gitignore']
