@@ -50,7 +50,7 @@ Bootstrap intervals describe query resampling conditional on the fitted model. T
 
 `stark_confidence/data.py` adapts PrimeSKB's text formatter and cleaning routine from the pinned upstream MIT-licensed code. Its copyright and license are retained in `sources/upstream/LICENSE`. Data is CC-BY-4.0. BGE-small is MIT-licensed. Source URLs, revisions and downloaded-file hashes are saved with the results.
 
-Codex wrote and ran the implementation and helped check the outputs. The repository and explorer are public; the outreach email remains an unsent local draft.
+The repository and explorer are public; the outreach email remains an unsent local draft.
 
 ## Exploratory follow-up
 
