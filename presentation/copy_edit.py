@@ -4,6 +4,10 @@ from html.parser import HTMLParser
 import argparse, hashlib, json, re
 
 REPLACEMENTS = {
+    'Full-text fusion found more answers. A small type-routing extension now fixes three first answers in this exploratory replay. Trace the route, compare real rankings, and inspect what still fails.': 'Full-text fusion improved recall. A simple answer-type rule corrected three top-ranked answers in this exploratory replay. Compare the saved rankings and inspect the remaining mistakes.',
+    'An experiment to try next': 'The follow-up experiment',
+    'Test answer-type consistency': 'Check the follow-up results',
+    'I want to test whether the requested answer type helps distinguish correct answers from related entities. The next step is to compare that check with these baselines on a new held-out set. I’m looking for a small evaluation or tooling task in this area.': 'The separate updated version tests this rule on an unused synthetic cohort. Use the Updated version link below to inspect that comparison and the review queue.',
     'What it set out to do.': 'Research question.',
     'Method in plain terms.': 'Method.',
     'What this application can establish': 'What the results show',
