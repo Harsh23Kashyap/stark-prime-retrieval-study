@@ -20,6 +20,9 @@ Read [FINDINGS.md](FINDINGS.md) for the short interpretation, [REPORT.md](REPORT
 
 Install [uv](https://docs.astral.sh/uv/), then from this folder:
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 uv sync --locked
 uv run python -m stark_confidence reproduce
