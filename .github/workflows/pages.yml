@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Prepare original inputs for frozen validation
+        run: python3 presentation/check_copy_inputs.py
       - name: Check diagnostic calculations
         run: node --test website/analysis.test.mjs website/review-model.test.mjs
       - name: Check routing extension
