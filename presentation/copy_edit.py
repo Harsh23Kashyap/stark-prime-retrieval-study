@@ -1,3 +1,4 @@
+import base64
 """Apply reviewed copy edits to HTML text without changing scripts or saved data."""
 from pathlib import Path
 from html.parser import HTMLParser
@@ -130,12 +131,58 @@ def visible_focus(source):
 
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
+
+def repair_theme_scripts(root):
+    # Keep the button's visible words in the spoken name, including after a theme change.
+    updates = {}
+    prefix = "Light / dark. Switch to "
+    for asset in root.rglob('app.js'):
+        old = asset.read_text()
+        new = old.replace('Switch to ', prefix)
+        if new == old:
+            continue
+        if old.count('Switch to ') != 2:
+            raise ValueError(f'Unexpected theme handler in {asset}')
+        if asset.parent in updates:
+            raise ValueError(f'Duplicate app script in {asset.parent}')
+        changes = []
+        for source in (old, new):
+            sha = hashlib.sha256(source.encode())
+            changes.append((sha.hexdigest()[:12], base64.b64encode(sha.digest()).decode()))
+        updates[asset.parent] = changes
+        asset.write_text(new)
+    return updates
+
+
+def update_accessibility(html, path, updates):
+    html = re.sub(
+        r'(<button\b[^>]*\bid="theme"[^>]*\baria-label=")(Switch to (?:light|dark) theme")',
+        r'\1Light / dark. \2',
+        html,
+    )
+    if path.parent in updates:
+        (old_key, old_sri), (new_key, new_sri) = updates[path.parent]
+        html = html.replace(f'app.js?v={old_key}', f'app.js?v={new_key}')
+        html = html.replace(f'sha256-{old_sri}', f'sha256-{new_sri}')
+    return repair_layout(html)
+
+def repair_layout(html):
+    # The tooltip and accessible name describe the same saved query.
+    return re.sub(
+        r'(<a class="query-tile" [^>]*aria-label=")([^"]+)("><title>)([^<]+)(</title>)',
+        lambda m: m[1] + m[4].replace('"', '&quot;') + m[3] + m[4] + m[5],
+        html,
+    )
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('site');args=parser.parse_args();root=Path(args.site)
     assert (root/'index.html').is_file()
+    updates=repair_theme_scripts(root)
     changes=[]
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
+        new=update_accessibility(new, path, updates)
         if path.name == "index.html": new=visible_focus(new)
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
