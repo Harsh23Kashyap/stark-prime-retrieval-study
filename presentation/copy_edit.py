@@ -175,6 +175,7 @@ def repair_layout(html):
     )
     if 'id="right-method"' in html:
         css = """<style>
+.query-tile > title { display: none; }
 @media (max-width: 480px) {
   .explorer-controls label:has(> :is(#left-method, #right-method)) { overflow: clip; }
   :is(#left-method, #right-method) { min-height: 1.65em; }
