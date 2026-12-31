@@ -168,11 +168,23 @@ def update_accessibility(html, path, updates):
 
 def repair_layout(html):
     # The tooltip and accessible name describe the same saved query.
-    return re.sub(
+    html = re.sub(
         r'(<a class="query-tile" [^>]*aria-label=")([^"]+)("><title>)([^<]+)(</title>)',
         lambda m: m[1] + m[4].replace('"', '&quot;') + m[3] + m[4] + m[5],
         html,
     )
+    if 'id="right-method"' in html:
+        css = """<style>
+@media (max-width: 480px) {
+  .explorer-controls label:has(> :is(#left-method, #right-method)) { overflow: clip; }
+  :is(#left-method, #right-method) { min-height: 1.65em; }
+  :is(#left-method, #right-method):focus-visible { outline-offset: -3px; }
+}
+</style>
+"""
+        assert '</head>' in html
+        html = html.replace('</head>', css + '</head>', 1)
+    return html
 
 
 def main():
