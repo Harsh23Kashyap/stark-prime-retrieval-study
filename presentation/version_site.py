@@ -1,5 +1,7 @@
 """Serve the original design at the main URL; retain the newer application separately."""
 from pathlib import Path
+from hashlib import sha256
+from base64 import b64encode
 import sys,shutil,tempfile,tarfile,json,posixpath,re
 root=Path(sys.argv[1]).resolve();archive=Path('presentation/original-site.tar.gz')
 original=root/'original'
@@ -16,6 +18,34 @@ with tempfile.TemporaryDirectory() as d:
  for p in sorted(original.rglob('*')):
   if p.is_file():
    dest=root/p.relative_to(original);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)
+def avoid_rewriting_current_query(site):
+ old = '''    history.replaceState(
+      null,
+      "",
+      `#q=${selectedId}&left=${left}&right=${right}`,
+    );'''
+ new = '''    const hash = `#q=${selectedId}&left=${left}&right=${right}`;
+    if (location.hash !== hash) history.replaceState(null, "", hash);'''
+ for script in site.rglob('app.js'):
+  source = script.read_text()
+  if 'function updateHash()' not in source:
+   continue
+  assert source.count(old) == 1, script
+  revised = source.replace(old, new)
+  script.write_text(revised)
+  index = script.with_name('index.html')
+  if index.is_file():
+   digest = sha256(revised.encode())
+   version = digest.hexdigest()[:12]
+   before_integrity = b64encode(sha256(source.encode()).digest()).decode()
+   after_integrity = b64encode(digest.digest()).decode()
+   markup = index.read_text()
+   markup = re.sub(r'(app\.js\?v=)[0-9a-f]{12}', lambda match: match[1] + version, markup)
+   markup = markup.replace('integrity="sha256-' + before_integrity + '"',
+                           'integrity="sha256-' + after_integrity + '"')
+   index.write_text(markup)
+
+avoid_rewriting_current_query(root)
 for p in root.rglob('index.html'):
  rel=str(p.relative_to(root).parent);back=posixpath.relpath('.',rel);new=posixpath.relpath('upgraded/',rel)
  nav=f'<nav aria-label="Website versions" style="padding:1rem;text-align:center;font:inherit"><a href="{back}/">Original version</a> · <a href="{new}/">Updated version</a></nav>'
