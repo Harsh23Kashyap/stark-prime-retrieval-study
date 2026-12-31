@@ -1,5 +1,7 @@
 # Does retrieval confidence transfer to human queries?
 
+[Interactive review](https://harsh23kashyap.github.io/stark-prime-retrieval-study/upgraded/)
+
 A local confidence study on [STaRK](https://stark.stanford.edu/), introduced by Shirley Wu, Shiyu Zhao and colleagues, including Jure Leskovec (NeurIPS Datasets and Benchmarks, 2024).
 
 The experiment uses the complete STaRK-Prime candidate corpus with a small text-only BGE retriever. Confidence models learn from synthetic training queries, thresholds come from validation queries, and evaluation compares synthetic test queries with the released human queries. This is an additional baseline and analysis, not a reproduction of the paper's model scores.

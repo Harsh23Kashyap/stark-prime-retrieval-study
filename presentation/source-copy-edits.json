@@ -4,7 +4,9 @@
   "files": {
     "README.md": {
       "before": "1415f8eeff89116106aca98f1bca940ff3f8c4675a40bfa1e065f8b56a994b69",
-      "after": "e498ce073b5ece24ba380db51ff3c589d73a34036f5f206cf020accb3e057f91"
+      "after": "b7b3d7591f25b5d1e85c15396bd8187d21680bbe1a5f1551ba74347d39023dd7",
+      "website_navigation": "[Interactive review](https://harsh23kashyap.github.io/stark-prime-retrieval-study/upgraded/)",
+      "before_navigation": "e498ce073b5ece24ba380db51ff3c589d73a34036f5f206cf020accb3e057f91"
     },
     "website/dist/index.html": {
       "before": "208cd0253433ad765c7558f393d593713975fd5cbbbdab8bed83b6e963c1aa11",
