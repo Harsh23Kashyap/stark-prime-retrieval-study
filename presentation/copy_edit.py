@@ -180,6 +180,7 @@ def repair_layout(html):
   .explorer-controls label:has(> :is(#left-method, #right-method)) { overflow: clip; }
   :is(#left-method, #right-method) { min-height: 1.65em; }
   :is(#left-method, #right-method):focus-visible { outline-offset: -3px; }
+  .answer-pair button.node-link { min-height: 28px; }
 }
 </style>
 """
