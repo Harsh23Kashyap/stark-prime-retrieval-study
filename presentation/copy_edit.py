@@ -236,6 +236,33 @@ def routing_tile_contrast(html):
     return before_end + layout + body_end + after_end
 
 
+def phone_route_explanation(html):
+    if 'id="hero-route-scene"' not in html:
+        return html
+    flow = """<ol class="phone-route-flow" aria-label="Route saved query 40">
+  <li><strong>Read query 40</strong><p>What protein is associated with the syndrome?</p><span class="phone-route-pulse" data-travel="0,18" aria-hidden="true"></span></li>
+  <li><strong>Infer the requested type</strong><p>The frozen rule looks for a gene or protein.</p><span class="phone-route-pulse" data-travel="0,18" aria-hidden="true"></span></li>
+  <li><strong>Reorder the same 20 candidates</strong><p>HPS5 moves ahead of the disease entity in the saved ranking.</p></li>
+</ol>
+"""
+    pattern = r'(<div id="hero-route-scene"[^>]*>\s*<svg\b[\s\S]*?</svg>)'
+    html, matches = re.subn(pattern, lambda match: match[0] + flow, html, count=1)
+    assert matches == 1
+    style = """<style id="phone-route-flow-style">
+.phone-route-flow { display:none; margin:0; padding:0; list-style:none; }
+@media (max-width: 600px) {
+  .hero-route-scene > svg { display:none; }
+  .phone-route-flow { display:grid; gap:1rem; padding:.6rem; color:#f8f7f2; }
+  .phone-route-flow li { position:relative; padding:.75rem .9rem; background:#263e32; border:1px solid #829980; border-radius:10px; }
+  .phone-route-flow p { margin:.2rem 0 0; font-size:calc(.95rem * var(--font-scale, 1)); }
+  .phone-route-pulse { position:absolute; left:1.15rem; bottom:-.25rem; height:8px; width:8px; border-radius:50%; background:#d4aa70; }
+}
+</style>
+"""
+    assert '</head>' in html
+    return html.replace('</head>', style + '</head>', 1)
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('site');args=parser.parse_args();root=Path(args.site)
     assert (root/'index.html').is_file()
@@ -244,7 +271,7 @@ def main():
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
         new=update_accessibility(new, path, updates)
-        if path.name == "index.html": new=routing_tile_contrast(visible_focus(new))
+        if path.name == "index.html": new=phone_route_explanation(routing_tile_contrast(visible_focus(new)))
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)
