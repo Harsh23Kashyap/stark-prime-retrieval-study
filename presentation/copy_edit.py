@@ -189,6 +189,18 @@ def repair_layout(html):
     return html
 
 
+def routing_tile_contrast(html):
+    if 'id="routing-outcome-map"' not in html:
+        return html
+    palette = """<style id="routing-tile-contrast">
+#routing-outcome-map .routing-tile rect[fill="#63785f"] { fill: #52694f; }
+.routing-map-legend .route-key.original { background-color: #52694f; }
+</style>
+"""
+    assert '</head>' in html
+    return html.replace('</head>', palette + '</head>', 1)
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('site');args=parser.parse_args();root=Path(args.site)
     assert (root/'index.html').is_file()
@@ -197,7 +209,7 @@ def main():
     for path in sorted(root.rglob('*.html')):
         old=path.read_text();new=CopyEditor(old).edited()
         new=update_accessibility(new, path, updates)
-        if path.name == "index.html": new=visible_focus(new)
+        if path.name == "index.html": new=routing_tile_contrast(visible_focus(new))
         if new!=old:
             changes.append({'path':str(path.relative_to(root)),'before':digest(path),'after':hashlib.sha256(new.encode()).hexdigest()})
             path.write_text(new)
