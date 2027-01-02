@@ -197,8 +197,42 @@ def routing_tile_contrast(html):
 .routing-map-legend .route-key.original { background-color: #52694f; }
 </style>
 """
-    assert '</head>' in html
-    return html.replace('</head>', palette + '</head>', 1)
+    layout = """<script id="routing-tile-layout">
+(() => {
+  const svg = document.querySelector("#routing-outcome-map svg");
+  if (!svg) return;
+  const tiles = [...svg.querySelectorAll(":scope > .routing-tile")];
+  const originalBox = svg.getAttribute("viewBox");
+  const narrow = window.matchMedia("(max-width: 560px)");
+  const pitch = 34;
+  const originalColumns = 14;
+  const phoneColumns = 7;
+
+  function fit() {
+    if (!narrow.matches) {
+      svg.setAttribute("viewBox", originalBox);
+      for (const tile of tiles) tile.removeAttribute("transform");
+      return;
+    }
+
+    const width = pitch * phoneColumns + 2;
+    const height = pitch * Math.ceil(tiles.length / phoneColumns) - 2;
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    tiles.forEach((tile, index) => {
+      const dx = (index % phoneColumns - index % originalColumns) * pitch;
+      const dy = (Math.floor(index / phoneColumns) - Math.floor(index / originalColumns)) * pitch;
+      tile.setAttribute("transform", `translate(${dx} ${dy})`);
+    });
+  }
+
+  narrow.addEventListener("change", fit);
+  fit();
+})();
+</script>
+"""
+    assert '</head>' in html and '</body>' in html
+    html = html.replace('</head>', palette + '</head>', 1)
+    return html.replace('</body>', layout + '</body>', 1)
 
 
 def main():
