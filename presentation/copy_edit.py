@@ -232,7 +232,8 @@ def routing_tile_contrast(html):
 """
     assert '</head>' in html and '</body>' in html
     html = html.replace('</head>', palette + '</head>', 1)
-    return html.replace('</body>', layout + '</body>', 1)
+    before_end, body_end, after_end = html.rpartition('</body>')
+    return before_end + layout + body_end + after_end
 
 
 def main():
